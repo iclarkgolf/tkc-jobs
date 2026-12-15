@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>톡코리아커넥트 관리자</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{--ink:#1f2328;--sub:#6b7280;--line:#e5e7eb;--bg:#f6f7f9;--main:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  header{position:sticky;top:0;z-index:10;background:#111827;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media(max-width:600px){ .homebtn{padding:6px 9px;font-size:12px} nav{position:static} }
+  header b{font-size:16px}
+  header .tag{font-size:11px;background:#f59e0b;color:#111;padding:2px 6px;border-radius:6px;margin-left:6px}
+  .homebtn{background:#fff;color:#111;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:9}
+  nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:13px;color:var(--ink)}
+  nav button.on{background:var(--main);color:#fff;border-color:var(--main)}
+  main{max-width:900px;margin:0 auto;padding:14px}
+  h2{font-size:18px;margin:6px 0 12px}
+  h3{font-size:15px;margin:18px 0 8px}
+  .note{font-size:13px;color:var(--sub);margin:-6px 0 12px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer}
+  .card .n{font-size:26px;font-weight:800}
+  .card .t{font-size:12px;color:var(--sub);margin-top:4px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .row .l{flex:1 1 200px}
+  .muted{color:var(--sub);font-size:13px}
+  .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#eef2ff;color:var(--main);margin:0 4px 2px 0}
+  .pill.ok{background:#dcfce7;color:var(--ok)} .pill.warn{background:#fef3c7;color:var(--warn)} .pill.bad{background:#fee2e2;color:var(--bad)}
+  .btn{border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;background:var(--main);color:#fff;cursor:pointer}
+  .btn.gray{background:#e5e7eb;color:var(--ink)} .btn.ok{background:var(--ok)} .btn.bad{background:var(--bad)}
+  .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  form.box label{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
+  input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px;text-align:left}
+  th{background:#f3f4f6}
+  .tablewrap{overflow-x:auto}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:20;max-width:90%}
+  .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .thumb{position:relative;width:86px}
+  .thumb img{width:86px;height:64px;object-fit:cover;border-radius:8px;border:2px solid var(--line);display:block;cursor:pointer}
+  .thumb.ok img{border-color:var(--ok)} .thumb.wait img{border-color:#f59e0b} .thumb.pick img{border-color:var(--main);border-width:3px}
+  .thumb small{display:block;font-size:11px;text-align:center;color:var(--sub)}
+  .thumb button{font-size:11px;padding:2px 4px;border:0;border-radius:6px;background:#e5e7eb;margin-top:2px;width:100%}
+  footer{max-width:900px;margin:20px auto;padding:14px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div><b>톡코리아커넥트 관리자</b><span class="tag" id="syncTag">연결 중</span></div>
+  <div id="topBtns" style="display:none;gap:6px"><a class="homebtn" href="index.html" target="_blank" style="text-decoration:none">손님 화면</a><button class="homebtn" onclick="go('dash')">대시보드로</button><button class="homebtn" onclick="logout()">로그아웃</button></div>
+</header>
+<div id="login" style="display:none;max-width:360px;margin:60px auto;padding:20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px"><b>관리자 로그인</b><form onsubmit="doLogin(event)"><label style="display:block;font-size:13px;color:#6b7280;margin:10px 0 4px">이메일</label><input name="email" type="email" required style="width:100%;padding:9px;border:1px solid #e5e7eb;border-radius:8px"><label style="display:block;font-size:13px;color:#6b7280;margin:10px 0 4px">비밀번호</label><input name="pw" type="password" required style="width:100%;padding:9px;border:1px solid #e5e7eb;border-radius:8px"><button class="btn" style="width:100%;margin-top:14px">로그인</button><p id="loginMsg" style="color:#b91c1c;font-size:13px"></p></form></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', authDomain:'tkc-jobs.firebaseapp.com', projectId:'tkc-jobs', storageBucket:'tkc-jobs.firebasestorage.app', messagingSenderId:'1070939014519', appId:'1:1070939014519:web:a3e4fbe6d5db911a560d72' });
+const auth = getAuth(app);
+window.FB = { db:getFirestore(app), doc, getDoc, getDocs, collection, writeBatch, deleteDoc,
+  signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p), signOut:()=>signOut(auth), onAuth:cb=>onAuthStateChanged(auth,cb) };
+if(window.boot) window.FB.onAuth(window.boot);
+</script>
+<script>
+/* ===== 기본값과 연습용 샘플 ===== */
+const BADGES = ['홀','주방','설거지','조리','청소','계산대','진열','검품','포장','상하차','자재 정리'];
+function sample(){
+  return {
+    settings:{ name:'톡코리아커넥트', phone:'(전화번호)', place:'(위치)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
+      ceo:'(대표자 이름)', email:'(이메일)', bizNo:'(사업자등록번호)', policyDate:'2027-06-01', refund1:80, refund2:50,
+      minWageHour:10320, hoursMonth:209, capEmployer:30, capEmployerConstruction:10, capWorker:1,
+      feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10, fixedRestaurant:0, fixedOther:0, rateShort:10,
+      perPersonFee:0, hireFree:'yes', noShowLimit:2, rateWorker:0, memberFeeMonth:86275,
+      promise1:'면접·이력서 없이 짧은 등록', promise2:'급여는 숫자로 공개', promise3:'일하는 분은 소개비 0원',
+      promise1_en:'Short sign-up, no résumé', promise2_en:'Pay shown in numbers', promise3_en:'Free for workers',
+      faq_en:'Is there a fee?|Free for workers. Only the employer pays, after hiring.\nWhich areas?|Songpa, Gangdong, Gangnam and Seocho in Seoul.\nHow do I get paid?|The employer pays you directly.\nCan I cancel a confirmed job?|Please tell us early. If you miss work without notice, new applications may be blocked for a while.\nIs there an age limit?|You must be 18 or older.\nCan foreigners apply?|Yes. We check your visa status and expiry before matching.\nIs transport paid?|It depends on the job. Please check the posting.',
+      faq:'이용료가 있나요?|일하는 분은 무료예요. 요금은 채용된 뒤 사장님만 내요.\n어느 지역 일인가요?|송파·강동·강남·서초예요.\n급여는 어떻게 받나요?|일한 곳의 사장님이 직접 줘요.\n확정된 일을 취소할 수 있나요?|미리 연락 주세요. 연락 없이 빠지면 한동안 신청이 막혀요.\n나이 제한이 있나요?|만 18세 이상이에요.\n외국인도 되나요?|체류자격과 기간을 확인한 뒤 연결해요.\n교통비는 나오나요?|공고마다 달라요. 공고 내용을 확인해 주세요.' },
+    employers:[
+      {id:'e1', shop:'잠실 한식당(샘플)', boss:'김사장', bizNo:'000-00-00000', phone:'010-0000-0001', gu:'송파', ok:true, favs:[]},
+      {id:'e2', shop:'천호 인테리어(샘플)', boss:'이사장', bizNo:'000-00-00001', phone:'010-0000-0002', gu:'강동', ok:false, favs:[]}
+    ],
+    workers:[
+      {id:'w1', name:'박일꾼(샘플)', phone:'010-1111-0001', birth:'1975', nation:'한국', visa:'', visaEnd:'', idChecked:true, skills:'주방보조, 설거지', gus:'송파, 강동', days:'월~금', member:false, noShow:0, cancels:0, badges:{}},
+      {id:'w2', name:'마리아(샘플)', phone:'010-1111-0002', birth:'1988', nation:'필리핀', visa:'F-6', visaEnd:'2028-03-31', idChecked:false, skills:'청소, 주방보조', gus:'강남, 서초', days:'주말', member:false, noShow:0, cancels:0, badges:{}}
+    ],
+    jobs:[
+      {id:'j1', employer:'e1', term:'장기', kind:'주방보조', cat:'식당', start:'2027-01-04', months:0, days:'월~금', time:'10:00~19:00', gu:'송파', payType:'월급', pay:2400000, count:2, status:'모집 중', note:'미경험자 환영'},
+      {id:'j2', employer:'e2', term:'장기', kind:'자재 정리', cat:'건설', start:'2027-01-11', months:3, days:'월~토', time:'07:00~16:00', gu:'강동', payType:'시급', pay:12000, count:1, status:'모집 중', note:'20kg 짐을 옮길 수 있는 분'},
+      {id:'j3', employer:'e1', term:'단기', kind:'행사 서빙', cat:'식당', start:'2027-01-09', workDays:2, dayHours:8, days:'토·일', time:'10:00~19:00', gu:'송파', payType:'일당', pay:130000, count:3, status:'모집 중', note:'선착순'}
+    ],
+    matches:[
+      {id:'m1', job:'j1', worker:'w1', status:'지원', contractDate:'', from:'전화'}
+    ],
+    fees:[], agreements:[], reviews:[], inquiries:[]
+  };
+}
+/* ===== 데이터베이스 (Firebase Firestore, 서울) =====
+   화면은 db 안의 목록을 그대로 쓰고, save()가 바뀐 문서만 데이터베이스에 써요. */
+const COLS = ['employers','workers','jobs','matches','fees','agreements','reviews','inquiries','showcase'];
+let db = emptyDb(), snap = {}, ready = false;
+function emptyDb(){ const d = {settings: sample().settings}; COLS.forEach(c=>d[c]=[]); return d; }
+function syncTag(t,c){ const e=document.getElementById('syncTag'); if(e){ e.textContent=t; e.style.background=c||'#f59e0b'; } }
+async function loadAll(){
+  const F = window.FB; const d = {settings: sample().settings}; snap = {};
+  const st = await F.getDoc(F.doc(F.db,'config','settings'));
+  if(st.exists()){ d.settings = {...d.settings, ...st.data()}; snap['config/settings'] = JSON.stringify(st.data()); } /* 새로 생긴 기본값(영어 칸 등)은 로그인할 때 저절로 채워 저장해요 */ /* 처음이면 기본 설정을 다음 저장 때 써 넣어요 */
+  for(const c of COLS){ const qs = await F.getDocs(F.collection(F.db,c)); d[c] = qs.docs.map(x=>({...x.data(), id:x.id})); d[c].forEach(o=>snap[c+'/'+o.id]=JSON.stringify(o)); }
+  db = d;
+  await importApplications();
+}
+/* 손님 화면에서 들어온 신청을 사람·연결로 옮기기 */
+async function importApplications(){
+  const F = window.FB; const qs = await F.getDocs(F.collection(F.db,'applications')); if(qs.empty) return;
+  qs.docs.forEach(x=>{ const a=x.data(); const phone=String(a.phone||'').replace(/\s/g,'');
+    let w = db.workers.find(v=>String(v.phone).replace(/\s/g,'')===phone);
+    if(!w){ w={id:uid('w'),name:a.name,phone,birth:'',nation:a.nation||'한국',visa:a.visa||'',visaEnd:a.visaEnd||'',idChecked:false,skills:a.skills||'',gus:'',days:'',member:false,noShow:0,cancels:0,badges:{}}; db.workers.push(w); }
+    if(!db.matches.some(m=>m.job===a.jobId&&m.worker===w.id&&m.status!=='취소')) db.matches.push({id:uid('m'),job:a.jobId,worker:w.id,status:'지원',contractDate:'',from:'손님 화면',date:a.date||today()});
+  });
+  await save(true);
+  for(const x of qs.docs){ await F.deleteDoc(x.ref); }
+}
+let saving = Promise.resolve();
+function save(wait){
+  if(!ready && !wait) return false;
+  const F = window.FB; const ops = [];
+  const cur = {'config/settings': JSON.stringify(db.settings)};
+  COLS.forEach(c=>db[c].forEach(o=>cur[c+'/'+o.id]=JSON.stringify(o)));
+  for(const k in cur){ if(cur[k]!==snap[k]){ if(cur[k].length>950000){ toast('한 기록이 너무 커요. 사진 수를 줄여 주세요.'); return false; } ops.push(['set',k,JSON.parse(cur[k])]); } }
+  for(const k in snap){ if(!(k in cur)) ops.push(['del',k]); }
+  if(!ops.length) return true;
+  snap = cur; syncTag('저장 중');
+  saving = saving.then(async()=>{ for(let i=0;i<ops.length;i+=400){ const b=F.writeBatch(F.db);
+      ops.slice(i,i+400).forEach(([t,k,v])=>{ const [c,id]=k.split('/'); const r=F.doc(F.db,c,id); if(t==='set'){ const o={...v}; if(c!=='config') delete o.id; b.set(r,o); } else b.delete(r); });
+      await b.commit(); }
+    syncTag('저장됨','#86efac'); }).catch(e=>{ console.error(e); syncTag('저장 실패','#fca5a5'); toast('저장하지 못했어요. 인터넷을 확인하고 다시 해 주세요.'); });
+  return true;
+}
+function doLogin(ev){ ev.preventDefault(); const d=Object.fromEntries(new FormData(ev.target));
+  window.FB.signIn(d.email,d.pw).catch(()=>{ document.getElementById('loginMsg').textContent='이메일이나 비밀번호가 맞지 않아요.'; }); }
+function logout(){ window.FB.signOut(); }
+async function boot(user){
+  const show = on => { document.getElementById('login').style.display = on?'none':'block'; ['nav','main','foot'].forEach(i=>document.getElementById(i).style.display = on?'':'none'); document.getElementById('topBtns').style.display = on?'flex':'none'; };
+  if(!user){ ready=false; show(false); syncTag('로그인 필요'); return; }
+  if(user.email!=='tourjang@gmail.com'){ document.getElementById('loginMsg').textContent='관리자 계정이 아니에요.'; window.FB.signOut(); return; }
+  show(true); syncTag('불러오는 중');
+  try{ await loadAll(); ready=true; syncTag('저장됨','#86efac'); save(); render(); }
+  catch(e){ console.error(e); syncTag('불러오기 실패','#fca5a5'); document.getElementById('main').innerHTML='<div class="box">데이터를 불러오지 못했어요. 새로고침해 주세요.</div>'; }
+}
+const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*1000);
+const won = n => Number(n||0).toLocaleString('ko-KR') + '원';
+const today = () => new Date(Date.now()+9*3600e3).toISOString().slice(0,10); /* 한국 날짜 */
+const find = (t,id) => db[t].find(x=>x.id===id);
+function monthly(j){ return j.payType==='월급' ? Number(j.pay) : Number(j.pay)*Number(db.settings.hoursMonth||209); }
+/* 단기: 기간 중 받을 임금 전체 */
+function shortTotal(j){ return j.payType==='일당' ? Number(j.pay)*Number(j.workDays) : Number(j.pay)*Number(j.dayHours)*Number(j.workDays); }
+function payText(j){ return (j.payType||'월급')+' '+won(j.pay); }
+function periodText(j){ if(j.term==='단기') return j.workDays+'일 · 하루 '+j.dayHours+'시간'; return Number(j.months)>0 ? j.months+'개월' : '기간 정함 없음'; }
+function endDate(j){ const d=new Date(j.start); if(j.term==='단기'){ d.setDate(d.getDate()+Math.max(Number(j.workDays)-1,0)); } else if(Number(j.months)>0){ d.setMonth(d.getMonth()+Number(j.months)); } return d.toISOString().slice(0,10); }
+function belowMin(j){ const s=db.settings; if(j.payType==='시급') return Number(j.pay)<s.minWageHour; if(j.payType==='일당') return Number(j.pay)<s.minWageHour*Number(j.dayHours); return Number(j.pay)<s.minWageHour*s.hoursMonth; }
+function avgNum(kind,id){ const rs=reviewsOf(kind,id); return rs.length? rs.reduce((a,r)=>a+r.star,0)/rs.length : 0; }
+function reviewsOf(kind,id){ return db.reviews.filter(r=>{const m=find('matches',r.match)||{},j=find('jobs',m.job)||{};
+  return kind==='worker'?(m.worker===id&&r.from.startsWith('사장님')):(j.employer===id&&r.from.startsWith('일한'));}); }
+function avg(kind,id){ const rs=reviewsOf(kind,id); return rs.length?(avgNum(kind,id)).toFixed(1)+' ('+rs.length+')':'아직 없음'; }
+function badgeText(w){ const b=w.badges||{}; const k=Object.keys(b); return k.length? k.map(x=>x+' '+b[x]).join(' · ') : '없음'; }
+/* 공고 인원이 다 차면 마감, 빠지면 다시 모집 중 (타이미: 취소되면 공고 자동 재공개) */
+function syncJob(jobId){ const j=find('jobs',jobId); if(!j) return; const n=db.matches.filter(m=>m.job===jobId&&(m.status==='확정'||m.status==='근무 중')).length;
+  if(j.status==='모집 중'&&n>=Number(j.count)) j.status='마감'; else if(j.status==='마감'&&n<Number(j.count)) j.status='모집 중'; }
+/* ===== 사진 =====
+   시험판에서는 사진을 작게 줄여 크롬 저장 칸에 넣어요. 실제 사이트에서는 사진 저장소(예: Firebase Storage)로 옮겨요. */
+function shrink(file, cb){ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const w=Math.min(720,im.width), h=Math.round(im.height*w/im.width);
+  const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); cb(c.toDataURL('image/jpeg',0.7)); }; im.src=r.result; }; r.readAsDataURL(file); }
+function shrinkAll(files, cb){ const list=[...files].slice(0,3), out=[]; if(!list.length){cb(out);return;} let n=0; list.forEach((f,i)=>shrink(f,src=>{out[i]=src; if(++n===list.length) cb(out);})); }
+function catPhoto(cat){ return ((db.settings.catPhotos||{})[cat])||''; }
+function jobPhoto(j){ return j.photo || catPhoto(j.cat) || ''; }
+function thumbs(list, actions){ return `<div class="thumbs">${list.map((p,i)=>`<div class="thumb ${p.ok?'ok':'wait'}"><img src="${p.src}" onclick="window.open('').document.write('<img src=&quot;'+this.src+'&quot; style=max-width:100%>')"><small>${p.ok?'승인됨':'확인 대기'}</small>${actions?actions(p,i):''}</div>`).join('')}</div>`; }
+let jobTab='장기';
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2800); }
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ===== 메뉴 ===== */
+const MENU = [
+  ['dash','대시보드'],['jobs','공고 관리'],['workers','사람 관리'],['employers','사장님 관리'],
+  ['matches','연결 관리'],['fees','요금·청구'],['agreements','약정서'],['reviews','평가'],['ledger','장부'],['settings','설정']
+];
+let cur = 'dash';
+function go(p){ cur=p; render(); window.scrollTo(0,0); }
+function render(){
+  document.getElementById('nav').innerHTML = MENU.map(([k,t])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+  document.getElementById('main').innerHTML = (PAGES[cur]||PAGES.dash)();
+  const s=db.settings;
+  document.getElementById('foot').innerHTML = `${esc(s.name)} · ${esc(s.phone)} · ${esc(s.place)} · 유료직업소개 등록번호 ${esc(s.regNo)} · 직업정보제공 신고번호 ${esc(s.infoNo)}<br>이 줄은 「설정」에서만 고쳐요. 손님 첫 화면 맨 아래에도 같은 값이 나가요.`;
+}
+
+/* ===== 요금 계산 =====
+   기준 임금: 장기 = 월 임금 × 계약 개월(3개월이 넘거나 기간이 없으면 3개월), 단기 = 기간 임금 전체
+   상한: 기준 임금의 30% (건설 10%). 한 사람당 기본료를 더해도 상한을 넘지 않게 자동으로 깎음 */
+function makeFees(m){
+  const j=find('jobs',m.job), s=db.settings;
+  const isShort = j.term==='단기';
+  const mon = Number(j.months)>0 ? Math.min(Number(j.months),3) : 3;
+  const base = isShort ? shortTotal(j) : monthly(j)*mon;
+  const isCon = j.cat==='건설';
+  const capE = isCon ? s.capEmployerConstruction : s.capEmployer;
+  const capAmt = Math.floor(base*capE/100);
+  /* 타이미: 같이 일해 본 사람을 정규로 뽑으면 소개료 없음 → 단기로 만난 사람을 같은 사장님이 장기로 뽑으면 무료 */
+  if(!isShort && s.hireFree==='yes'){
+    const met = db.matches.some(x=>x.id!==m.id&&x.worker===m.worker&&(x.status==='근무 중'||x.status==='퇴사')&&((find('jobs',x.job)||{}).term==='단기')&&((find('jobs',x.job)||{}).employer===j.employer));
+    if(met){ db.fees.push({id:uid('f'), match:m.id, who:'사장님', base, how:'단기로 만난 사람 장기 채용 (무료)', cap:capAmt, amount:0, status:'해당 없음', paidDate:'', date:today()}); return true; }
+  }
+  let want, how;
+  if(isShort){
+    want = Math.floor(base*Number(s.rateShort)/100); how = '단기 · 기간 임금의 '+s.rateShort+'%';
+  } else if(s.feeMode==='fixed'){
+    want = j.cat==='식당' ? Number(s.fixedRestaurant) : Number(s.fixedOther);
+    if(!(want>0)){ toast('설정에서 정액 금액을 먼저 넣어 주세요.'); return false; }
+    how = '정액';
+  } else {
+    const rateE = isCon ? s.rateEmployerConstruction : s.rateEmployer;
+    if(rateE > capE){ toast(`사장님 요율 ${rateE}%가 상한 ${capE}%를 넘어서 저장하지 않았어요.`); return false; }
+    want = Math.floor(monthly(j)*rateE/100); how = '월 임금의 '+rateE+'%';
+  }
+  /* 타이미: 한 사람당 기본료 (같은 달 같은 사장님·같은 사람은 한 번만) */
+  const ym = today().slice(0,7);
+  const already = db.fees.some(f=>{const mm=find('matches',f.match)||{},jj=find('jobs',mm.job)||{}; return f.who==='사장님'&&mm.worker===m.worker&&jj.employer===j.employer&&(f.date||'').slice(0,7)===ym&&f.perPerson>0;});
+  const pp = (!already && Number(s.perPersonFee)>0) ? Number(s.perPersonFee) : 0;
+  if(pp){ want += pp; how += ' + 기본료 '+won(pp); }
+  const amount = Math.min(want, capAmt);
+  if(s.rateWorker > s.capWorker){ toast(`일하는 사람 요율 ${s.rateWorker}%가 상한 ${s.capWorker}%를 넘어서 저장하지 않았어요.`); return false; }
+  db.fees.push({id:uid('f'), match:m.id, who:'사장님', base, how:how+(amount<want?' → 상한 적용':''), cap:capAmt, amount, perPerson:pp, status:'미결제', paidDate:'', date:today()});
+  if(s.rateWorker>0){ const a=Math.min(Math.floor(base*s.rateWorker/100), Math.floor(base*s.capWorker/100));
+    db.fees.push({id:uid('f'), match:m.id, who:'일하는 사람', base, how:'기준 임금의 '+s.rateWorker+'%', cap:Math.floor(base*s.capWorker/100), amount:a, status:'미결제', paidDate:'', date:today()}); }
+  return true;
+}
+
+/* ===== 화면들 ===== */
+const PAGES = {
+  dash(){
+    const n = {
+      jobs: db.jobs.filter(j=>j.status==='모집 중'&&j.term!=='단기').length,
+      sjobs: db.jobs.filter(j=>j.status==='모집 중'&&j.term==='단기').length,
+      apply: db.matches.filter(m=>m.status==='지원').length,
+      notConfirmed: db.matches.filter(m=>m.status==='확정' && !m.contractDate).length,
+      unpaid: db.fees.filter(f=>f.status==='미결제').length,
+      idWait: db.workers.filter(w=>!w.idChecked).length,
+      inq: db.inquiries.filter(q=>!q.done).length
+    };
+    return `<h2>대시보드</h2><p class="note">숫자를 누르면 그 화면으로 가요.</p>
+    <div class="cards">
+      <div class="card" onclick="jobTab='장기';go('jobs')"><div class="n">${n.jobs}</div><div class="t">모집 중 장기 공고</div></div>
+      <div class="card" onclick="jobTab='단기';go('jobs')"><div class="n">${n.sjobs}</div><div class="t">모집 중 단기 공고</div></div>
+      <div class="card" onclick="go('matches')"><div class="n">${n.apply}</div><div class="t">새 지원</div></div>
+      <div class="card" onclick="go('employers')"><div class="n">${n.inq}</div><div class="t">새 사장님 문의</div></div>
+      <div class="card" onclick="go('matches')"><div class="n">${n.notConfirmed}</div><div class="t">계약 확인 안 된 연결</div></div>
+      <div class="card" onclick="go('fees')"><div class="n">${n.unpaid}</div><div class="t">결제 안 된 요금</div></div>
+      <div class="card" onclick="go('workers')"><div class="n">${n.idWait}</div><div class="t">신분 확인 대기</div></div>
+    </div>
+    <div class="box" style="margin-top:12px"><b>데이터베이스</b><p class="muted">모든 기록은 Firebase(서울)에 저장되고, 손님 화면은 여기 공고와 설정을 그대로 읽어요. 손님이 보낸 신청은 이 화면을 열 때 「연결 관리」로 옮겨져요.</p>
+    <div class="btns">${!db.jobs.length&&!db.employers.length?`<button class="btn gray" onclick="loadSample()">연습용 샘플 넣기</button>`:''}<button class="btn gray" onclick="reloadAll()">새로 불러오기</button></div></div>`;
+  },
+
+  jobs(){
+    const isS = jobTab==='단기';
+    const emp = db.employers.map(e=>`<option value="${e.id}">${esc(e.shop)}</option>`).join('');
+    return `<h2>공고 관리</h2><p class="note">1단계에서는 PJ가 직접 올려요. 손님 첫 화면의 「장기 / 단기」 카드는 여기 목록을 그대로 보여 줘요. 최저임금보다 낮은 공고는 저장되지 않아요.</p>
+    <div class="btns" style="margin-bottom:10px"><button class="btn ${isS?'gray':''}" onclick="jobTab='장기';render()">장기 (3개월 이상 또는 기간 없음)</button><button class="btn ${isS?'':'gray'}" onclick="jobTab='단기';render()">단기 (3개월 미만)</button></div>
+    <form class="box" onsubmit="addJob(event)">
+      <b>새 ${jobTab} 공고</b><input type="hidden" name="term" value="${jobTab}">
+      <label>사장님</label><select name="employer">${emp}</select>
+      <label>직종</label><input name="kind" required placeholder="예: 주방보조">
+      <label>업종 구분</label><select name="cat"><option>식당</option><option>그 외</option><option>건설</option></select>
+      <label>근무 시작일</label><input type="date" name="start" required>
+      ${isS?`<label>근무 일수 (일)</label><input type="number" name="workDays" min="1" value="1" required>
+      <label>하루 근무 시간 (시간)</label><input type="number" name="dayHours" min="1" value="8" required>`
+      :`<label>계약 기간 (개월, 정함 없으면 0. 3개월 미만이면 단기로 올려 주세요)</label><input type="number" name="months" min="0" value="0" required>`}
+      <label>근무 요일</label><input name="days" placeholder="예: 월~금" required>
+      <label>근무 시간</label><input name="time" placeholder="예: 09:00~18:00" required>
+      <label>구</label><select name="gu"><option>송파</option><option>강동</option><option>강남</option><option>서초</option></select>
+      <label>급여 종류</label><select name="payType">${isS?'<option>일당</option><option>시급</option>':'<option>월급</option><option>시급</option>'}</select>
+      <label>급여 (원) — 숫자로만</label><input type="number" name="pay" min="1" required>
+      <label>인원</label><input type="number" name="count" min="1" value="1" required>
+      <label>한 줄 설명 (나이·성별 대신 일로 적기. 예: 20kg 짐을 옮길 수 있는 분)</label><input name="note" placeholder="예: 미경험자 환영">
+      <div class="btns"><button class="btn">공고 올리기</button></div>
+    </form>
+    ${db.jobs.filter(j=>(j.term||'장기')===jobTab).map(j=>{const e=find('employers',j.employer)||{};
+      const filled=db.matches.filter(m=>m.job===j.id&&(m.status==='확정'||m.status==='근무 중')).length;
+      return `<div class="box"><div class="row"><div class="l"><b>${esc(j.kind)}</b> <span class="pill">${esc(j.gu)}</span><span class="pill">${esc(j.cat)}</span>
+      <div class="muted">${esc(e.shop)} · ${esc(j.start)}부터 · ${esc(periodText(j))} · ${esc(j.days)} ${esc(j.time)}</div>
+      <div class="muted">${esc(payText(j))} · ${filled}/${j.count}명 확정${j.note?' · '+esc(j.note):''}</div></div>
+      <div><span class="pill ${j.status==='모집 중'?'ok':''}">${esc(j.status)}</span></div></div>
+      <div class="muted" style="margin-top:6px">공고 사진 ${j.photo?'(직접 고름)':catPhoto(j.cat)?'(업종 대표 사진)':'(없음, 색깔 칸으로 나가요)'}</div>
+      <div class="thumbs">${jobPhoto(j)?`<div class="thumb pick"><img src="${jobPhoto(j)}"><small>지금 사진</small></div>`:''}
+        ${(e.photos||[]).filter(p=>p.ok&&p.src!==j.photo).map(p=>`<div class="thumb ok"><img src="${p.src}" onclick="setJobPhotoFromEmp('${j.id}','${e.id}',${(e.photos||[]).indexOf(p)})"><small>눌러서 고르기</small></div>`).join('')}</div>
+      <div class="btns"><label class="btn gray" style="cursor:pointer">사진 직접 올리기<input type="file" accept="image/*" style="display:none" onchange="uploadJobPhoto('${j.id}',this.files)"></label>${j.photo?`<button class="btn gray" onclick="setJobPhoto('${j.id}','')">업종 대표 사진으로</button>`:''}</div>
+      <div class="btns"><button class="btn gray" onclick="setJob('${j.id}','마감')">마감</button><button class="btn gray" onclick="setJob('${j.id}','완료')">완료</button><button class="btn gray" onclick="setJob('${j.id}','모집 중')">다시 모집</button></div></div>`}).join('')}`;
+  },
+
+  workers(){
+    const s=db.settings;
+    return `<h2>사람 관리</h2><p class="note">신분증과 체류자격은 PJ가 직접 확인해요. 확인 전에는 연결을 확정할 수 없어요. 결근이 ${s.noShowLimit}번이 되면 확정이 막혀요.</p>
+    ${db.workers.map(w=>`<div class="box"><div class="row"><div class="l"><b>${esc(w.name)}</b> ${w.member?'<span class="pill">회원제</span>':''}${(w.noShow||0)>=s.noShowLimit?'<span class="pill bad">신청 막힘</span>':''}
+      <div class="muted">${esc(w.phone)} · ${esc(w.birth||'')}${w.birth?'년생 · ':''}${esc(w.nation||'')}${w.visa?` · ${esc(w.visa)} (만료 ${esc(w.visaEnd)})`:''}</div>
+      <div class="muted">할 수 있는 일: ${esc(w.skills)} · ${esc(w.gus||'')} · ${esc(w.days||'')}</div>
+      <div class="muted">평점: ${avg('worker',w.id)} · 잘한 업무: ${esc(badgeText(w))} · 결근 ${w.noShow||0} · 취소 ${w.cancels||0}</div></div>
+      <div>${w.idChecked?'<span class="pill ok">신분 확인됨</span>':'<span class="pill warn">신분 확인 대기</span>'}</div></div>
+      <div class="btns"><button class="btn ${w.idChecked?'gray':'ok'}" onclick="toggleId('${w.id}')">${w.idChecked?'확인 취소':'신분 확인 완료'}</button><button class="btn gray" onclick="toggleMember('${w.id}')">${w.member?'회원제 해제':'회원제로'}</button>${(w.noShow||0)>0?`<button class="btn gray" onclick="resetNoShow('${w.id}')">결근 기록 지우기</button>`:''}</div></div>`).join('')}`;
+  },
+
+  employers(){
+    const q = db.inquiries.slice().reverse();
+    return `<h2>사장님 관리</h2>
+    <p class="note">사장님이 문의할 때 올린 가게 사진은 「사장님으로 등록」을 누르면 그 사장님에게 옮겨져요. 사진을 보고 승인하면 공고 카드에 쓸 수 있어요. 직원 얼굴이 크게 나온 사진은 동의를 확인한 뒤 승인하세요.</p>
+    <h3>손님 화면에서 들어온 문의</h3>
+    ${q.length?'':'<div class="box muted">아직 문의가 없어요.</div>'}
+    ${q.map(x=>`<div class="box"><div class="row"><div class="l"><b>${esc(x.shop)}</b> <span class="pill">${esc(x.gu)}</span><span class="pill">${esc(x.term)}</span>
+      <div class="muted">${esc(x.boss)} · ${esc(x.phone)} · ${esc(x.date)}</div><div class="muted">필요한 일: ${esc(x.need)}</div>
+      ${(x.photos||[]).length?`<div class="muted">보낸 사진 ${(x.photos||[]).length}장 · 사람 얼굴: ${x.faceOk?'동의 받았다고 함':'확인 필요'}</div>${thumbs(x.photos)}`:''}</div>
+      <div>${x.done?'<span class="pill ok">처리함</span>':'<span class="pill warn">새 문의</span>'}</div></div>
+      ${x.done?'':`<div class="btns"><button class="btn ok" onclick="inqToEmployer('${x.id}')">사장님으로 등록</button><button class="btn gray" onclick="inqDone('${x.id}')">처리함으로</button></div>`}</div>`).join('')}
+    <h3>가게 직접 등록 (찾아가서 만난 가게)</h3>
+    <form class="box" onsubmit="addEmployer(event)">
+      <label>가게 이름</label><input name="shop" required placeholder="예: 잠실 한식당">
+      <label>사장님 이름</label><input name="boss">
+      <label>전화번호</label><input name="phone" required inputmode="tel" placeholder="010-0000-0000">
+      <label>구</label><select name="gu"><option>송파</option><option>강동</option><option>강남</option><option>서초</option></select>
+      <label>사업자등록번호 (나중에 넣어도 돼요)</label><input name="bizNo">
+      <label>가게 사진 (3장까지)</label><input type="file" name="photos" accept="image/*" multiple>
+      <div class="btns"><button class="btn ok">가게 등록</button></div>
+    </form>
+    <h3>등록된 사장님</h3>
+    ${db.employers.map(e=>`<div class="box"><div class="row"><div class="l"><b>${esc(e.shop)}</b> <span class="pill">${esc(e.gu)}</span>
+      <div class="muted">${esc(e.boss)} · ${esc(e.phone)} · 사업자번호 ${esc(e.bizNo)}</div>
+      <div class="muted">공고 ${db.jobs.filter(j=>j.employer===e.id).length}건 · 평점 ${avg('employer',e.id)}</div>
+      <div class="muted">다시 부를 사람: ${(e.favs||[]).length? (e.favs||[]).map(id=>esc((find('workers',id)||{}).name)).join(', ') : '없음'}</div>
+      <div class="muted" style="margin-top:6px">가게 사진 ${(e.photos||[]).length}장 (승인한 사진만 손님 화면에 나가요)</div>
+      ${thumbs(e.photos||[], (p,i)=>`${p.ok?'':`<button onclick="photoOk('${e.id}',${i})">승인</button>`}<button onclick="photoDel('${e.id}',${i})">빼기</button>`)}</div>
+      <div>${e.ok?'<span class="pill ok">등록 확인됨</span>':'<span class="pill warn">확인 대기</span>'}${find('showcase','s'+e.id)?'<br><span class="pill ok">첫 화면 소개 중</span>':''}</div></div>
+      ${find('showcase','s'+e.id)?`<div class="muted">첫 화면 한 줄: ${esc(find('showcase','s'+e.id).line)}</div>`:''}
+      <div class="btns"><button class="btn ${find('showcase','s'+e.id)?'gray':'ok'}" onclick="toggleShowcase('${e.id}')">${find('showcase','s'+e.id)?'첫 화면 소개 끄기':'첫 화면에 소개하기'}</button><button class="btn ${e.ok?'gray':'ok'}" onclick="toggleEmp('${e.id}')">${e.ok?'확인 취소':'등록 확인'}</button><label class="btn gray" style="cursor:pointer">카톡으로 받은 사진 넣기<input type="file" accept="image/*" multiple style="display:none" onchange="addEmpPhotos('${e.id}',this.files)"></label></div></div>`).join('')}`;
+  },
+
+  matches(){
+    const opts = db.jobs.filter(j=>j.status==='모집 중').map(j=>`<option value="${j.id}">[${esc(j.term||'장기')}] ${esc(j.kind)} (${esc(j.start)}부터)</option>`).join('');
+    const wopts = db.workers.map(w=>`<option value="${w.id}">${esc(w.name)} · 평점 ${avg('worker',w.id)} · 결근 ${w.noShow||0}</option>`).join('');
+    /* 타이미: 평가 좋고 취소·결근 적은 사람이 먼저 */
+    const score = m => { const w=find('workers',m.worker)||{}; return avgNum('worker',w.id)*10 - (w.noShow||0)*5 - (w.cancels||0)*2; };
+    const order = {'지원':0,'확정':1,'근무 중':2,'결근':3,'퇴사':4,'취소':5};
+    const list = db.matches.slice().sort((a,b)=> (order[a.status]-order[b.status]) || (a.status==='지원'? score(b)-score(a) : 0));
+    return `<h2>연결 관리</h2><p class="note">지원 → 확정 → 근로계약 확인 → 첫 출근 순서예요. 근로계약 확인을 누르는 순간 요금과 약정서가 자동으로 생겨요. 지원자는 평점이 좋고 결근·취소가 적은 사람이 위로 와요. 다시 부를 사람은 ★이 붙어요.</p>
+    <form class="box" onsubmit="addMatch(event)"><b>전화로 받은 지원 넣기</b>
+      <label>공고</label><select name="job">${opts}</select>
+      <label>일하는 사람</label><select name="worker">${wopts}</select>
+      <div class="btns"><button class="btn">지원 넣기</button></div></form>
+    ${list.map(m=>{const j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{};
+      const fav=(e.favs||[]).includes(w.id);
+      return `<div class="box"><div class="row"><div class="l"><b>${fav?'★ ':''}${esc(w.name)}</b> → <span class="pill">${esc(j.term||'장기')}</span>${esc(j.kind)} <span class="muted">(${esc(e.shop)}, ${esc(j.start)}부터)</span>
+      <div class="muted">평점 ${avg('worker',w.id)} · 잘한 업무 ${esc(badgeText(w))} · 결근 ${w.noShow||0}${m.from?' · '+(m.from==='전화'?'전화로 지원':esc(m.from)+'에서 지원'):''}</div>
+      <div class="muted">${m.contractDate?'근로계약 확인: '+esc(m.contractDate):'근로계약 확인 전'}</div></div>
+      <div><span class="pill ${m.status==='근무 중'?'ok':(m.status==='취소'||m.status==='퇴사'||m.status==='결근')?'bad':''}">${esc(m.status)}</span></div></div>
+      <div class="btns">
+        ${m.status==='지원'?`<button class="btn" onclick="confirmMatch('${m.id}')">확정</button>`:''}
+        ${m.status==='확정'?`<button class="btn gray" onclick="printTerms('${m.id}')">근로조건 확인서</button>`:''}
+        ${m.status==='확정'&&!m.contractDate?`<button class="btn ok" onclick="contract('${m.id}')">근로계약 확인</button>`:''}
+        ${m.status==='확정'&&m.contractDate?`<button class="btn ok" onclick="setMatch('${m.id}','근무 중')">첫 출근 확인</button><button class="btn bad" onclick="noShow('${m.id}')">결근</button>`:''}
+        ${m.status==='근무 중'?`<button class="btn gray" onclick="setMatch('${m.id}','퇴사')">퇴사</button>`:''}
+        ${m.status==='지원'||m.status==='확정'?`<button class="btn gray" onclick="cancelMatch('${m.id}')">취소</button>`:''}
+      </div></div>`}).join('')}`;
+  },
+
+  fees(){
+    const s=db.settings;
+    /* 타이미: 한 달 치를 모아 다음 달 청구서 한 장 */
+    const groups={};
+    db.fees.filter(f=>f.who==='사장님').forEach(f=>{const m=find('matches',f.match)||{},j=find('jobs',m.job)||{};const k=(f.date||'').slice(0,7)+'|'+j.employer;(groups[k]=groups[k]||[]).push(f);});
+    const inv = Object.keys(groups).sort().reverse().map(k=>{const [ym,eid]=k.split('|');const e=find('employers',eid)||{};const fs=groups[k];
+      const total=fs.reduce((a,f)=>a+f.amount,0), unpaid=fs.filter(f=>f.status==='미결제').reduce((a,f)=>a+f.amount,0);
+      return `<tr><td>${esc(ym)}</td><td>${esc(e.shop)}</td><td>${fs.length}건</td><td>${won(total)}</td><td>${won(unpaid)}</td><td><button class="btn gray" onclick="printInvoice('${k}')">청구서</button></td></tr>`;}).join('');
+    return `<h2>요금·청구</h2><p class="note">지금: 장기 ${s.feeMode==='fixed'?`정액 (식당 ${won(s.fixedRestaurant)}, 그 외 ${won(s.fixedOther)})`:`월 임금의 ${s.rateEmployer}% (건설 ${s.rateEmployerConstruction}%)`}, 단기 기간 임금의 ${s.rateShort}%, 한 사람당 기본료 ${won(s.perPersonFee)}. 어느 쪽이든 법 상한을 넘지 않게 자동으로 깎여요. 급여는 사장님이 일하는 사람에게 직접 줘요.</p>
+    <h3>사장님별 한 달 청구서</h3>
+    ${inv?`<div class="tablewrap"><table><tr><th>달</th><th>사장님</th><th>건수</th><th>합계</th><th>안 낸 돈</th><th></th></tr>${inv}</table></div>`:'<div class="box muted">아직 요금이 없어요.</div>'}
+    <h3>건별 요금</h3>
+    ${db.fees.length?'':'<div class="box muted">「연결 관리」에서 근로계약 확인을 누르면 생겨요.</div>'}
+    ${db.fees.slice().reverse().map(f=>{const m=find('matches',f.match)||{},j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{};
+      return `<div class="box"><div class="row"><div class="l"><b>${won(f.amount)}</b> <span class="pill">${esc(f.who)}</span>
+      <div class="muted">${esc(f.who==='사장님'?e.shop:w.name)} · ${esc(j.kind)} · ${esc(f.how||'')}</div><div class="muted">기준 임금 ${won(f.base)} · 법 상한 ${won(f.cap)} · ${esc(f.date||'')}</div></div>
+      <div><span class="pill ${f.status==='결제 완료'?'ok':f.status==='해당 없음'?'':'warn'}">${esc(f.status)}</span></div></div>
+      ${f.status==='미결제'?`<div class="btns"><button class="btn ok" onclick="pay('${f.id}')">결제 완료로 표시</button></div>`:(f.paidDate?`<div class="muted">결제일 ${esc(f.paidDate)}</div>`:'')}
+      ${f.refundNote?`<div class="muted">${esc(f.refundNote)}</div>`:''}
+      <div class="btns">${f.who==='사장님'&&f.amount>0&&!f.quitDate&&(f.status==='미결제'||f.status==='결제 완료')?`<button class="btn gray" onclick="earlyQuit('${f.id}')">일찍 그만둠 (환불 계산)</button>`:''}${f.status==='환불 필요'?`<button class="btn ok" onclick="refundDone('${f.id}')">환불 완료로 표시</button>`:''}</div></div>`}).join('')}`;
+  },
+
+  agreements(){
+    return `<h2>약정서</h2><p class="note">근로계약 확인 때 소개요금약정서가 자동으로 만들어져요. 보관은 2년이에요. 결근으로 끝난 연결은 무효로 바뀌어요.</p>
+    ${db.agreements.length?'':'<div class="box muted">아직 약정서가 없어요.</div>'}
+    ${db.agreements.slice().reverse().map(a=>{const m=find('matches',a.match)||{},j=find('jobs',m.job)||{},w=find('workers',m.worker)||{};
+      return `<div class="box"><b>${esc(w.name)} · ${esc(j.kind)} (${esc(j.start)}부터)</b><div class="muted">만든 날 ${esc(a.date)} · 보관 끝나는 날 ${esc(a.keepUntil)} · 서명: ${esc(a.signed)}</div>
+      ${a.signed==='서명 대기'?`<div class="btns"><button class="btn ok" onclick="sign('${a.id}')">서명 받음으로 표시</button></div>`:''}</div>`}).join('')}`;
+  },
+
+  reviews(){
+    const done = db.matches.filter(m=>m.status==='근무 중'||m.status==='퇴사');
+    return `<h2>평가</h2><p class="note">첫 출근을 한 연결만 평가해요. 사장님 평가 때 「잘한 업무」를 고르면 일하는 사람에게 쌓여요 (타이미 배지). 마음에 든 사람은 다시 부를 사람에 넣어요.</p>
+    ${done.length?'':'<div class="box muted">첫 출근한 연결이 아직 없어요.</div>'}
+    ${done.map(m=>{const j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{};
+      const rs=db.reviews.filter(r=>r.match===m.id);
+      return `<div class="box"><b>${esc(w.name)} ↔ ${esc(e.shop)}</b> <span class="muted">${esc(j.kind)} (${esc(j.start)}부터)</span>
+      ${rs.map(r=>`<div class="muted">${esc(r.from)} → ${'★'.repeat(r.star)} ${esc(r.text)}${r.badges&&r.badges.length?' · 잘한 업무: '+esc(r.badges.join(', ')):''}</div>`).join('')}
+      <div class="btns"><button class="btn gray" onclick="review('${m.id}','사장님이 일한 사람을')">사장님 평가 넣기</button><button class="btn gray" onclick="review('${m.id}','일한 사람이 사장님을')">일한 사람 평가 넣기</button></div></div>`}).join('')}`;
+  },
+
+  ledger(){
+    return `<h2>장부</h2><p class="note">구직접수 및 직업소개대장을 따로 적지 않아요. 저장 칸에서 자동으로 뽑아요.</p>
+    <div class="tablewrap"><table><tr><th>형태</th><th>시작일</th><th>일하는 사람</th><th>사장님</th><th>직종</th><th>급여</th><th>상태</th><th>사장님 요금</th><th>결제</th></tr>
+    ${db.matches.map(m=>{const j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{};
+      const f=db.fees.find(x=>x.match===m.id&&x.who==='사장님');
+      return `<tr><td>${esc(j.term||'장기')}</td><td>${esc(j.start)}</td><td>${esc(w.name)}</td><td>${esc(e.shop)}</td><td>${esc(j.kind)}</td><td>${esc(payText(j))}</td><td>${esc(m.status)}</td><td>${f?won(f.amount):'-'}</td><td>${f?esc(f.status):'-'}</td></tr>`}).join('')}
+    </table></div><div class="btns"><button class="btn gray" onclick="window.print()">인쇄</button></div>`;
+  },
+
+  settings(){
+    const s=db.settings;
+    const f=(k,t,type='text')=>`<label>${t}</label><input name="${k}" type="${type}" value="${esc(s[k])}">`;
+    return `<h2>설정</h2><p class="note">여기서만 고쳐요. 관리자 화면과 손님 첫 화면이 모두 이 값을 읽어 가요.</p>
+    <form class="box" onsubmit="saveSettings(event)"><b>소개소 정보 (모든 페이지 맨 아래)</b>
+      ${f('name','소개소 이름')}${f('ceo','대표자')}${f('phone','전화번호')}${f('email','이메일')}${f('place','위치')}${f('bizNo','사업자등록번호')}${f('regNo','유료직업소개 등록번호')}${f('infoNo','직업정보제공사업 신고번호')}
+      <b style="display:block;margin-top:14px">약관·환불 규정 (손님 화면 「이용약관」 페이지에 그대로 나가요)</b>
+      ${f('policyDate','약관 시행일 (예: 2027-06-01)')}${f('refund1','장기 - 1개월 안에 그만두면 돌려주는 비율 (%)','number')}${f('refund2','장기 - 1~3개월 사이에 그만두면 돌려주는 비율 (%)','number')}
+      <b style="display:block;margin-top:14px">업종 대표 사진 (공고에 사진이 없을 때 대신 나가요)</b>
+      <div class="thumbs">${['식당','그 외','건설'].map(c=>`<div class="thumb ${catPhoto(c)?'ok':''}">${catPhoto(c)?`<img src="${catPhoto(c)}">`:'<div style="width:86px;height:64px;border-radius:8px;background:#e5e7eb"></div>'}<small>${c}</small><label style="display:block"><button type="button" onclick="this.nextElementSibling.click()">${catPhoto(c)?'바꾸기':'올리기'}</button><input type="file" accept="image/*" style="display:none" onchange="setCatPhoto('${c}',this.files)"></label></div>`).join('')}</div>
+      <p class="muted">무료 사진: unsplash.com, pexels.com, gongu.copyright.or.kr (공유마당)</p>
+      <b style="display:block;margin-top:14px">손님 첫 화면 약속 3개</b>
+      ${f('promise1','약속 1')}${f('promise2','약속 2')}${f('promise3','약속 3')}
+      <b style="display:block;margin-top:14px">약속 3개 - 영어 (손님이 English를 누르면 나가요. 비우면 한국어가 나가요)</b>
+      ${f('promise1_en','Promise 1')}${f('promise2_en','Promise 2')}${f('promise3_en','Promise 3')}
+      <b style="display:block;margin-top:14px">자주 묻는 질문 (한 줄에 하나, 질문|답)</b>
+      <textarea name="faq" rows="8">${esc(s.faq)}</textarea>
+      <b style="display:block;margin-top:14px">자주 묻는 질문 - 영어 (한 줄에 하나, Question|Answer)</b>
+      <textarea name="faq_en" rows="8">${esc(s.faq_en||'')}</textarea>
+      <b style="display:block;margin-top:14px">법 상한 (%)</b>
+      ${f('capEmployer','사장님 상한','number')}${f('capEmployerConstruction','사장님 상한 - 건설일용','number')}${f('capWorker','일하는 사람 상한','number')}
+      <b style="display:block;margin-top:14px">장기 요금 방식</b>
+      <label>방식</label><select name="feeMode"><option value="rate" ${s.feeMode!=='fixed'?'selected':''}>월 임금의 몇 %</option><option value="fixed" ${s.feeMode==='fixed'?'selected':''}>업종별 정액</option></select>
+      ${f('rateEmployer','비율 - 사장님 (%)','number')}${f('rateEmployerConstruction','비율 - 건설 (%)','number')}
+      ${f('fixedRestaurant','정액 - 식당 (원)','number')}${f('fixedOther','정액 - 그 외 (원)','number')}
+      <b style="display:block;margin-top:14px">단기 요금</b>
+      ${f('rateShort','사장님 (기간 임금의 %)','number')}
+      <b style="display:block;margin-top:14px">타이미 방식 규칙</b>
+      ${f('perPersonFee','한 사람당 기본료 (원, 같은 달 같은 사람은 한 번. 0이면 없음)','number')}
+      <label>단기로 만난 사람을 같은 사장님이 장기로 뽑으면</label><select name="hireFree"><option value="yes" ${s.hireFree==='yes'?'selected':''}>무료 (타이미 방식)</option><option value="no" ${s.hireFree!=='yes'?'selected':''}>장기 요금을 받음</option></select>
+      ${f('noShowLimit','결근 몇 번이면 확정 막기','number')}
+      <p class="muted">어느 방식이든 법 상한(기준 임금의 ${s.capEmployer}%, 건설 ${s.capEmployerConstruction}%)을 넘으면 상한까지만 받아요. 장기 기준 임금은 월 임금 × 계약 개월 수, 3개월이 넘거나 기간이 없으면 3개월로 봐요.</p>
+      ${f('rateWorker','일하는 사람 (%, 0이면 무료)','number')}
+      <b style="display:block;margin-top:14px">기준 금액</b>
+      ${f('minWageHour','최저임금 (시급, 원)','number')}${f('hoursMonth','월 환산 시간 (시간)','number')}${f('memberFeeMonth','회원제 월 회비 (원)','number')}
+      <div class="btns"><button class="btn">저장</button></div></form>
+    ${db.employers.some(e=>e.sample)||db.jobs.some(j=>j.sample)?`<div class="box"><b>연습용 샘플 지우기</b><p class="muted">실제 운영을 시작하기 전에 샘플 기록을 지워요.</p><div class="btns"><button class="btn bad" onclick="clearSamples()">샘플 지우기</button></div></div>`:''}`;
+  }
+};
+
+/* ===== 버튼 동작 ===== */
+function addJob(ev){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+  if(d.term==='장기'&&Number(d.months)>0&&Number(d.months)<3){toast('3개월 미만은 단기 공고로 올려 주세요.');return;}
+  const j={id:uid('j'),term:d.term,employer:d.employer,kind:d.kind,cat:d.cat,start:d.start,months:Number(d.months||0),workDays:Number(d.workDays||0),dayHours:Number(d.dayHours||0),days:d.days,time:d.time,gu:d.gu,payType:d.payType,pay:Number(d.pay),count:Number(d.count),status:'모집 중',note:d.note||''};
+  if(belowMin(j)){toast('최저임금보다 낮아서 저장하지 않았어요.');return;}
+  db.jobs.push(j); save();render();toast('공고를 올렸어요');}
+function setJob(id,st){find('jobs',id).status=st;save();render();}
+function toggleId(id){const w=find('workers',id);w.idChecked=!w.idChecked;save();render();}
+function toggleMember(id){const w=find('workers',id);w.member=!w.member;save();render();}
+function resetNoShow(id){const w=find('workers',id);w.noShow=0;save();render();toast('결근 기록을 지웠어요');}
+function toggleEmp(id){const e=find('employers',id);e.ok=!e.ok;save();render();}
+function addEmpPhotos(eid,files){ const e=find('employers',eid); shrinkAll(files,arr=>{ e.photos=e.photos||[]; arr.forEach(src=>e.photos.push({src,ok:false,date:today()})); if(save()){render();toast('사진을 넣었어요. 확인한 뒤 승인해 주세요.');} }); }
+/* 찾아가서 만난 가게를 직접 등록 (PJ가 찍은 사진은 바로 승인) */
+function addEmployer(ev){ ev.preventDefault(); const form=ev.target; const d=Object.fromEntries(new FormData(form));
+  const e={id:uid('e'),shop:d.shop.trim(),boss:d.boss||'',phone:d.phone.trim(),gu:d.gu,bizNo:d.bizNo||'',ok:false,favs:[],photos:[],from:'방문',date:today()};
+  const files=form.querySelector('input[name=photos]').files;
+  const done=()=>{ db.employers.push(e); if(save()){ form.reset(); render(); toast(e.shop+' 가게를 등록했어요'); } };
+  if(files.length) shrinkAll(files,arr=>{ arr.forEach(src=>e.photos.push({src,ok:true,date:today()})); done(); }); else done(); }
+/* 손님 첫 화면 맨 위 「함께하는 우리 동네 가게」에 소개 */
+function toggleShowcase(eid){ const e=find('employers',eid), id='s'+eid;
+  if(find('showcase',id)){ db.showcase=db.showcase.filter(x=>x.id!==id); save(); render(); toast('첫 화면 소개를 껐어요'); return; }
+  const p=(e.photos||[]).find(x=>x.ok); if(!p){ toast('승인된 가게 사진이 있어야 해요. 사진을 먼저 넣고 승인해 주세요.'); return; }
+  if(!confirm(e.shop+' 사장님이 가게 이름과 사진을 첫 화면에 소개하는 데 동의했나요?')) return;
+  const line=prompt('첫 화면에 나갈 한 줄 소개 (예: 잠실 30년 된 한식당)', e.line||''); if(line===null) return;
+  const lineEn=prompt('영어 한 줄 소개 (비워도 돼요. 예: 30-year-old Korean restaurant)', e.line_en||''); if(lineEn===null) return;
+  e.line=line.slice(0,40); e.line_en=lineEn.slice(0,60); db.showcase.push({id,employer:eid,shop:e.shop,gu:e.gu,photo:p.src,line:e.line,line_en:e.line_en,date:today()});
+  if(save()){ render(); toast('첫 화면에 소개했어요'); } }
+function photoOk(eid,i){ const e=find('employers',eid); e.photos[i].ok=true; save(); render(); }
+function photoDel(eid,i){ const e=find('employers',eid); const src=e.photos[i].src; e.photos.splice(i,1); db.jobs.forEach(j=>{ if(j.photo===src) j.photo=''; }); db.showcase=db.showcase.filter(x=>x.photo!==src); save(); render(); }
+function setJobPhoto(jid,src){ find('jobs',jid).photo=src; save(); render(); }
+function setJobPhotoFromEmp(jid,eid,i){ const e=find('employers',eid); setJobPhoto(jid,e.photos[i].src); toast('공고 사진을 바꿨어요'); }
+function uploadJobPhoto(jid,files){ shrinkAll(files,arr=>{ if(arr[0]){ find('jobs',jid).photo=arr[0]; if(save()){render();toast('공고 사진을 올렸어요');} } }); }
+function setCatPhoto(cat,files){ shrinkAll(files,arr=>{ if(arr[0]){ db.settings.catPhotos=db.settings.catPhotos||{}; db.settings.catPhotos[cat]=arr[0]; if(save()){render();toast(cat+' 대표 사진을 넣었어요');} } }); }
+function inqDone(id){find('inquiries',id).done=true;save();render();}
+function inqToEmployer(id){const q=find('inquiries',id);
+  db.employers.push({id:uid('e'),shop:q.shop,boss:q.boss,bizNo:'(확인 필요)',phone:q.phone,gu:q.gu,ok:false,favs:[],photos:(q.photos||[]).map(p=>({src:p.src,ok:false,date:q.date}))});
+  q.done=true;save();render();toast('사장님으로 등록했어요. 사업자번호를 확인해 주세요.');}
+function addMatch(ev){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));if(!d.job){toast('모집 중인 공고가 없어요');return;}
+  db.matches.push({id:uid('m'),job:d.job,worker:d.worker,status:'지원',contractDate:'',from:'전화'});save();render();toast('지원을 넣었어요');}
+function confirmMatch(id){const m=find('matches',id),w=find('workers',m.worker),s=db.settings;
+  if(!w.idChecked){toast('신분 확인이 안 된 사람이라 확정할 수 없어요. 「사람 관리」에서 먼저 확인해 주세요.');return;}
+  if((w.noShow||0)>=Number(s.noShowLimit)){toast('결근이 '+w.noShow+'번이라 확정할 수 없어요. 「사람 관리」에서 기록을 지우면 풀려요.');return;}
+  const jj=find('jobs',m.job)||{};
+  if(jj.status!=='모집 중'){toast('이 공고는 '+jj.status+' 상태예요.');return;}
+  if(w.visaEnd && w.visaEnd < endDate(jj)){toast('체류 기간이 일하는 기간 안에 끝나요. 확정할 수 없어요.');return;}
+  m.status='확정';syncJob(m.job);save();render();toast('확정했어요. 근로조건 확인서를 뽑고, 근로계약이 맺어지면 「근로계약 확인」을 눌러 주세요.');}
+function contract(id){const m=find('matches',id);if(!makeFees(m))return;
+  m.contractDate=today();const d=new Date();d.setFullYear(d.getFullYear()+2);
+  db.agreements.push({id:uid('a'),match:id,date:today(),keepUntil:d.toISOString().slice(0,10),signed:'서명 대기'});
+  save();render();toast('요금과 약정서를 자동으로 만들었어요');}
+function setMatch(id,st){const m=find('matches',id);m.status=st;syncJob(m.job);save();render();}
+function cancelMatch(id){const m=find('matches',id),w=find('workers',m.worker);if(m.status==='확정')w.cancels=(w.cancels||0)+1;
+  m.status='취소';dropFees(id);syncJob(m.job);save();render();toast('취소했어요. 인원이 비면 공고가 다시 「모집 중」이 돼요.');}
+/* 타이미: 결근이면 요금 없음, 결근 쌓이면 신청 막힘 */
+function noShow(id){const m=find('matches',id),w=find('workers',m.worker);
+  m.status='결근';w.noShow=(w.noShow||0)+1;dropFees(id);syncJob(m.job);save();render();toast('결근으로 바꿨어요. 이 연결의 요금은 지우고, 공고는 다시 「모집 중」이 돼요.');}
+function dropFees(mid){db.fees=db.fees.filter(f=>!(f.match===mid&&f.status!=='결제 완료'));db.agreements.forEach(a=>{if(a.match===mid&&a.signed!=='무효')a.signed='무효';});}
+/* 일찍 그만둠: 장기는 기간별 비율만큼, 단기는 일하지 않은 날만큼 돌려줘요 (이용약관 제7조와 같은 규칙) */
+function earlyQuit(id){
+  const f=find('fees',id), m=find('matches',f.match)||{}, j=find('jobs',m.job)||{}, s=db.settings;
+  let back=0, note='';
+  if(j.term==='단기'){
+    const days=Number(j.workDays)||1; const w=prompt('단기 '+days+'일 중 실제로 일한 날은 며칠인가요?', String(days)); if(w===null) return;
+    const wd=Math.max(0,Math.min(days,Number(w)||0)); back=Math.floor(f.amount*(days-wd)/days); note='단기 '+days+'일 중 '+wd+'일 일함';
+  } else {
+    const q=prompt('그만둔 날을 적어 주세요 (예: 2027-02-10)', today()); if(!q) return;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(q)){ toast('날짜를 2027-02-10처럼 적어 주세요'); return; }
+    if(!confirm('일하는 사람 본인 사정(스스로 그만둠, 본인 잘못으로 해고)인가요?\n사장님 사정이면 「취소」를 누르세요. 그때는 돌려주지 않아요.')){ f.quitDate=q; f.refundNote=q+' 그만둠 · 사장님 사정이라 환불 없음'; save(); render(); return; }
+    const start=m.contractDate||j.start||f.date; const d=Math.floor((new Date(q)-new Date(start))/864e5);
+    const r = d<=30 ? Number(s.refund1)||0 : d<=91 ? Number(s.refund2)||0 : 0;
+    back=Math.floor(f.amount*r/100); note=q+' 그만둠 ('+start+'부터 '+d+'일) · '+r+'% 환불';
+  }
+  f.quitDate=today();
+  if(f.status==='미결제'){ f.amount-=back; f.refundNote=note+' → 청구 금액에서 '+won(back)+' 뺌'; }
+  else if(back>0){ f.refundAmount=back; f.status='환불 필요'; f.refundNote=note+' → '+won(back)+' 돌려줘야 해요'; }
+  else { f.refundNote=note+' → 돌려줄 돈 없음'; }
+  save(); render(); toast(back?won(back)+' 환불로 계산했어요':'돌려줄 돈은 없어요');
+}
+function refundDone(id){const f=find('fees',id);f.status='환불 완료';f.refundDate=today();f.refundNote=(f.refundNote||'')+' · '+today()+' 환불 완료';save();render();toast('환불 완료로 표시했어요');}
+function pay(id){const f=find('fees',id);f.status='결제 완료';f.paidDate=today();save();render();toast('결제 완료로 표시했어요');}
+function sign(id){find('agreements',id).signed='서명 완료';save();render();}
+function review(mid,from){const star=Number(prompt('별점 1~5','5'));if(!(star>=1&&star<=5))return;const text=prompt('한 줄 후기','')||'';
+  let badges=[];const m=find('matches',mid);
+  if(from.startsWith('사장님')){
+    const pick=prompt('잘한 업무를 쉼표로 적어 주세요. 없으면 비워 두세요.\n('+BADGES.join(', ')+')','')||'';
+    badges=pick.split(',').map(x=>x.trim()).filter(Boolean);
+    const w=find('workers',m.worker);w.badges=w.badges||{};badges.forEach(b=>w.badges[b]=(w.badges[b]||0)+1);
+    const e=find('employers',(find('jobs',m.job)||{}).employer);
+    if(e&&!(e.favs||[]).includes(w.id)&&confirm('이 사람을 '+e.shop+'의 「다시 부를 사람」에 넣을까요?')){e.favs=e.favs||[];e.favs.push(w.id);}
+  }
+  db.reviews.push({id:uid('r'),match:mid,from,star,text,badges});
+  /* 손님 화면 「일해 본 분들의 한 줄」용 (이름 없이) */
+  db.settings.voices = db.reviews.filter(r=>r.from.startsWith('일한')&&r.text).slice(-4).map(r=>{const mm=find('matches',r.match)||{},jj=find('jobs',mm.job)||{};return {star:r.star,text:r.text,kind:jj.kind||'',gu:jj.gu||''};});
+  save();render();toast('평가를 넣었어요');}
+/* 근로조건 확인서 (타이미: 근로조건통지서 자동 작성) */
+function printTerms(mid){const m=find('matches',mid),j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{},s=db.settings;
+  const rows=[['사업장',e.shop],['대표',e.boss],['일하는 사람',w.name],['일',j.kind],['근무 형태',j.term],['근무 시작일',j.start],['기간',periodText(j)],['근무 요일',j.days],['근무 시간',j.time],['근무 장소',j.gu+'구'],['급여',payText(j)],['급여 주는 사람','사업주가 근로자에게 직접 지급']];
+  const html=`<html><head><meta charset="UTF-8"><title>근로조건 확인서</title><style>body{font-family:"Malgun Gothic",sans-serif;padding:30px}table{border-collapse:collapse;width:100%}td{border:1px solid #333;padding:8px}td:first-child{width:30%;background:#f3f3f3}</style></head><body><h2>근로조건 확인서</h2><table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><p>고용관계 당사자는 사업주와 근로자입니다. ${esc(s.name)}는 근로계약 체결을 알선하는 직업소개소입니다.</p><p>${esc(s.name)} · ${esc(s.phone)} · 등록번호 ${esc(s.regNo)}</p><p>확인일 ${today()}</p></body></html>`;
+  const wnd=window.open('','_blank');if(wnd){wnd.document.write(html);wnd.document.close();wnd.print();}}
+function printInvoice(k){const [ym,eid]=k.split('|');const e=find('employers',eid)||{},s=db.settings;
+  const fs=db.fees.filter(f=>{const m=find('matches',f.match)||{},j=find('jobs',m.job)||{};return f.who==='사장님'&&(f.date||'').slice(0,7)===ym&&j.employer===eid;});
+  const rows=fs.map(f=>{const m=find('matches',f.match)||{},j=find('jobs',m.job)||{},w=find('workers',m.worker)||{};return `<tr><td>${esc(f.date)}</td><td>${esc(w.name)}</td><td>${esc(j.kind)}</td><td>${esc(f.how)}</td><td style="text-align:right">${won(f.amount)}</td><td>${esc(f.status)}</td></tr>`;}).join('');
+  const html=`<html><head><meta charset="UTF-8"><title>청구서</title><style>body{font-family:"Malgun Gothic",sans-serif;padding:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px}</style></head><body><h2>소개요금 청구서 (${esc(ym)})</h2><p>${esc(e.shop)} 귀하</p><table><tr><th>날짜</th><th>일한 사람</th><th>일</th><th>계산</th><th>금액</th><th>상태</th></tr>${rows}</table><p><b>합계 ${won(fs.reduce((a,f)=>a+f.amount,0))}</b></p><p>${esc(s.name)} · ${esc(s.phone)} · 등록번호 ${esc(s.regNo)}</p></body></html>`;
+  const wnd=window.open('','_blank');if(wnd){wnd.document.write(html);wnd.document.close();wnd.print();}}
+function saveSettings(ev){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));const n={...db.settings};
+  for(const k in d){n[k]=(typeof db.settings[k]==='number')?Number(d[k]):d[k];}
+  if(n.feeMode==='rate'&&(n.rateEmployer>n.capEmployer||n.rateEmployerConstruction>n.capEmployerConstruction)||n.rateWorker>n.capWorker){toast('요율이 상한을 넘어서 저장하지 않았어요');return;}
+  db.settings=n;save();render();toast('설정을 저장했어요. 두 화면에 바로 반영돼요.');}
+
+/* 연습용 샘플 넣기 / 새로 불러오기 / 샘플 지우기 */
+function loadSample(){ if(!confirm('연습용 샘플(가게 2곳, 사람 2명, 공고 3개)을 넣을까요? 실제 운영 전에 「설정」 맨 아래에서 지울 수 있어요.')) return;
+  const s=sample(); ['employers','workers','jobs','matches'].forEach(c=>db[c]=s[c].map(o=>({...o,sample:true}))); save(); render(); toast('샘플을 넣었어요'); }
+async function reloadAll(){ syncTag('불러오는 중'); await saving; await loadAll(); syncTag('저장됨','#86efac'); render(); toast('새로 불러왔어요'); }
+function clearSamples(){ if(!confirm('샘플 표시가 붙은 기록(가게·사람·공고·연결)과 거기 딸린 요금·약정서·평가를 모두 지울까요? 되돌릴 수 없어요.')) return;
+  const ms=db.matches.filter(m=>m.sample||(find('jobs',m.job)||{}).sample).map(m=>m.id);
+  ['employers','workers','jobs'].forEach(c=>db[c]=db[c].filter(o=>!o.sample)); db.matches=db.matches.filter(m=>!ms.includes(m.id));
+  ['fees','agreements','reviews'].forEach(c=>db[c]=db[c].filter(o=>!ms.includes(o.match))); save(); render(); toast('샘플을 지웠어요'); }
+window.boot = boot;
+if(window.FB) window.FB.onAuth(boot);
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용약관 · 개인정보처리방침 - 톡코리아커넥트</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--main:#0f766e;--ink:#1c1917;--sub:#57534e;--line:#e7e5e4;--bg:#fafaf9;--sun:#fde68a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans KR",-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.75}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-size:20px;font-weight:900;color:var(--main);text-decoration:none}
+  .home{border:2px solid var(--main);color:var(--main);background:#fff;border-radius:24px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;-webkit-overflow-scrolling:touch}
+  .tabs a{flex:0 0 auto;border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:#fff}
+  .tabs a.on{background:var(--ink);color:#fff}
+  section{background:#fff;border-radius:16px;padding:22px 20px;margin:0 0 18px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  h1{font-size:32px;line-height:1.4;margin:22px 0 4px}
+  h2{font-size:24px;margin:0 0 6px}
+  h3{font-size:18px;margin:22px 0 6px}
+  p,li{margin:6px 0}
+  ul,ol{padding-left:22px}
+  .sub{color:var(--sub);font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{background:#f5f5f4;white-space:nowrap}
+  .box{background:var(--sun);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .top{display:block;text-align:right;font-size:14px;margin-top:12px;color:var(--main)}
+  footer{background:#1c1917;color:#d6d3d1;font-size:13px;padding:22px 0 40px;margin-top:10px}
+  @media (max-width:600px){ h1{font-size:26px} h2{font-size:21px} h3{font-size:17px} body{font-size:15px} section{padding:18px 15px} table{font-size:14px} th{white-space:normal} }
+</style>
+</head>
+<body>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', authDomain:'tkc-jobs.firebaseapp.com', projectId:'tkc-jobs', storageBucket:'tkc-jobs.firebasestorage.app', messagingSenderId:'1070939014519', appId:'1:1070939014519:web:a3e4fbe6d5db911a560d72' });
+window.FB = { db:getFirestore(app), doc, getDoc };
+if(window.start) window.start();
+</script>
+<header><div class="wrap"><a class="logo" href="index.html" id="logo">톡코리아커넥트</a><div style="display:flex;gap:8px"><button class="home" id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" style="cursor:pointer;border-color:#1c1917;color:#1c1917">English</button><a class="home" href="index.html" id="homeBtn">홈으로 가기</a></div></div></header>
+<div class="wrap">
+  <h1 id="title">이용약관과 정책</h1>
+  <div class="sub">이 페이지의 소개소 정보와 요금 숫자는 관리자 화면 「설정」 값을 그대로 읽어 와요.</div>
+  <nav class="tabs" id="tabs">
+    <a href="#terms">이용약관</a><a href="#refund">소개요금·환불</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#rules">운영 원칙</a><a href="#biz">사업자 정보</a>
+  </nav>
+  <div id="app"><section>불러오는 중이에요...</section></div>
+</div>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => Number(n||0).toLocaleString('ko-KR') + '원';
+const DEF = { name:'톡코리아커넥트', ceo:'(대표자 이름)', phone:'(전화번호)', email:'(이메일)', place:'(위치)', bizNo:'(사업자등록번호)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
+  policyDate:'2027-06-01', refund1:80, refund2:50, capEmployer:30, capEmployerConstruction:10, capWorker:1, feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10,
+  fixedRestaurant:0, fixedOther:0, rateShort:10, perPersonFee:0, hireFree:'yes', noShowLimit:2, rateWorker:0 };
+let S = {...DEF};
+const TOPLINK = () => '<a class="top" href="#title">'+(LANG==='en'?'Back to top':'맨 위로')+'</a>';
+
+let LANG = (new URLSearchParams(location.search).get('lang')==='en') ? 'en' : (()=>{ try{ return localStorage.getItem('tkc_lang')||'ko'; }catch(e){ return 'ko'; } })();
+function setLang(l){ LANG=l; try{ localStorage.setItem('tkc_lang',l); }catch(e){} render(); }
+function render(){
+  document.documentElement.lang=LANG;
+  document.getElementById('langBtn').textContent = LANG==='en' ? '한국어' : 'English';
+  document.getElementById('homeBtn').textContent = LANG==='en' ? 'Home' : '홈으로 가기';
+  document.getElementById('title').textContent = LANG==='en' ? 'Terms and policies' : '이용약관과 정책';
+  const tabs=document.querySelectorAll('#tabs a'); const tl = LANG==='en' ? ['Terms','Fees & refunds','Privacy policy','Our rules','Business info'] : ['이용약관','소개요금·환불','개인정보처리방침','운영 원칙','사업자 정보'];
+  tabs.forEach((a,i)=>{ a.innerHTML = i===2 ? '<b>'+tl[i]+'</b>' : tl[i]; });
+  document.querySelector('.sub').textContent = LANG==='en' ? 'The Korean version is the official text. This English version is for your understanding.' : '이 페이지의 소개소 정보와 요금 숫자는 관리자 화면 「설정」 값을 그대로 읽어 와요.';
+  if(LANG==='en') return renderEn();
+  const s=S, n=esc(s.name);
+  const workerFee = Number(s.rateWorker)>0
+    ? `일하는 분은 근로계약을 맺은 뒤, 미리 서면으로 약정한 경우에만 약정 임금의 ${esc(s.rateWorker)}%를 내요. 법 상한은 ${esc(s.capWorker)}%예요.`
+    : `일하는 분은 소개요금을 내지 않아요. 0원이에요.`;
+  const longFee = s.feeMode==='fixed'
+    ? `업종별 정액으로 받아요. 식당 ${won(s.fixedRestaurant)}, 그 밖의 업종 ${won(s.fixedOther)}예요. 정액이 법 상한보다 많으면 상한까지만 받아요.`
+    : `기준 임금의 ${esc(s.rateEmployer)}%를 받아요. 건설 일용직은 ${esc(s.rateEmployerConstruction)}%예요.`;
+  document.getElementById('app').innerHTML = `
+  <section id="terms">
+    <h2>이용약관</h2><div class="sub">시행일 ${esc(s.policyDate)}</div>
+    <h3>제1조 목적</h3>
+    <p>이 약관은 ${n}(이하 「소개소」)가 운영하는 홈페이지와 직업소개 서비스를 이용할 때 지켜야 할 내용을 정해요.</p>
+    <h3>제2조 소개소가 하는 일</h3>
+    <ol>
+      <li>소개소는 「직업안정법」에 따라 구청에 등록한 국내 유료직업소개사업자예요. 등록번호는 ${esc(s.regNo)}예요.</li>
+      <li>소개소는 일할 사람을 찾는 사장님(구인자)과 일을 찾는 분(구직자) 사이에 근로계약이 맺어지도록 연결해요.</li>
+      <li>고용관계의 당사자는 사장님과 일하는 분이에요. 소개소는 급여를 주지 않고, 일을 지시하거나 출퇴근을 관리하지 않아요.</li>
+    </ol>
+    <h3>제3조 일하는 분의 이용</h3>
+    <ol>
+      <li>공고를 보고 이름, 전화번호, 할 수 있는 일을 적어 신청해요. 면접이나 이력서가 없어도 돼요.</li>
+      <li>소개소가 전화로 확인한 뒤 확정해요. 확정된 뒤 사장님과 근로계약을 맺어요.</li>
+      <li>신청 내용은 사실대로 적어야 해요. 외국인은 체류자격과 기간을 확인한 뒤 연결해요.</li>
+      <li>만 18세 이상만 신청할 수 있어요.</li>
+    </ol>
+    <h3>제4조 사장님의 이용</h3>
+    <ol>
+      <li>홈페이지의 「구인 문의」나 전화로 신청해요. 소개소는 사업자 정보를 확인한 뒤 공고를 올려요.</li>
+      <li>허가나 신고가 필요한 업종이면 그 여부를 확인해요.</li>
+      <li>근로조건은 사실대로 알려 주셔야 해요. 최저임금보다 낮은 공고는 받지 않아요.</li>
+      <li>임금체불로 명단이 공개된 사업주라면, 소개소는 그 사실을 일하는 분에게 알려요.</li>
+      <li>사장님이 올린 가게 사진은 소개소가 확인한 뒤 공고에 써요. 사진에 사람 얼굴이 있으면 그 사람의 동의를 받아야 해요.</li>
+    </ol>
+    <h3>제5조 확정과 취소</h3>
+    <ol>
+      <li>확정된 일을 못 하게 되면 미리 소개소에 알려 주세요. 다른 분을 바로 연결해요.</li>
+      <li>연락 없이 일하러 가지 않는 일이 ${esc(s.noShowLimit)}번 생기면 한동안 새 신청이 막혀요.</li>
+      <li>사장님이 확정된 일을 취소하실 때도 미리 알려 주세요. 공고는 다시 모집 중으로 바뀌어요.</li>
+    </ol>
+    <h3>제6조 소개요금</h3>
+    <p>요금은 다음 「소개요금·환불」에 적은 대로 받아요. 고용노동부가 고시한 상한을 넘지 않아요.</p>
+    <h3>제7조 개인정보</h3>
+    <p>개인정보는 아래 「개인정보처리방침」에 따라 다뤄요.</p>
+    <h3>제8조 분쟁과 신고</h3>
+    <p>소개소와 생긴 문제는 먼저 소개소에 알려 주세요. 해결되지 않으면 소개소를 등록받은 구청에 신고할 수 있어요.</p>
+    <h3>부칙</h3><p>이 약관은 ${esc(s.policyDate)}부터 시행해요.</p>
+    ${TOPLINK()}
+  </section>
+
+  <section id="refund">
+    <h2>소개요금·환불 규정</h2>
+    <div class="box">요금은 근로계약을 맺은 뒤에만 받아요. 미리 받는 돈(선급금)이나 보증금은 받지 않아요.</div>
+    <h3>사장님 요금</h3>
+    <table>
+      <tr><th>장기 일 (3개월 이상 또는 기간 없음)</th><td>${longFee} 기준 임금은 월 임금 × 계약 개월 수예요. 계약이 3개월을 넘거나 기간이 없으면 3개월분으로 계산해요.</td></tr>
+      <tr><th>단기 일 (3개월 미만)</th><td>그 기간 임금의 ${esc(s.rateShort)}%를 받아요.</td></tr>
+      ${Number(s.perPersonFee)>0?`<tr><th>한 사람당 기본료</th><td>${won(s.perPersonFee)}. 같은 달에 같은 사람이면 한 번만 받아요.</td></tr>`:''}
+      ${s.hireFree==='yes'?`<tr><th>단기로 만난 분을 장기로 채용</th><td>같은 사장님이 단기로 일한 분을 장기로 채용하면 장기 요금을 받지 않아요.</td></tr>`:''}
+      <tr><th>법 상한</th><td>기준 임금의 ${esc(s.capEmployer)}%, 건설 일용직은 ${esc(s.capEmployerConstruction)}%까지만 받아요. 어떤 방식이든 이 상한을 넘으면 상한까지만 받아요.</td></tr>
+    </table>
+    <h3>일하는 분 요금</h3>
+    <p>${workerFee}</p>
+    <h3>청구와 결제</h3>
+    <ol>
+      <li>사장님 요금은 한 달에 한 번 청구서로 알려 드려요.</li>
+      <li>계좌이체로 내시면 돼요. 카드 결제를 열면, 카드로 내셔도 금액은 같아요. 카드 수수료를 더 받지 않아요.</li>
+      <li>일하는 분이 일하러 오지 않아 일이 없었으면 요금도 없어요.</li>
+    </ol>
+    <h3>환불 (일찍 그만둔 경우)</h3>
+    <table>
+      <tr><th>장기 일, 일을 시작한 날부터 1개월 안에 그만둠</th><td>받은 요금의 ${esc(s.refund1)}%를 돌려드려요.</td></tr>
+      <tr><th>장기 일, 1개월이 지나고 3개월 안에 그만둠</th><td>받은 요금의 ${esc(s.refund2)}%를 돌려드려요.</td></tr>
+      <tr><th>장기 일, 3개월이 지나서 그만둠</th><td>돌려드리지 않아요.</td></tr>
+      <tr><th>단기 일</th><td>일하기로 한 날 중 일하지 않은 날만큼 비율로 돌려드려요.</td></tr>
+    </table>
+    <ol>
+      <li>장기 일 환불은 일하는 분이 스스로 그만두었거나 본인 잘못으로 해고된 경우에만 해당해요. 사장님 사정으로 그만둔 경우에는 돌려드리지 않아요.</li>
+      <li>아직 요금을 내기 전이면 청구 금액에서 그만큼 빼요.</li>
+      <li>그만둔 사실을 알려 주신 날부터 14일 안에 사장님 계좌로 돌려드려요.</li>
+    </ol>
+    ${TOPLINK()}
+  </section>
+
+  <section id="privacy">
+    <h2>개인정보처리방침</h2><div class="sub">시행일 ${esc(s.policyDate)}</div>
+    <p>${n}는 「개인정보 보호법」을 지키며, 개인정보를 어떻게 다루는지 아래와 같이 알려 드려요.</p>
+    <h3>1. 무엇을, 왜 모으나요</h3>
+    <table>
+      <tr><th>누구</th><th>모으는 항목</th><th>쓰는 곳</th></tr>
+      <tr><td>일하는 분</td><td>이름, 전화번호, 할 수 있는 일, 국적 구분. 외국인은 체류자격과 만료일</td><td>일자리 연결, 확인 전화, 체류자격 확인, 법에 따른 장부 기록</td></tr>
+      <tr><td>사장님</td><td>가게 이름, 담당자 이름, 전화번호, 지역, 필요한 일, 가게 사진. 확인 단계에서 사업자등록번호</td><td>구인 확인, 공고 작성, 요금 청구</td></tr>
+      <tr><td>공통</td><td>일한 기록, 평가, 결근·취소 횟수</td><td>먼저 보여 주기와 배지, 결근 시 신청 제한</td></tr>
+    </table>
+    <p>주민등록번호는 모으지 않아요. 홈페이지는 광고용 쿠키나 방문 분석 도구를 쓰지 않아요.</p>
+    <h3>2. 얼마나 보관하나요</h3>
+    <ol>
+      <li>연결이 된 기록과 「직업안정법」에 따른 장부, 소개요금 약정서는 2년 동안 보관해요.</li>
+      <li>연결이 되지 않은 신청은 신청한 날부터 1년이 지나면 지워요.</li>
+      <li>지워 달라고 하시면 법으로 보관해야 하는 것을 빼고 바로 지워요.</li>
+    </ol>
+    <h3>3. 다른 사람에게 주나요</h3>
+    <p>일자리를 연결하려고 사장님에게 일하는 분의 이름, 전화번호, 할 수 있는 일을 알려 드려요. 신청할 때 이 내용에 동의를 받아요. 사장님 연락처도 확정된 일하는 분에게 알려 드려요. 그 밖에는 법에 따른 요청이 있을 때만 줘요.</p>
+    <h3>4. 맡겨서 처리하는 곳</h3>
+    <table>
+      <tr><th>맡긴 곳</th><th>맡긴 일</th></tr>
+      <tr><td>Google LLC (Firebase)</td><td>데이터 저장과 관리자 로그인. 저장 위치는 대한민국 서울이에요.</td></tr>
+      <tr><td>GitHub, Inc.</td><td>홈페이지 화면 파일을 보여 주는 일. 개인정보는 저장하지 않아요.</td></tr>
+    </table>
+    <h3>5. 어떻게 지우나요</h3>
+    <p>보관 기간이 지나면 데이터베이스에서 지워 되살릴 수 없게 해요. 종이 서류는 잘게 잘라 버려요.</p>
+    <h3>6. 정보주체의 권리</h3>
+    <p>누구나 자기 정보를 보여 달라고, 고쳐 달라고, 지워 달라고, 그만 쓰라고 요청할 수 있어요. 아래 책임자에게 전화나 이메일로 말씀해 주세요. 10일 안에 처리해 드려요.</p>
+    <h3>7. 안전하게 지키는 방법</h3>
+    <ol>
+      <li>관리자 화면은 정해진 관리자 계정으로만 들어갈 수 있어요.</li>
+      <li>손님 화면에서는 신청서를 보내기만 하고, 다른 사람 정보는 볼 수 없게 막아 두었어요.</li>
+      <li>정보가 오가는 길은 암호화돼요 (https).</li>
+    </ol>
+    <h3>8. 개인정보 보호책임자</h3>
+    <table>
+      <tr><th>책임자</th><td>${esc(s.ceo)} (대표)</td></tr>
+      <tr><th>전화</th><td>${esc(s.phone)}</td></tr>
+      <tr><th>이메일</th><td>${esc(s.email)}</td></tr>
+    </table>
+    <h3>9. 도움을 받을 수 있는 곳</h3>
+    <table>
+      <tr><td>개인정보침해 신고센터</td><td>118</td></tr>
+      <tr><td>개인정보 분쟁조정위원회</td><td>1833-6972</td></tr>
+      <tr><td>대검찰청</td><td>1301</td></tr>
+      <tr><td>경찰청</td><td>182</td></tr>
+    </table>
+    <h3>10. 바뀌는 경우</h3>
+    <p>이 방침이 바뀌면 시행 7일 전에 이 페이지에 알려 드려요. 지금 방침은 ${esc(s.policyDate)}부터 시행해요.</p>
+    ${TOPLINK()}
+  </section>
+
+  <section id="rules">
+    <h2>운영 원칙</h2>
+    <ol>
+      <li>구청에 등록한 직업소개소로서 법을 지켜요.</li>
+      <li>근로계약을 맺도록 연결만 해요. 파견이나 도급은 하지 않아요.</li>
+      <li>급여는 사장님이 일하는 분에게 직접 줘요. 소개소가 급여를 먼저 주거나 대신 받지 않아요.</li>
+      <li>일 지시와 출퇴근 관리는 사장님이 해요.</li>
+      <li>요금은 근로계약 뒤에만, 고시된 상한 안에서만 받아요.</li>
+      <li>급여는 숫자로 공개해요. 최저임금보다 낮은 공고는 올리지 않아요.</li>
+      <li>성별, 나이, 종교, 국적 같은 이유로 차별하는 공고는 받지 않아요.</li>
+      <li>소개소 이름이나 등록증을 다른 사람에게 빌려주지 않아요.</li>
+      <li>결혼중개업, 숙박업처럼 법이 함께 하지 못하게 한 사업은 하지 않아요.</li>
+    </ol>
+    ${TOPLINK()}
+  </section>
+
+  <section id="biz">
+    <h2>사업자 정보</h2>
+    <table>
+      <tr><th>상호</th><td>${n}</td></tr>
+      <tr><th>대표자</th><td>${esc(s.ceo)}</td></tr>
+      <tr><th>사업자등록번호</th><td>${esc(s.bizNo)}</td></tr>
+      <tr><th>유료직업소개사업 등록번호</th><td>${esc(s.regNo)}</td></tr>
+      <tr><th>직업정보제공사업 신고번호</th><td>${esc(s.infoNo)}</td></tr>
+      <tr><th>주소</th><td>${esc(s.place)}</td></tr>
+      <tr><th>전화</th><td>${esc(s.phone)}</td></tr>
+      <tr><th>이메일</th><td>${esc(s.email)}</td></tr>
+    </table>
+    ${TOPLINK()}
+  </section>`;
+  document.getElementById('logo').textContent = s.name;
+  document.getElementById('foot').innerHTML = `<b>${n}</b><br>대표 ${esc(s.ceo)} · 사업자등록번호 ${esc(s.bizNo)}<br>유료직업소개사업 등록번호 ${esc(s.regNo)} · 직업정보제공사업 신고번호 ${esc(s.infoNo)}`;
+  markTab();
+  if(location.hash){ const t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }
+}
+function renderEn(){
+  const s=S, n=esc(s.name), w=v=>'₩'+Number(v||0).toLocaleString('en-US');
+  const workerFee = Number(s.rateWorker)>0 ? `Workers pay ${esc(s.rateWorker)}% of agreed wages only after signing a contract and only if agreed in writing in advance. The legal cap is ${esc(s.capWorker)}%.` : `Workers pay no fee. It is free.`;
+  const longFee = s.feeMode==='fixed' ? `A fixed fee by industry: restaurants ${w(s.fixedRestaurant)}, others ${w(s.fixedOther)}. If this is above the legal cap, we charge only up to the cap.` : `${esc(s.rateEmployer)}% of base wages. Construction day work is ${esc(s.rateEmployerConstruction)}%.`;
+  document.getElementById('app').innerHTML = `
+  <section id="terms"><h2>Terms of use</h2><div class="sub">Effective ${esc(s.policyDate)}</div>
+    <h3>1. Purpose</h3><p>These terms explain how to use the website and job placement service run by ${n} (“the Agency”).</p>
+    <h3>2. What the Agency does</h3><ol><li>The Agency is a domestic paid job placement business registered with the district office under the Employment Security Act. Registration no. ${esc(s.regNo)}.</li><li>The Agency connects employers and job seekers so they can sign a work contract.</li><li>The employment relationship is between the employer and the worker. The Agency does not pay wages, give work orders, or manage attendance.</li></ol>
+    <h3>3. For workers</h3><ol><li>Choose a job and send your name, phone number, and what you can do. No interview or résumé is needed.</li><li>We call you to check and confirm. Then you sign a work contract with the employer.</li><li>Please give true information. For foreign nationals, we check visa status and expiry before matching.</li><li>You must be 18 or older.</li></ol>
+    <h3>4. For employers</h3><ol><li>Send a request on the website or by phone. We check your business before posting.</li><li>If your business needs a license, we check it.</li><li>Please give true work conditions. We do not post jobs below the minimum wage.</li><li>If an employer is on the public list for unpaid wages, we tell the worker.</li><li>We check shop photos before using them. If a person’s face is in a photo, that person must agree.</li></ol>
+    <h3>5. Confirming and canceling</h3><ol><li>If you cannot do a confirmed job, tell us early.</li><li>After ${esc(s.noShowLimit)} no-shows without notice, new applications are blocked for a while.</li><li>Employers should also tell us early when canceling.</li></ol>
+    <h3>6. Fees</h3><p>See “Fees & refunds” below. We never charge above the limit set by the Ministry of Employment and Labor.</p>
+    <h3>7. Personal information</h3><p>See the “Privacy policy” below.</p>
+    <h3>8. Complaints</h3><p>Please tell the Agency first. If not solved, you may report to the district office where the Agency is registered.</p>
+    ${TOPLINK()}</section>
+  <section id="refund"><h2>Fees and refunds</h2>
+    <div class="box">We charge only after a work contract is signed. We never take advance payments or deposits.</div>
+    <h3>Employer fees</h3><table>
+      <tr><th>Long-term (3 months or more, or no end date)</th><td>${longFee} Base wages = monthly wage × contract months. If the contract is over 3 months or has no end date, we count 3 months.</td></tr>
+      <tr><th>Short-term (under 3 months)</th><td>${esc(s.rateShort)}% of wages for that period.</td></tr>
+      ${Number(s.perPersonFee)>0?`<tr><th>Basic fee per person</th><td>${w(s.perPersonFee)}, once per person per month.</td></tr>`:''}
+      ${s.hireFree==='yes'?`<tr><th>Hiring a short-term worker long-term</th><td>No long-term fee if the same employer hires them long-term.</td></tr>`:''}
+      <tr><th>Legal cap</th><td>Up to ${esc(s.capEmployer)}% of base wages, ${esc(s.capEmployerConstruction)}% for construction day work.</td></tr></table>
+    <h3>Worker fees</h3><p>${workerFee}</p>
+    <h3>Billing</h3><ol><li>Employers get one invoice a month.</li><li>Pay by bank transfer. When card payment opens, the amount is the same. No card surcharge.</li><li>If the worker did not come and no work was done, there is no fee.</li></ol>
+    <h3>Refunds (early quit)</h3><table>
+      <tr><th>Long-term, quits within 1 month of starting</th><td>${esc(s.refund1)}% refunded</td></tr>
+      <tr><th>Long-term, quits after 1 month and within 3 months</th><td>${esc(s.refund2)}% refunded</td></tr>
+      <tr><th>Long-term, quits after 3 months</th><td>No refund</td></tr>
+      <tr><th>Short-term</th><td>Refund in proportion to days not worked</td></tr></table>
+    <ol><li>Long-term refunds apply only when the worker quit on their own or was fired for their own fault, not for the employer’s reasons.</li><li>If not yet paid, we take it off the invoice.</li><li>We refund to the employer’s account within 14 days of being told.</li></ol>
+    ${TOPLINK()}</section>
+  <section id="privacy"><h2>Privacy policy</h2><div class="sub">Effective ${esc(s.policyDate)}</div>
+    <p>${n} follows the Personal Information Protection Act. Here is how we handle your information.</p>
+    <h3>1. What we collect and why</h3><table><tr><th>Who</th><th>Items</th><th>Use</th></tr>
+      <tr><td>Workers</td><td>Name, phone, what you can do, nationality type. Foreign nationals: visa type and expiry</td><td>Matching, check calls, visa check, records required by law</td></tr>
+      <tr><td>Employers</td><td>Shop name, contact name, phone, district, work needed, shop photos. Business number when checking</td><td>Checking requests, posting, invoicing</td></tr>
+      <tr><td>Both</td><td>Work history, reviews, no-show and cancel counts</td><td>Ranking and badges, blocking after no-shows</td></tr></table>
+    <p>We do not collect resident registration numbers. We do not use ad cookies or visit tracking tools.</p>
+    <h3>2. How long we keep it</h3><ol><li>Matched records, legal ledgers, and fee agreements: 2 years.</li><li>Applications that were not matched: deleted 1 year after applying.</li><li>If you ask us to delete, we delete right away, except what the law says we must keep.</li></ol>
+    <h3>3. Sharing</h3><p>To match you, we share a worker’s name, phone, and skills with the employer, and the employer’s contact with the confirmed worker. You agree to this when applying. Otherwise we share only when the law requires.</p>
+    <h3>4. Service providers</h3><table><tr><th>Provider</th><th>Work</th></tr><tr><td>Google LLC (Firebase)</td><td>Data storage and admin login. Stored in Seoul, Korea.</td></tr><tr><td>GitHub, Inc.</td><td>Showing website files. No personal data stored.</td></tr></table>
+    <h3>5. Deletion</h3><p>After the keeping period, we delete data so it cannot be restored. Paper is shredded.</p>
+    <h3>6. Your rights</h3><p>You can ask to see, fix, delete, or stop the use of your information. Contact the officer below. We act within 10 days.</p>
+    <h3>7. Security</h3><ol><li>Only the set admin account can open the admin page.</li><li>The public page can only send forms. No one can see others’ data there.</li><li>Data is encrypted in transit (https).</li></ol>
+    <h3>8. Privacy officer</h3><table><tr><th>Officer</th><td>${esc(s.ceo)} (CEO)</td></tr><tr><th>Phone</th><td>${esc(s.phone)}</td></tr><tr><th>Email</th><td>${esc(s.email)}</td></tr></table>
+    <h3>9. Where to get help</h3><table><tr><td>Personal Information Infringement Report Center</td><td>118</td></tr><tr><td>Personal Information Dispute Mediation Committee</td><td>1833-6972</td></tr><tr><td>Supreme Prosecutors’ Office</td><td>1301</td></tr><tr><td>Korean National Police Agency</td><td>182</td></tr></table>
+    <h3>10. Changes</h3><p>We post changes here 7 days before they start. This policy is effective from ${esc(s.policyDate)}.</p>
+    ${TOPLINK()}</section>
+  <section id="rules"><h2>Our rules</h2><ol>
+    <li>We are a job agency registered with the district office and follow the law.</li><li>We only arrange work contracts. No dispatch or subcontracting.</li><li>Employers pay wages directly to workers. We never pay wages in advance or collect them.</li><li>Employers give work orders and manage attendance.</li><li>We charge only after a contract, only within the legal limit.</li><li>Pay is shown in numbers. No postings below the minimum wage.</li><li>No postings that discriminate by gender, age, religion, or nationality.</li><li>We never lend our name or registration to others.</li><li>We do not run businesses the law forbids job agencies to run, such as marriage brokering or lodging.</li></ol>
+    ${TOPLINK()}</section>
+  <section id="biz"><h2>Business information</h2><table>
+    <tr><th>Business name</th><td>${n}</td></tr><tr><th>CEO</th><td>${esc(s.ceo)}</td></tr><tr><th>Business reg. no.</th><td>${esc(s.bizNo)}</td></tr><tr><th>Job agency reg. no.</th><td>${esc(s.regNo)}</td></tr><tr><th>Job info service no.</th><td>${esc(s.infoNo)}</td></tr><tr><th>Address</th><td>${esc(s.place)}</td></tr><tr><th>Phone</th><td>${esc(s.phone)}</td></tr><tr><th>Email</th><td>${esc(s.email)}</td></tr></table>
+    ${TOPLINK()}</section>`;
+  document.getElementById('foot').innerHTML = `<b>${n}</b><br>CEO ${esc(s.ceo)} · Business reg. no. ${esc(s.bizNo)}<br>Job agency reg. no. ${esc(s.regNo)} · Job info service no. ${esc(s.infoNo)}`;
+  markTab();
+  if(location.hash){ const t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }
+}
+function markTab(){ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')===(location.hash||'#terms'))); }
+window.addEventListener('hashchange', markTab);
+window.start = ()=>{ const F=window.FB; F.getDoc(F.doc(F.db,'config','settings')).then(d=>{ if(d.exists()) S={...DEF,...d.data()}; render(); }).catch(()=>render()); };
+if(window.FB) window.start();
+</script>
+</body>
+</html>
