@@ -139,6 +139,9 @@
   .feat .no{color:#FFD700}
   .step{border-radius:25px;padding:24px}
   .gray{background:#EAEAEA!important}
+  button.check{border:0;font-family:inherit;color:inherit;cursor:pointer;position:relative;width:100%;transition:transform .1s}
+  button.check:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  button.check i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#9ca3af}
   @media (max-width:600px){
     .grid,.cats{gap:28px 14px}
     section{padding:56px 0 48px}
@@ -148,6 +151,7 @@
     .job .t{font-size:15px} .job .m{font-size:13px} .job .pay b{font-size:19px}
     .feat{padding:22px;border-radius:20px}
     header .wrap{height:60px}
+    button.check i{display:none}
   }
 </style>
 </head>
@@ -250,9 +254,9 @@ function render(){
     <p>${T('등록된 직업소개소가 직접 확인하고 연결해요.')}</p>
     <div class="bubbles">${[L(s,'promise1'),L(s,'promise2'),L(s,'promise3')].filter(x=>x&&String(x).trim()).map(x=>`<div class="bubble">${esc(x)}</div>`).join('')}</div>
     <div class="checks">
-      <div class="check"><b>${T('4개 구')}</b>${T('동네 가까이')}</div>
-      <div class="check"><b>${T('장기·단기')}</b>${T('골라서 신청')}</div>
-      <div class="check"><b>${open.length}${T('건')}</b>${T('지금 모집 중')}</div>
+      <button class="check" onclick="goJobs()"><b>${T('4개 구')}</b>${T('동네 가까이')}<i>›</i></button>
+      <button class="check" onclick="goJobs()"><b>${T('장기·단기')}</b>${T('골라서 신청')}<i>›</i></button>
+      <button class="check" onclick="goJobs()"><b>${open.length}${T('건')}</b>${T('지금 모집 중')}<i>›</i></button>
     </div>
     ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map(x=>`<div class="shop"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`:''}
   </div></div>
@@ -345,6 +349,7 @@ function tags(j){ const t=[];
   return t.length?`<div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div>`:''; }
 function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoView(); }
 function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
+function goJobs(){ document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); }
 function goBoss(){ document.getElementById('boss').scrollIntoView({behavior:'smooth'}); }
 function closeModal(){ document.getElementById('modal').classList.remove('on'); }
 function openJob(id){
