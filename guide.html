@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일 알아보기 - oraeil</title>
+<meta name="description" content="카페, 편의점, 식당, 주방, 물류, 청소. 송파·강동·강남·서초에서 많이 구하는 일이 어떤 일인지 쉽게 알려 드려요.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#212121;--sub:#5b6472;--line:#e7e5e4;--main:#0f766e;--sun:#FFD700}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans KR",-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{font-size:24px;font-weight:900;color:var(--main);text-decoration:none}
+  .btn{border:2px solid var(--ink);color:var(--ink);background:#fff;border-radius:24px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;font-family:inherit}
+  .btn.main{border-color:var(--main);color:var(--main)}
+  .top{background:var(--sun);padding:44px 0 40px}
+  .top h1{font-size:32px;line-height:1.35;margin:0 0 8px}
+  .top p{margin:0}
+  section{padding:56px 0 64px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 14px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr);gap:40px 26px}}
+  .card{text-decoration:none;display:block}
+  .card .ph{aspect-ratio:226/160;border-radius:8px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px}
+  .card b{display:block;font-size:18px;margin-top:12px;line-height:1.45}
+  .card span{display:block;font-size:14px;margin-top:4px}
+  .card:hover .ph{opacity:.88}
+  article{max-width:740px;margin:0 auto}
+  article .ph{aspect-ratio:226/160;border-radius:12px;background-size:cover;background-position:center;margin-bottom:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:28px}
+  article h2{font-size:24px;margin:36px 0 10px;padding-left:12px;border-left:6px solid var(--sun)}
+  article p{margin:0 0 14px}
+  .go{display:block;max-width:560px;margin:40px auto 0;background:#2563eb;color:#fff;border:0;border-bottom:5px solid #1e3a8a;border-radius:999px;padding:16px;font-size:19px;font-weight:900;text-align:center;text-decoration:none}
+  .gray{background:#EAEAEA}
+  h3.more{font-size:24px;text-align:center;margin:0 0 28px}
+  footer{background:#1c1917;color:#d6d3d1;font-size:13px;padding:22px 0 40px}
+  footer a{color:#d6d3d1}
+  .notice{text-align:center;padding:60px 0;color:var(--sub)}
+  @media (max-width:600px){ header .wrap{height:60px} .logo{font-size:20px} .btn{padding:6px 10px;font-size:13px} .top h1{font-size:26px} article h2{font-size:20px} .card b{font-size:16px} body{font-size:15px} section{padding:40px 0 48px} }
+</style>
+</head>
+<body>
+<div id="app"><div class="notice">불러오는 중이에요...</div></div>
+<script src="guides.js"></script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', authDomain:'tkc-jobs.firebaseapp.com', projectId:'tkc-jobs', storageBucket:'tkc-jobs.firebasestorage.app', messagingSenderId:'1070939014519', appId:'1:1070939014519:web:a3e4fbe6d5db911a560d72' });
+window.FB = { db:getFirestore(app), doc, getDoc };
+if(window.start) window.start();
+</script>
+<script>
+const COLORS={'식당':'#ea580c','그 외':'#0f766e','건설':'#57534e'};
+let S={brand:'oraeil'}, LIST=[];
+let LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':(()=>{try{return localStorage.getItem('tkc_lang')||'ko'}catch(e){return 'ko'}})();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN=LANG==='en';
+const t=(ko,en)=>EN?en:ko;
+const F=(g,k)=>EN&&g[k+'_en']?g[k+'_en']:g[k];
+function setLang(l){LANG=l;try{localStorage.setItem('tkc_lang',l)}catch(e){} location.reload();}
+function ph(g){return g.photo?`background-image:url('${esc(g.photo)}')`:`background:${COLORS[g.cat]||'#0f766e'}`}
+/* 본문: 「## 소제목」 줄은 소제목, 빈 줄로 문단 */
+function bodyHtml(txt){ return String(txt||'').split(/\n\s*\n/).map(block=>block.split('\n').map(line=>{
+  const m=line.match(/^##\s*(.+)/); return m?`<h2>${esc(m[1])}</h2>`:(line.trim()?`<p>${esc(line)}</p>`:'');}).join('')).join(''); }
+function cards(list){ return `<div class="cards">${list.map(g=>`<a class="card" href="guide.html?k=${encodeURIComponent(g.k)}"><div class="ph" style="${ph(g)}">${g.photo?'':esc(F(g,'title')).slice(0,8)}</div><b>${esc(F(g,'title'))}</b><span>${esc(F(g,'sum')||'')}</span></a>`).join('')}</div>`; }
+function render(){
+  const k=new URLSearchParams(location.search).get('k'); const g=LIST.find(x=>x.k===k);
+  const brand=EN?(S.brand_en||'oraeil'):(S.brand||'oraeil');
+  const head=`<header><div class="wrap"><a class="logo" href="index.html">${esc(brand)}</a><div style="display:flex;gap:8px"><button class="btn" onclick="setLang('${EN?'ko':'en'}')">${EN?'한국어':'English'}</button><a class="btn main" href="index.html">${t('홈으로','Home')}</a></div></div></header>`;
+  const foot=`<footer><div class="wrap"><b style="color:#fff">${esc(brand)}</b>${S.name?' · '+esc(S.name):''}<br>${S.phone?esc(S.phone)+' · ':''}<a href="index.html">${t('일자리 보기','Find jobs')}</a> · <a href="guide.html">${t('일 알아보기','Job guides')}</a> · <a href="policy.html#terms">${t('이용약관','Terms')}</a> · <a href="policy.html#privacy"><b>${t('개인정보처리방침','Privacy')}</b></a></div></footer>`;
+  let main;
+  if(g){
+    document.title=F(g,'title')+' - '+brand;
+    const others=LIST.filter(x=>x.k!==g.k);
+    main=`<div class="top"><div class="wrap"><h1>${esc(F(g,'title'))}</h1><p>${esc(F(g,'sum')||'')}</p></div></div>
+    <section><div class="wrap"><article><div class="ph" style="${ph(g)}">${g.photo?'':esc(F(g,'title'))}</div>${bodyHtml(F(g,'body'))}
+      <a class="go" href="index.html#jobs">${t('지금 모집 중인 일 보기','See open jobs')}</a></article></div></section>
+    ${others.length?`<section class="gray"><div class="wrap"><h3 class="more">${t('다른 일도 알아보세요','More job guides')}</h3>${cards(others)}</div></section>`:''}`;
+  } else {
+    document.title=t('일 알아보기','Job guides')+' - '+brand;
+    main=`<div class="top"><div class="wrap"><h1>${t('일 알아보기','Job guides')}</h1><p>${t('송파·강동·강남·서초에서 많이 구하는 일이 어떤 일인지 쉽게 알려 드려요.','Learn what common jobs in Songpa, Gangdong, Gangnam and Seocho are like.')}</p></div></div>
+    <section><div class="wrap">${cards(LIST)}<a class="go" href="index.html#jobs">${t('지금 모집 중인 일 보기','See open jobs')}</a></div></section>`;
+  }
+  document.getElementById('app').innerHTML=head+main+foot;
+  document.documentElement.lang=LANG; window.scrollTo(0,0);
+}
+window.start=async()=>{
+  try{ const st=await window.FB.getDoc(window.FB.doc(window.FB.db,'config','settings')); if(st.exists()) S=st.data(); }catch(e){ console.error(e); }
+  LIST=(S.guides&&S.guides.length)?S.guides:(window.GUIDES_DEFAULT||[]);
+  render();
+};
+if(window.FB) window.start();
+</script>
+</body>
+</html>

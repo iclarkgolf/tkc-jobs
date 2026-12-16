@@ -164,6 +164,7 @@
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 
+<script src="guides.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getFirestore, doc, getDoc, getDocs, collection, query, where, addDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -222,7 +223,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
 '연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
-'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','일 알아보기':'Job guides','처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.':'New to the job? Read what it is like first.','안내 글 모두 보기':'See all guides','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
 '보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
@@ -279,6 +280,7 @@ function render(){
     <div class="cats">${kinds.map(j=>`<div class="cat" onclick="openJob('${j.id}')"><div class="pic" style="${picStyle(jobPhoto(j),j.cat)}">${jobPhoto(j)?'':esc(K(j.kind))}</div><div class="b"><b>${esc(K(j.kind))}</b><div style="font-size:13px;color:#5b6472">${V(j.cat)} · ${esc(j.note||'')}</div></div></div>`).join('')}</div>
   </div></section>`:''}
 
+  ${guideCards()}
   ${voices.length?`<section><div class="wrap"><h2>${T('일해 본 분들의 한 줄')}</h2><p class="lead">${T('실제로 일한 분이 남긴 평가예요.')}</p>
     ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
   </div></section>`:''}
@@ -331,7 +333,7 @@ function render(){
     ${T('전화')} ${esc(s.phone)} · ${T('위치')} ${esc(s.place)}<br>
     ${T('유료직업소개사업 등록번호')} ${esc(s.regNo)} · ${T('직업정보제공사업 신고번호')} ${esc(s.infoNo)}<br>
     ${T('고용관계 당사자는 사업주와 근로자예요.')} ${LANG==='en'?esc(BR(s))+' only arranges employment contracts as a registered job placement agency.':esc(BR(s))+'은 근로계약 체결을 알선하는 직업소개소예요.'}<br>
-    <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
+    <a href="guide.html" style="color:#d6d3d1">${T('일 알아보기')}</a> · <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
   </div></footer>
 
   ${showFloat?`<div class="float" onclick="goBoss()"><div><small>${T('구인 문의 무료')}</small>${T('사람 구하세요?')}<br>${T('사장님은 여기')}</div><button class="x" onclick="event.stopPropagation();showFloat=false;render()">✕</button></div>`:''}
@@ -354,6 +356,12 @@ function tags(j){ const t=[];
   return t.length?`<div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div>`:''; }
 function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoView(); }
 function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
+/* 일 알아보기: 관리자 「안내 글」이 있으면 그것, 없으면 guides.js 처음 글 */
+function guideCards(){ const L2=(db.settings.guides&&db.settings.guides.length)?db.settings.guides:(window.GUIDES_DEFAULT||[]); if(!L2.length) return '';
+  const G=(g,k)=>LANG==='en'&&g[k+'_en']?g[k+'_en']:g[k];
+  return `<section class="gray"><div class="wrap"><h2>${T('일 알아보기')}</h2><p class="lead">${T('처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.')}</p>
+  <div class="cats">${L2.slice(0,8).map(g=>`<div class="cat" onclick="location.href='guide.html?k=${encodeURIComponent(g.k)}'"><div class="pic" style="${picStyle(g.photo,g.cat)}">${g.photo?'':esc(G(g,'title')).slice(0,6)}</div><div class="b"><b>${esc(G(g,'title'))}</b><div style="font-size:13px;color:#5b6472">${esc(G(g,'sum')||'')}</div></div></div>`).join('')}</div>
+  <div style="text-align:center;margin-top:28px"><a href="guide.html" style="display:inline-block;border:2px solid #212121;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none;background:#fff">${T('안내 글 모두 보기')}</a></div></div></section>`; }
 function goJobs(){ document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); }
 function goFeat(){ document.getElementById('feat').scrollIntoView({behavior:'smooth'}); }
 function goFaq(){ document.getElementById('faq').scrollIntoView({behavior:'smooth'}); }
