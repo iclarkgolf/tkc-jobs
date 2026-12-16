@@ -144,6 +144,13 @@
   .shop,.cat,.feat,.step{cursor:pointer}
   .shop:hover .ph,.cat:hover .pic{opacity:.88}
   .feat:hover,.step:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .more-btn{border:2px solid #212121;background:#fff;border-radius:999px;padding:10px 24px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+  .shop-groups{margin-top:24px;background:rgba(255,255,255,.35);border-radius:16px;padding:20px}
+  .sg{margin-bottom:24px}.sg:last-child{margin-bottom:0}
+  .sg-t{font-size:18px;font-weight:800;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #212121}.sg-t span{font-size:14px;font-weight:400;margin-left:6px}
+  .sg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px}
+  @media(min-width:760px){.sg-grid{grid-template-columns:repeat(4,1fr);gap:28px 26px}}
+  .sg-grid .shop{flex:none}
   button.check{border:0;font-family:inherit;color:inherit;cursor:pointer;position:relative;width:100%;transition:transform .1s}
   button.check:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
   button.check i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#9ca3af}
@@ -176,9 +183,9 @@ if(window.start) window.start();
 let db = null, tab='장기', gu='전체', showFloat=true;
 /* 데이터베이스(Firebase)에서 설정과 모집 중 공고만 읽어요. 쓰는 것은 신청서와 사장님 문의 두 가지뿐이에요. */
 const BASE_SC=[
- {id:'b1',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
- {id:'b2',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
- {id:'b3',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
+ {id:'b1',type:'카페',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
+ {id:'b2',type:'편의점',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
+ {id:'b3',type:'식당',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
 /* PJ가 찍어 온 가게 (관리자에서 같은 가게를 소개하면 그쪽이 나와요) */
 async function loadPublic(){
   const F=window.FB; const st=await F.getDoc(F.doc(F.db,'config','settings'));
@@ -223,7 +230,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
 '연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
-'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','일 알아보기':'Job guides','처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.':'New to the job? Read what it is like first.','안내 글 모두 보기':'See all guides','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','일 알아보기':'Job guides','처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.':'New to the job? Read what it is like first.','안내 글 모두 보기':'See all guides','펼쳐보기':'See all','접기':'Close','곳':'','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
 '보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
@@ -264,7 +271,7 @@ function render(){
       <button class="check" onclick="goJobs()"><b>${T('장기·단기')}</b>${T('골라서 신청')}<i>›</i></button>
       <button class="check" onclick="goJobs()"><b>${open.length}${T('건')}</b>${T('지금 모집 중')}<i>›</i></button>
     </div>
-    ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map((x,i)=>`<div class="shop" onclick="openShop(${i})"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`:''}
+    ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map((x,i)=>`<div class="shop" onclick="openShop(${i})"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>${db.showcase.length>1?`<div style="text-align:center;margin-top:16px"><button class="more-btn" onclick="toggleShops()">${shopsOpen?T('접기'):T('펼쳐보기')+' ('+db.showcase.length+T('곳')+')'}</button></div>${shopsOpen?shopGroups():''}`:''}`:''}
   </div></div>
 
   <section id="jobs"><div class="wrap">
@@ -362,6 +369,14 @@ function guideCards(){ const L2=(db.settings.guides&&db.settings.guides.length)?
   return `<section class="gray"><div class="wrap"><h2>${T('일 알아보기')}</h2><p class="lead">${T('처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.')}</p>
   <div class="cats">${L2.slice(0,8).map(g=>`<div class="cat" onclick="location.href='guide.html?k=${encodeURIComponent(g.k)}'"><div class="pic" style="${picStyle(g.photo,g.cat)}">${g.photo?'':esc(G(g,'title')).slice(0,6)}</div><div class="b"><b>${esc(G(g,'title'))}</b><div style="font-size:13px;color:#5b6472">${esc(G(g,'sum')||'')}</div></div></div>`).join('')}</div>
   <div style="text-align:center;margin-top:28px"><a href="guide.html" style="display:inline-block;border:2px solid #212121;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none;background:#fff">${T('안내 글 모두 보기')}</a></div></div></section>`; }
+/* 우리 동네 가게 펼쳐보기: 업종별로 묶어서 모두 보여 줘요 (아이클락골프 호텔 펼쳐보기처럼) */
+let shopsOpen=false;
+const SHOP_TYPE_EN={'카페':'Cafe','편의점':'Convenience store','식당':'Restaurant','마트':'Mart','물류':'Warehouse','청소':'Cleaning','기타':'Other'};
+function toggleShops(){ shopsOpen=!shopsOpen; render(); if(shopsOpen) setTimeout(()=>{const g=document.getElementById('shopGroups'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'});},50); }
+function shopGroups(){ const groups={}; db.showcase.forEach((x,i)=>{ const t=x.type||'기타'; (groups[t]=groups[t]||[]).push([x,i]); });
+  const order=['카페','편의점','식당','마트','물류','청소']; const keys=Object.keys(groups).sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
+  return `<div id="shopGroups" class="shop-groups">${keys.map(t=>`<div class="sg"><div class="sg-t">${esc(LANG==='en'?(SHOP_TYPE_EN[t]||t):t)} <span>${groups[t].length}${T('곳')}</span></div>
+    <div class="sg-grid">${groups[t].map(([x,i])=>`<div class="shop" onclick="openShop(${i})"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`).join('')}</div>`; }
 function goJobs(){ document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); }
 function goFeat(){ document.getElementById('feat').scrollIntoView({behavior:'smooth'}); }
 function goFaq(){ document.getElementById('faq').scrollIntoView({behavior:'smooth'}); }

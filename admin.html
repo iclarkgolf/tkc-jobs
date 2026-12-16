@@ -77,6 +77,7 @@ if(window.boot) window.FB.onAuth(window.boot);
 <script>
 /* ===== 기본값과 연습용 샘플 ===== */
 /* 타이미 배지 13가지 + 건설 현장용 1가지 */
+const SHOP_TYPES = ['카페','편의점','식당','마트','물류','청소','기타'];
 const BADGES = ['홀','설거지','조리','연회','카운터','청소','계산대','진열','검품','분류','피킹','포장','상하차','자재 정리'];
 function sample(){
   return {
@@ -423,6 +424,7 @@ const PAGES = {
     <h3>가게 직접 등록 (찾아가서 만난 가게)</h3>
     <form class="box" onsubmit="addEmployer(event)">
       <label>가게 이름</label><input name="shop" required placeholder="예: 잠실 한식당">
+      <label>업종 (첫 화면 「펼쳐보기」에서 이 이름으로 묶여요)</label><select name="type">${SHOP_TYPES.map(t=>`<option>${t}</option>`).join('')}</select>
       <label>사장님 이름</label><input name="boss">
       <label>전화번호</label><input name="phone" required inputmode="tel" placeholder="010-0000-0000">
       <label>구</label><select name="gu"><option>송파</option><option>강동</option><option>강남</option><option>서초</option></select>
@@ -595,7 +597,7 @@ function toggleEmp(id){const e=find('employers',id);e.ok=!e.ok;save();render();}
 function addEmpPhotos(eid,files){ const e=find('employers',eid); shrinkAll(files,arr=>{ e.photos=e.photos||[]; arr.forEach(src=>e.photos.push({src,ok:false,date:today()})); if(save()){render();toast('사진을 넣었어요. 확인한 뒤 승인해 주세요.');} }); }
 /* 찾아가서 만난 가게를 직접 등록 (PJ가 찍은 사진은 바로 승인) */
 function addEmployer(ev){ ev.preventDefault(); const form=ev.target; const d=Object.fromEntries(new FormData(form));
-  const e={id:uid('e'),shop:d.shop.trim(),boss:d.boss||'',phone:d.phone.trim(),gu:d.gu,bizNo:d.bizNo||'',ok:false,favs:[],photos:[],from:'방문',date:today()};
+  const e={id:uid('e'),type:d.type||'기타',shop:d.shop.trim(),boss:d.boss||'',phone:d.phone.trim(),gu:d.gu,bizNo:d.bizNo||'',ok:false,favs:[],photos:[],from:'방문',date:today()};
   const files=form.querySelector('input[name=photos]').files;
   const done=()=>{ db.employers.push(e); if(save()){ form.reset(); render(); toast(e.shop+' 가게를 등록했어요'); } };
   if(files.length) shrinkAll(files,arr=>{ arr.forEach(src=>e.photos.push({src,ok:true,date:today()})); done(); }); else done(); }
@@ -604,9 +606,10 @@ function toggleShowcase(eid){ const e=find('employers',eid), id='s'+eid;
   if(find('showcase',id)){ db.showcase=db.showcase.filter(x=>x.id!==id); save(); render(); toast('첫 화면 소개를 껐어요'); return; }
   const p=(e.photos||[]).find(x=>x.ok); if(!p){ toast('승인된 가게 사진이 있어야 해요. 사진을 먼저 넣고 승인해 주세요.'); return; }
   if(!confirm(e.shop+' 사장님이 가게 이름과 사진을 첫 화면에 소개하는 데 동의했나요?')) return;
+  let ty=prompt('업종을 적어 주세요 ('+SHOP_TYPES.join(', ')+')', e.type||'기타'); if(ty===null) return; ty=ty.trim()||'기타'; e.type=ty;
   const line=prompt('첫 화면에 나갈 한 줄 소개 (예: 잠실 30년 된 한식당)', e.line||''); if(line===null) return;
   const lineEn=prompt('영어 한 줄 소개 (비워도 돼요. 예: 30-year-old Korean restaurant)', e.line_en||''); if(lineEn===null) return;
-  e.line=line.slice(0,40); e.line_en=lineEn.slice(0,60); db.showcase.push({id,employer:eid,shop:e.shop,gu:e.gu,photo:p.src,line:e.line,line_en:e.line_en,date:today()});
+  e.line=line.slice(0,40); e.line_en=lineEn.slice(0,60); db.showcase.push({id,employer:eid,type:e.type||'기타',shop:e.shop,gu:e.gu,photo:p.src,line:e.line,line_en:e.line_en,date:today()});
   if(save()){ render(); toast('첫 화면에 소개했어요'); } }
 function photoOk(eid,i){ const e=find('employers',eid); e.photos[i].ok=true; save(); render(); }
 function photoDel(eid,i){ const e=find('employers',eid); const src=e.photos[i].src; e.photos.splice(i,1); db.jobs.forEach(j=>{ if(j.photo===src) j.photo=''; }); db.showcase=db.showcase.filter(x=>x.photo!==src); save(); render(); }
