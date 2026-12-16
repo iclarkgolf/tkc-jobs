@@ -46,6 +46,8 @@
   .job .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
   .job .t{font-weight:700;font-size:14px}
   .job .m{font-size:12px;color:var(--sub)}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tags span{font-size:11px;background:#fff6cc;border-radius:6px;padding:2px 6px;color:#5a4a00}
+  .kv .long{white-space:pre-line}
   .job .pay{margin-top:auto;padding-top:6px}
   .job .pay span{display:block;font-size:12px;color:var(--sub)}
   .job .pay b{font-size:20px;letter-spacing:-.5px}
@@ -160,7 +162,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
 '연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
-'급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
 '보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
@@ -218,7 +220,7 @@ function render(){
   </div></section>`:''}
 
   ${voices.length?`<section><div class="wrap"><h2>${T('일해 본 분들의 한 줄')}</h2><p class="lead">${T('실제로 일한 분이 남긴 평가예요.')}</p>
-    ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}<br>${esc(r.text)}</div>`).join('')}
+    ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
   </div></section>`:''}
 
   <section style="background:#f5f5f4"><div class="wrap">
@@ -282,8 +284,14 @@ function card(j){
     <div class="body"><div class="t">${j.note?'【'+esc(j.note)+'】 ':''}${esc(K(j.kind))}</div>
     <div class="m">${V(j.gu)} · ${j.start?(LANG==='en'?'From '+md(j.start):md(j.start)+'부터'):T('시작일 협의')} · ${esc(periodText(j))}</div>
     <div class="m">${esc(j.time)}</div>
+    ${tags(j)}
     <div class="pay"><span>${V(j.payType)}</span><b>${big(j.pay)}</b></div></div></div>`;
 }
+function tags(j){ const t=[];
+  if(j.transport&&!/^(없음|x|no)$/i.test(String(j.transport).trim())) t.push(T('교통비 있음'));
+  if(j.empCount) t.push('★'+j.empStar+' ('+j.empCount+')');
+  if(j.badgeReq) t.push(esc(V(j.badgeReq))+' '+T('우대'));
+  return t.length?`<div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div>`:''; }
 function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoView(); }
 function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
 function goBoss(){ document.getElementById('boss').scrollIntoView({behavior:'smooth'}); }
@@ -292,7 +300,8 @@ function openJob(id){
   const j=find('jobs',id);
   document.getElementById('sheet').innerHTML = `<button class="close" onclick="closeModal()">✕</button>
     <h2 style="text-align:left">${esc(K(j.kind))}</h2><div style="color:#5b6472">${V(j.term)} · ${V(j.cat)}${j.note?' · '+esc(j.note):''}</div>
-    <div class="kv"><div>${T('급여')}</div><div><b>${V(j.payType)} ${won(j.pay)}</b></div><div>${T('시작')}</div><div>${md(j.start)}</div><div>${T('기간')}</div><div>${esc(periodText(j))}</div><div>${T('요일·시간')}</div><div>${esc(j.days)} ${esc(j.time)}</div><div>${T('장소')}</div><div>${LANG==='en'?V(j.gu)+'-gu (exact address given once confirmed)':esc(j.gu)+'구 (정확한 주소는 확정 때 알려 드려요)'}</div><div>${T('모집')}</div><div>${j.count?j.count+T('명'):'-'}</div></div>
+    <div class="kv"><div>${T('급여')}</div><div><b>${V(j.payType)} ${won(j.pay)}</b></div><div>${T('시작')}</div><div>${md(j.start)}</div><div>${T('기간')}</div><div>${esc(periodText(j))}</div><div>${T('요일·시간')}</div><div>${esc(j.days)} ${esc(j.time)}</div><div>${T('장소')}</div><div>${LANG==='en'?V(j.gu)+'-gu (exact address given once confirmed)':esc(j.gu)+'구 (정확한 주소는 확정 때 알려 드려요)'}</div><div>${T('모집')}</div><div>${j.count?j.count+T('명'):'-'}</div>${j.duties?`<div>${T('하는 일')}</div><div class="long">${esc(j.duties)}</div>`:''}${j.transport?`<div>${T('교통비')}</div><div>${esc(j.transport)}</div>`:''}${j.items?`<div>${T('준비물·복장')}</div><div>${esc(j.items)}</div>`:''}${j.access?`<div>${T('찾아오는 길')}</div><div>${esc(j.access)}</div>`:''}${j.empCount?`<div>${T('사장님 평점')}</div><div>★${j.empStar} · ${j.empCount} ${T('평가')}</div>`:''}</div>
+    ${j.badgeReq?`<p style="font-size:13px;background:#fff6cc;border-radius:8px;padding:8px">${esc(V(j.badgeReq))} · ${T('이 일에서 잘한다고 인정받은 분 먼저 연락드려요')}</p>`:''}
     <form onsubmit="apply(event,'${j.id}')">
       <b>${T('짧은 등록서')}</b>
       <label>${T('이름')}</label><input name="name" required>

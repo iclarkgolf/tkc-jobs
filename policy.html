@@ -59,7 +59,7 @@ const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'
 const won = n => Number(n||0).toLocaleString('ko-KR') + '원';
 const DEF = { name:'톡코리아커넥트', brand:'oraeil', brand_en:'oraeil', ceo:'(대표자 이름)', phone:'(전화번호)', email:'(이메일)', place:'(위치)', bizNo:'(사업자등록번호)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
   policyDate:'2027-06-01', refund1:80, refund2:50, capEmployer:30, capEmployerConstruction:10, capWorker:1, feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10,
-  fixedRestaurant:0, fixedOther:0, rateShort:10, perPersonFee:0, hireFree:'yes', noShowLimit:2, rateWorker:0 };
+  fixedRestaurant:0, fixedOther:0, rateShort:10, perPersonFee:0, hireFree:'yes', noShowLimit:2, pointWarn:4, pointLimit:8, rateWorker:0 };
 let S = {...DEF};
 const TOPLINK = () => '<a class="top" href="#title">'+(LANG==='en'?'Back to top':'맨 위로')+'</a>';
 
@@ -110,7 +110,10 @@ function render(){
     <h3>제5조 확정과 취소</h3>
     <ol>
       <li>확정된 일을 못 하게 되면 미리 소개소에 알려 주세요. 다른 분을 바로 연결해요.</li>
-      <li>연락 없이 일하러 가지 않는 일이 ${esc(s.noShowLimit)}번 생기면 한동안 새 신청이 막혀요.</li>
+      <li>약속을 지키지 못하면 페널티 점수가 붙어요. 지각 2점, 취소는 시작까지 24시간 넘게 남으면 4점, 24시간 안 5점, 12시간 안 6점, 4시간 안 7점이에요.</li>
+      <li>점수가 ${esc(s.pointWarn||4)}점이 넘으면 「주의」로 보고, ${esc(s.pointLimit||8)}점이 되면 한동안 확정이 막혀요. 연락 없이 일하러 오지 않으면 바로 막혀요. 막힘이 풀리면 ${esc(s.pointWarn||4)}점부터 다시 시작해요.</li>
+      <li>일한 뒤 후기를 남기면 1점씩 줄어요.</li>
+      <li>가게 사정이나 태풍·폭설 같은 날씨 때문에 취소되면 점수를 붙이지 않아요.</li>
       <li>사장님이 확정된 일을 취소하실 때도 미리 알려 주세요. 공고는 다시 모집 중으로 바뀌어요.</li>
     </ol>
     <h3>제6조 소개요금</h3>
@@ -165,7 +168,7 @@ function render(){
       <tr><th>누구</th><th>모으는 항목</th><th>쓰는 곳</th></tr>
       <tr><td>일하는 분</td><td>이름, 전화번호, 할 수 있는 일, 국적 구분. 외국인은 체류자격과 만료일</td><td>일자리 연결, 확인 전화, 체류자격 확인, 법에 따른 장부 기록</td></tr>
       <tr><td>사장님</td><td>가게 이름, 담당자 이름, 전화번호, 지역, 필요한 일, 가게 사진. 확인 단계에서 사업자등록번호</td><td>구인 확인, 공고 작성, 요금 청구</td></tr>
-      <tr><td>공통</td><td>일한 기록, 평가, 결근·취소 횟수</td><td>먼저 보여 주기와 배지, 결근 시 신청 제한</td></tr>
+      <tr><td>공통</td><td>일한 기록, 평가, 결근·취소 횟수</td><td>먼저 보여 주기와 배지, 페널티 점수와 확정 제한</td></tr>
     </table>
     <p>주민등록번호는 모으지 않아요. 홈페이지는 광고용 쿠키나 방문 분석 도구를 쓰지 않아요.</p>
     <h3>2. 얼마나 보관하나요</h3>
@@ -256,7 +259,7 @@ function renderEn(){
     <h3>2. What the Agency does</h3><ol><li>The Agency is a domestic paid job placement business registered with the district office under the Employment Security Act. Registration no. ${esc(s.regNo)}.</li><li>The Agency connects employers and job seekers so they can sign a work contract.</li><li>The employment relationship is between the employer and the worker. The Agency does not pay wages, give work orders, or manage attendance.</li></ol>
     <h3>3. For workers</h3><ol><li>Choose a job and send your name, phone number, and what you can do. No interview or résumé is needed.</li><li>We call you to check and confirm. Then you sign a work contract with the employer.</li><li>Please give true information. For foreign nationals, we check visa status and expiry before matching.</li><li>You must be 18 or older.</li></ol>
     <h3>4. For employers</h3><ol><li>Send a request on the website or by phone. We check your business before posting.</li><li>If your business needs a license, we check it.</li><li>Please give true work conditions. We do not post jobs below the minimum wage.</li><li>If an employer is on the public list for unpaid wages, we tell the worker.</li><li>We check shop photos before using them. If a person’s face is in a photo, that person must agree.</li></ol>
-    <h3>5. Confirming and canceling</h3><ol><li>If you cannot do a confirmed job, tell us early.</li><li>After ${esc(s.noShowLimit)} no-shows without notice, new applications are blocked for a while.</li><li>Employers should also tell us early when canceling.</li></ol>
+    <h3>5. Confirming and canceling</h3><ol><li>If you cannot do a confirmed job, tell us early.</li><li>Broken promises add penalty points: being late 2 points; canceling 4 points if more than 24 hours before the start, 5 within 24 hours, 6 within 12 hours, 7 within 4 hours.</li><li>From ${esc(s.pointWarn||4)} points we mark you as caution. At ${esc(s.pointLimit||8)} points you cannot be confirmed for a while. A no-show without notice blocks you right away. When the block ends, you start again at ${esc(s.pointWarn||4)} points.</li><li>Each review you leave after work takes off 1 point.</li><li>No points are added when the shop cancels or when weather like a typhoon or heavy snow stops the work.</li><li>Employers should also tell us early when canceling.</li></ol>
     <h3>6. Fees</h3><p>See “Fees & refunds” below. We never charge above the limit set by the Ministry of Employment and Labor.</p>
     <h3>7. Personal information</h3><p>See the “Privacy policy” below.</p>
     <h3>8. Complaints</h3><p>Please tell the Agency first. If not solved, you may report to the district office where the Agency is registered.</p>

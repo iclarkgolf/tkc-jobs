@@ -74,18 +74,19 @@ if(window.boot) window.FB.onAuth(window.boot);
 </script>
 <script>
 /* ===== 기본값과 연습용 샘플 ===== */
-const BADGES = ['홀','주방','설거지','조리','청소','계산대','진열','검품','포장','상하차','자재 정리'];
+/* 타이미 배지 13가지 + 건설 현장용 1가지 */
+const BADGES = ['홀','설거지','조리','연회','카운터','청소','계산대','진열','검품','분류','피킹','포장','상하차','자재 정리'];
 function sample(){
   return {
     settings:{ name:'톡코리아커넥트', brand:'oraeil', brand_en:'oraeil', phone:'(전화번호)', place:'(위치)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
       ceo:'(대표자 이름)', email:'(이메일)', bizNo:'(사업자등록번호)', policyDate:'2027-06-01', refund1:80, refund2:50,
       minWageHour:10320, hoursMonth:209, capEmployer:30, capEmployerConstruction:10, capWorker:1,
       feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10, fixedRestaurant:0, fixedOther:0, rateShort:10,
-      perPersonFee:0, hireFree:'yes', noShowLimit:2, rateWorker:0, memberFeeMonth:86275,
+      perPersonFee:0, hireFree:'yes', noShowLimit:2, pointLimit:8, pointWarn:4, rateWorker:0, memberFeeMonth:86275,
       promise1:'면접·이력서 없이 짧은 등록', promise2:'급여는 숫자로 공개', promise3:'일하는 분은 소개비 0원',
       promise1_en:'Short sign-up, no résumé', promise2_en:'Pay shown in numbers', promise3_en:'Free for workers',
-      faq_en:'Is there a fee?|Free for workers. Only the employer pays, after hiring.\nWhich areas?|Songpa, Gangdong, Gangnam and Seocho in Seoul.\nHow do I get paid?|The employer pays you directly.\nCan I cancel a confirmed job?|Please tell us early. If you miss work without notice, new applications may be blocked for a while.\nIs there an age limit?|You must be 18 or older.\nCan foreigners apply?|Yes. We check your visa status and expiry before matching.\nIs transport paid?|It depends on the job. Please check the posting.',
-      faq:'이용료가 있나요?|일하는 분은 무료예요. 요금은 채용된 뒤 사장님만 내요.\n어느 지역 일인가요?|송파·강동·강남·서초예요.\n급여는 어떻게 받나요?|일한 곳의 사장님이 직접 줘요.\n확정된 일을 취소할 수 있나요?|미리 연락 주세요. 연락 없이 빠지면 한동안 신청이 막혀요.\n나이 제한이 있나요?|만 18세 이상이에요.\n외국인도 되나요?|체류자격과 기간을 확인한 뒤 연결해요.\n교통비는 나오나요?|공고마다 달라요. 공고 내용을 확인해 주세요.' },
+      faq_en:'Is there a fee?|Free for workers. Only the employer pays, after hiring.\nWhich areas?|Songpa, Gangdong, Gangnam and Seocho in Seoul.\nHow do I get paid?|The employer pays you directly.\nCan I cancel a confirmed job?|Please tell us early. You get penalty points by how close the start time is (4 points if more than 24 hours before, up to 7 points within 4 hours). At 8 points, you cannot be confirmed for a while. Each review you leave after work takes off 1 point.\nIs there an age limit?|You must be 18 or older.\nCan foreigners apply?|Yes. We check your visa status and expiry before matching.\nIs transport paid?|It depends on the job. The job card and details show it.\nWhat if I work longer than planned?|The employer pays for the extra time. At workplaces with 5 or more workers, you get 50% more for hours over 8 a day or between 10 pm and 6 am.\nWhat if there is a typhoon or heavy snow?|If the shop closes or needs fewer people, we call you right away. These cancels get no points.\nCan I work at two places in one day?|Yes, if the times do not overlap. We also check that you do not work too long.',
+      faq:'이용료가 있나요?|일하는 분은 무료예요. 요금은 채용된 뒤 사장님만 내요.\n어느 지역 일인가요?|송파·강동·강남·서초예요.\n급여는 어떻게 받나요?|일한 곳의 사장님이 직접 줘요.\n확정된 일을 취소할 수 있나요?|미리 연락 주세요. 시작까지 남은 시간에 따라 페널티 점수가 붙어요(24시간 넘게 남으면 4점, 4시간 안이면 7점). 8점이 되면 한동안 확정이 막혀요. 일한 뒤 후기를 남기면 1점씩 줄어요.\n나이 제한이 있나요?|만 18세 이상이에요.\n외국인도 되나요?|체류자격과 기간을 확인한 뒤 연결해요.\n교통비는 나오나요?|공고마다 달라요. 공고 카드와 상세 화면에 교통비가 적혀 있어요.\n정해진 시간보다 더 일하면요?|사장님이 더 일한 만큼 줘요. 5인 이상 사업장은 하루 8시간을 넘기거나 밤 10시부터 아침 6시 사이에 일하면 50%를 더 받아요.\n태풍이나 폭설이 오면요?|가게가 쉬거나 일을 줄이면 소개소가 바로 연락드려요. 이런 날의 취소는 점수를 붙이지 않아요.\n하루에 두 곳에서 일해도 되나요?|시간이 겹치지 않으면 돼요. 너무 오래 일하지 않도록 소개소가 같이 확인해요.' },
     employers:[
       {id:'e1', shop:'잠실 한식당(샘플)', boss:'김사장', bizNo:'000-00-00000', phone:'010-0000-0001', gu:'송파', ok:true, favs:[]},
       {id:'e2', shop:'천호 인테리어(샘플)', boss:'이사장', bizNo:'000-00-00001', phone:'010-0000-0002', gu:'강동', ok:false, favs:[]}
@@ -116,9 +117,17 @@ async function loadAll(){
   const st = await F.getDoc(F.doc(F.db,'config','settings'));
   if(st.exists()){ d.settings = {...d.settings, ...st.data()}; snap['config/settings'] = JSON.stringify(st.data()); } /* 새로 생긴 기본값(영어 칸 등)은 로그인할 때 저절로 채워 저장해요 */ /* 처음이면 기본 설정을 다음 저장 때 써 넣어요 */
   for(const c of COLS){ const qs = await F.getDocs(F.collection(F.db,c)); d[c] = qs.docs.map(x=>({...x.data(), id:x.id})); d[c].forEach(o=>snap[c+'/'+o.id]=JSON.stringify(o)); }
+  if(Number(d.settings.faqV||0)<2) migrateFaq(d.settings);
   db = d;
   await importApplications();
 }
+/* 이미 저장된 자주 묻는 질문에 새 질문(타이미 참고)을 한 번만 더하기 */
+function migrateFaq(st){ const def=sample().settings;
+  const add=(k)=>{ const have=String(st[k]||''); const lines=have.split('\n'); const qs=lines.map(l=>l.split('|')[0]);
+    String(def[k]).split('\n').forEach(l=>{ const q=l.split('|')[0]; const i=qs.indexOf(q);
+      if(i<0) lines.push(l); else if(q.startsWith('확정된 일을')||q.startsWith('Can I cancel')||q.startsWith('교통비')||q.startsWith('Is transport')) lines[i]=l; });
+    st[k]=lines.filter(Boolean).join('\n'); };
+  add('faq'); add('faq_en'); st.faqV=2; }
 /* 손님 화면에서 들어온 신청을 사람·연결로 옮기기 */
 async function importApplications(){
   const F = window.FB; const qs = await F.getDocs(F.collection(F.db,'applications')); if(qs.empty) return;
@@ -175,7 +184,16 @@ function avg(kind,id){ const rs=reviewsOf(kind,id); return rs.length?(avgNum(kin
 function badgeText(w){ const b=w.badges||{}; const k=Object.keys(b); return k.length? k.map(x=>x+' '+b[x]).join(' · ') : '없음'; }
 /* 공고 인원이 다 차면 마감, 빠지면 다시 모집 중 (타이미: 취소되면 공고 자동 재공개) */
 function syncJob(jobId){ const j=find('jobs',jobId); if(!j) return; const n=db.matches.filter(m=>m.job===jobId&&(m.status==='확정'||m.status==='근무 중')).length;
-  if(j.status==='모집 중'&&n>=Number(j.count)) j.status='마감'; else if(j.status==='마감'&&n<Number(j.count)) j.status='모집 중'; }
+  const open=j.status==='모집 중'||j.status==='단골 모집';
+  if(open&&n>=Number(j.count)){ j.openAs=j.status; j.status='마감'; } else if(j.status==='마감'&&n<Number(j.count)) j.status=j.openAs||'모집 중'; }
+/* 페널티 점수 (타이미 방식): 0~3 정상, 4~7 주의, 8 이상 확정 막힘. 막힘을 풀면 4점부터 */
+function pts(w){ return Number(w.points||0); }
+function blocked(w){ const s=db.settings; return !!w.blocked || pts(w)>=Number(s.pointLimit||8); }
+function addPoints(w,n,why){ w.points=Math.max(0,pts(w)+n); (w.pointLog=w.pointLog||[]).push({date:today(),n,why}); if(pts(w)>=Number(db.settings.pointLimit||8)) w.blocked=true; }
+function ptsPill(w){ const s=db.settings; return blocked(w)?'<span class="pill bad">확정 막힘</span>':pts(w)>=Number(s.pointWarn||4)?'<span class="pill warn">주의</span>':''; }
+/* 사장님 평점을 공고에 적어 두기 (손님 화면은 평가 기록을 볼 수 없어서) */
+function syncEmpRatings(){ db.jobs.forEach(j=>{ const rs=reviewsOf('employer',j.employer); const a=rs.length?Math.round(rs.reduce((x,r)=>x+r.star,0)/rs.length*10)/10:0; if(j.empStar!==a||j.empCount!==rs.length){ j.empStar=a; j.empCount=rs.length; } }); }
+function startTime(j){ const t=String(j.time||'').match(/(\d{1,2}):(\d{2})/); return new Date(j.start+'T'+(t?t[1].padStart(2,'0')+':'+t[2]:'09:00')+':00+09:00'); }
 /* ===== 사진 =====
    시험판에서는 사진을 작게 줄여 크롬 저장 칸에 넣어요. 실제 사이트에서는 사진 저장소(예: Firebase Storage)로 옮겨요. */
 function shrink(file, cb){ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const w=Math.min(720,im.width), h=Math.round(im.height*w/im.width);
@@ -290,30 +308,38 @@ const PAGES = {
       <label>급여 (원) — 숫자로만</label><input type="number" name="pay" min="1" required>
       <label>인원</label><input type="number" name="count" min="1" value="1" required>
       <label>한 줄 설명 (나이·성별 대신 일로 적기. 예: 20kg 짐을 옮길 수 있는 분)</label><input name="note" placeholder="예: 미경험자 환영">
+      <label>하는 일 (순서대로 짧게)</label><textarea name="duties" rows="3" placeholder="예: 손님 안내, 주문 받기, 음식 나르기, 테이블 정리"></textarea>
+      <label>교통비</label><input name="transport" placeholder="예: 없음 / 실비 지급 / 하루 5,000원">
+      <label>준비물·복장</label><input name="items" placeholder="예: 검은 바지, 운동화. 앞치마는 가게에서 줘요">
+      <label>가까운 역·찾아오는 길</label><input name="access" placeholder="예: 잠실역 8번 출구 걸어서 5분">
+      <label>배지 우대 (그 일을 잘한다고 인정받은 분 먼저)</label><select name="badgeReq"><option value="">없음</option>${BADGES.map(b=>`<option>${b}</option>`).join('')}</select>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="favOnly" style="width:auto"> 단골에게만 (손님 화면에 안 나오고, 이 사장님의 「다시 부를 사람」에게만 PJ가 연락)</label>
       <div class="btns"><button class="btn">공고 올리기</button></div>
     </form>
     ${db.jobs.filter(j=>(j.term||'장기')===jobTab).map(j=>{const e=find('employers',j.employer)||{};
       const filled=db.matches.filter(m=>m.job===j.id&&(m.status==='확정'||m.status==='근무 중')).length;
       return `<div class="box"><div class="row"><div class="l"><b>${esc(j.kind)}</b> <span class="pill">${esc(j.gu)}</span><span class="pill">${esc(j.cat)}</span>
       <div class="muted">${esc(e.shop)} · ${esc(j.start)}부터 · ${esc(periodText(j))} · ${esc(j.days)} ${esc(j.time)}</div>
-      <div class="muted">${esc(payText(j))} · ${filled}/${j.count}명 확정${j.note?' · '+esc(j.note):''}</div></div>
-      <div><span class="pill ${j.status==='모집 중'?'ok':''}">${esc(j.status)}</span></div></div>
+      <div class="muted">${esc(payText(j))} · ${filled}/${j.count}명 확정${j.note?' · '+esc(j.note):''}</div>
+      <div class="muted">교통비 ${esc(j.transport||'적지 않음')}${j.badgeReq?' · '+esc(j.badgeReq)+' 배지 우대':''}${j.empCount?' · 사장님 평점 ★'+j.empStar+' ('+j.empCount+')':''}</div></div>
+      <div><span class="pill ${j.status==='모집 중'||j.status==='단골 모집'?'ok':''}">${esc(j.status)}</span></div></div>
       <div class="muted" style="margin-top:6px">공고 사진 ${j.photo?'(직접 고름)':catPhoto(j.cat)?'(업종 대표 사진)':'(없음, 색깔 칸으로 나가요)'}</div>
       <div class="thumbs">${jobPhoto(j)?`<div class="thumb pick"><img src="${jobPhoto(j)}"><small>지금 사진</small></div>`:''}
         ${(e.photos||[]).filter(p=>p.ok&&p.src!==j.photo).map(p=>`<div class="thumb ok"><img src="${p.src}" onclick="setJobPhotoFromEmp('${j.id}','${e.id}',${(e.photos||[]).indexOf(p)})"><small>눌러서 고르기</small></div>`).join('')}</div>
       <div class="btns"><label class="btn gray" style="cursor:pointer">사진 직접 올리기<input type="file" accept="image/*" style="display:none" onchange="uploadJobPhoto('${j.id}',this.files)"></label>${j.photo?`<button class="btn gray" onclick="setJobPhoto('${j.id}','')">업종 대표 사진으로</button>`:''}</div>
-      <div class="btns"><button class="btn gray" onclick="setJob('${j.id}','마감')">마감</button><button class="btn gray" onclick="setJob('${j.id}','완료')">완료</button><button class="btn gray" onclick="setJob('${j.id}','모집 중')">다시 모집</button></div></div>`}).join('')}`;
+      <div class="btns"><button class="btn gray" onclick="setJob('${j.id}','마감')">마감</button><button class="btn gray" onclick="setJob('${j.id}','완료')">완료</button><button class="btn gray" onclick="setJob('${j.id}','모집 중')">다시 모집 (모두에게)</button><button class="btn gray" onclick="setJob('${j.id}','단골 모집')">단골에게만</button></div></div>`}).join('')}`;
   },
 
   workers(){
     const s=db.settings;
-    return `<h2>사람 관리</h2><p class="note">신분증과 체류자격은 PJ가 직접 확인해요. 확인 전에는 연결을 확정할 수 없어요. 결근이 ${s.noShowLimit}번이 되면 확정이 막혀요.</p>
-    ${db.workers.map(w=>`<div class="box"><div class="row"><div class="l"><b>${esc(w.name)}</b> ${w.member?'<span class="pill">회원제</span>':''}${(w.noShow||0)>=s.noShowLimit?'<span class="pill bad">신청 막힘</span>':''}
+    return `<h2>사람 관리</h2><p class="note">신분증과 체류자격은 PJ가 직접 확인해요. 확인 전에는 연결을 확정할 수 없어요. 페널티 점수(타이미 방식): 지각 2점, 취소 4~7점(시작이 가까울수록 많이), 무단결근은 바로 막힘. ${s.pointWarn}점부터 「주의」, ${s.pointLimit}점이면 확정이 막혀요. 일한 사람이 후기를 남기면 1점씩 줄어요.</p>
+    ${db.workers.map(w=>`<div class="box"><div class="row"><div class="l"><b>${esc(w.name)}</b> ${w.member?'<span class="pill">회원제</span>':''}${ptsPill(w)}
       <div class="muted">${esc(w.phone)} · ${esc(w.birth||'')}${w.birth?'년생 · ':''}${esc(w.nation||'')}${w.visa?` · ${esc(w.visa)} (만료 ${esc(w.visaEnd)})`:''}</div>
       <div class="muted">할 수 있는 일: ${esc(w.skills)} · ${esc(w.gus||'')} · ${esc(w.days||'')}</div>
-      <div class="muted">평점: ${avg('worker',w.id)} · 잘한 업무: ${esc(badgeText(w))} · 결근 ${w.noShow||0} · 취소 ${w.cancels||0}</div></div>
+      <div class="muted">평점: ${avg('worker',w.id)} · 잘한 업무: ${esc(badgeText(w))} · 결근 ${w.noShow||0} · 취소 ${w.cancels||0} · 페널티 ${pts(w)}점</div>
+      ${(w.pointLog||[]).length?`<div class="muted">점수 기록: ${(w.pointLog||[]).slice(-4).map(x=>esc(x.date+' '+(x.n>0?'+':'')+x.n+' '+x.why)).join(' · ')}</div>`:''}</div>
       <div>${w.idChecked?'<span class="pill ok">신분 확인됨</span>':'<span class="pill warn">신분 확인 대기</span>'}</div></div>
-      <div class="btns"><button class="btn ${w.idChecked?'gray':'ok'}" onclick="toggleId('${w.id}')">${w.idChecked?'확인 취소':'신분 확인 완료'}</button><button class="btn gray" onclick="toggleMember('${w.id}')">${w.member?'회원제 해제':'회원제로'}</button>${(w.noShow||0)>0?`<button class="btn gray" onclick="resetNoShow('${w.id}')">결근 기록 지우기</button>`:''}</div></div>`).join('')}`;
+      <div class="btns"><button class="btn ${w.idChecked?'gray':'ok'}" onclick="toggleId('${w.id}')">${w.idChecked?'확인 취소':'신분 확인 완료'}</button><button class="btn gray" onclick="toggleMember('${w.id}')">${w.member?'회원제 해제':'회원제로'}</button>${blocked(w)?`<button class="btn gray" onclick="resetNoShow('${w.id}')">막힘 풀기 (4점부터 다시)</button>`:''}</div></div>`).join('')}`;
   },
 
   employers(){
@@ -350,10 +376,10 @@ const PAGES = {
   },
 
   matches(){
-    const opts = db.jobs.filter(j=>j.status==='모집 중').map(j=>`<option value="${j.id}">[${esc(j.term||'장기')}] ${esc(j.kind)} (${esc(j.start)}부터)</option>`).join('');
+    const opts = db.jobs.filter(j=>j.status==='모집 중'||j.status==='단골 모집').map(j=>`<option value="${j.id}">[${esc(j.term||'장기')}] ${esc(j.kind)} (${esc(j.start)}부터)</option>`).join('');
     const wopts = db.workers.map(w=>`<option value="${w.id}">${esc(w.name)} · 평점 ${avg('worker',w.id)} · 결근 ${w.noShow||0}</option>`).join('');
     /* 타이미: 평가 좋고 취소·결근 적은 사람이 먼저 */
-    const score = m => { const w=find('workers',m.worker)||{}; return avgNum('worker',w.id)*10 - (w.noShow||0)*5 - (w.cancels||0)*2; };
+    const score = m => { const w=find('workers',m.worker)||{}, j=find('jobs',m.job)||{}; return avgNum('worker',w.id)*10 - pts(w)*3 - (w.noShow||0)*5 + (j.badgeReq&&(w.badges||{})[j.badgeReq]?20:0); };
     const order = {'지원':0,'확정':1,'근무 중':2,'결근':3,'퇴사':4,'취소':5};
     const list = db.matches.slice().sort((a,b)=> (order[a.status]-order[b.status]) || (a.status==='지원'? score(b)-score(a) : 0));
     return `<h2>연결 관리</h2><p class="note">지원 → 확정 → 근로계약 확인 → 첫 출근 순서예요. 근로계약 확인을 누르는 순간 요금과 약정서가 자동으로 생겨요. 지원자는 평점이 좋고 결근·취소가 적은 사람이 위로 와요. 다시 부를 사람은 ★이 붙어요.</p>
@@ -364,7 +390,7 @@ const PAGES = {
     ${list.map(m=>{const j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{};
       const fav=(e.favs||[]).includes(w.id);
       return `<div class="box"><div class="row"><div class="l"><b>${fav?'★ ':''}${esc(w.name)}</b> → <span class="pill">${esc(j.term||'장기')}</span>${esc(j.kind)} <span class="muted">(${esc(e.shop)}, ${esc(j.start)}부터)</span>
-      <div class="muted">평점 ${avg('worker',w.id)} · 잘한 업무 ${esc(badgeText(w))} · 결근 ${w.noShow||0}${m.from?' · '+(m.from==='전화'?'전화로 지원':esc(m.from)+'에서 지원'):''}</div>
+      <div class="muted">평점 ${avg('worker',w.id)} · 잘한 업무 ${esc(badgeText(w))} · 페널티 ${pts(w)}점 ${ptsPill(w)}${j.badgeReq&&(w.badges||{})[j.badgeReq]?' <span class="pill ok">'+esc(j.badgeReq)+' 배지</span>':''}${m.from?' · '+(m.from==='전화'?'전화로 지원':esc(m.from)+'에서 지원'):''}</div>
       <div class="muted">${m.contractDate?'근로계약 확인: '+esc(m.contractDate):'근로계약 확인 전'}</div></div>
       <div><span class="pill ${m.status==='근무 중'?'ok':(m.status==='취소'||m.status==='퇴사'||m.status==='결근')?'bad':''}">${esc(m.status)}</span></div></div>
       <div class="btns">
@@ -372,6 +398,7 @@ const PAGES = {
         ${m.status==='확정'?`<button class="btn gray" onclick="printTerms('${m.id}')">근로조건 확인서</button>`:''}
         ${m.status==='확정'&&!m.contractDate?`<button class="btn ok" onclick="contract('${m.id}')">근로계약 확인</button>`:''}
         ${m.status==='확정'&&m.contractDate?`<button class="btn ok" onclick="setMatch('${m.id}','근무 중')">첫 출근 확인</button><button class="btn bad" onclick="noShow('${m.id}')">결근</button>`:''}
+        ${m.status==='확정'&&m.contractDate||m.status==='근무 중'?`<button class="btn gray" onclick="late('${m.id}')">지각 (+2점)</button>`:''}
         ${m.status==='근무 중'?`<button class="btn gray" onclick="setMatch('${m.id}','퇴사')">퇴사</button>`:''}
         ${m.status==='지원'||m.status==='확정'?`<button class="btn gray" onclick="cancelMatch('${m.id}')">취소</button>`:''}
       </div></div>`}).join('')}`;
@@ -457,7 +484,7 @@ const PAGES = {
       <b style="display:block;margin-top:14px">타이미 방식 규칙</b>
       ${f('perPersonFee','한 사람당 기본료 (원, 같은 달 같은 사람은 한 번. 0이면 없음)','number')}
       <label>단기로 만난 사람을 같은 사장님이 장기로 뽑으면</label><select name="hireFree"><option value="yes" ${s.hireFree==='yes'?'selected':''}>무료 (타이미 방식)</option><option value="no" ${s.hireFree!=='yes'?'selected':''}>장기 요금을 받음</option></select>
-      ${f('noShowLimit','결근 몇 번이면 확정 막기','number')}
+      ${f('pointWarn','페널티 몇 점부터 「주의」 (타이미 4점)','number')}${f('pointLimit','페널티 몇 점이면 확정 막기 (타이미 8점)','number')}
       <p class="muted">어느 방식이든 법 상한(기준 임금의 ${s.capEmployer}%, 건설 ${s.capEmployerConstruction}%)을 넘으면 상한까지만 받아요. 장기 기준 임금은 월 임금 × 계약 개월 수, 3개월이 넘거나 기간이 없으면 3개월로 봐요.</p>
       ${f('rateWorker','일하는 사람 (%, 0이면 무료)','number')}
       <b style="display:block;margin-top:14px">기준 금액</b>
@@ -470,13 +497,15 @@ const PAGES = {
 /* ===== 버튼 동작 ===== */
 function addJob(ev){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
   if(d.term==='장기'&&Number(d.months)>0&&Number(d.months)<3){toast('3개월 미만은 단기 공고로 올려 주세요.');return;}
-  const j={id:uid('j'),term:d.term,employer:d.employer,kind:d.kind,cat:d.cat,start:d.start,months:Number(d.months||0),workDays:Number(d.workDays||0),dayHours:Number(d.dayHours||0),days:d.days,time:d.time,gu:d.gu,payType:d.payType,pay:Number(d.pay),count:Number(d.count),status:'모집 중',note:d.note||''};
+  const j={id:uid('j'),term:d.term,employer:d.employer,kind:d.kind,cat:d.cat,start:d.start,months:Number(d.months||0),workDays:Number(d.workDays||0),dayHours:Number(d.dayHours||0),days:d.days,time:d.time,gu:d.gu,payType:d.payType,pay:Number(d.pay),count:Number(d.count),status:d.favOnly?'단골 모집':'모집 중',note:d.note||'',
+    duties:d.duties||'',transport:d.transport||'',items:d.items||'',access:d.access||'',badgeReq:d.badgeReq||''};
+  const rs=reviewsOf('employer',j.employer); j.empCount=rs.length; j.empStar=rs.length?Math.round(rs.reduce((x,r)=>x+r.star,0)/rs.length*10)/10:0;
   if(belowMin(j)){toast('최저임금보다 낮아서 저장하지 않았어요.');return;}
   db.jobs.push(j); save();render();toast('공고를 올렸어요');}
 function setJob(id,st){find('jobs',id).status=st;save();render();}
 function toggleId(id){const w=find('workers',id);w.idChecked=!w.idChecked;save();render();}
 function toggleMember(id){const w=find('workers',id);w.member=!w.member;save();render();}
-function resetNoShow(id){const w=find('workers',id);w.noShow=0;save();render();toast('결근 기록을 지웠어요');}
+function resetNoShow(id){const w=find('workers',id);w.blocked=false;w.points=Number(db.settings.pointWarn||4);(w.pointLog=w.pointLog||[]).push({date:today(),n:0,why:'막힘 풀기 → 4점'});save();render();toast('막힘을 풀었어요. 4점부터 다시 시작해요');}
 function toggleEmp(id){const e=find('employers',id);e.ok=!e.ok;save();render();}
 function addEmpPhotos(eid,files){ const e=find('employers',eid); shrinkAll(files,arr=>{ e.photos=e.photos||[]; arr.forEach(src=>e.photos.push({src,ok:false,date:today()})); if(save()){render();toast('사진을 넣었어요. 확인한 뒤 승인해 주세요.');} }); }
 /* 찾아가서 만난 가게를 직접 등록 (PJ가 찍은 사진은 바로 승인) */
@@ -508,9 +537,10 @@ function addMatch(ev){ev.preventDefault();const d=Object.fromEntries(new FormDat
   db.matches.push({id:uid('m'),job:d.job,worker:d.worker,status:'지원',contractDate:'',from:'전화'});save();render();toast('지원을 넣었어요');}
 function confirmMatch(id){const m=find('matches',id),w=find('workers',m.worker),s=db.settings;
   if(!w.idChecked){toast('신분 확인이 안 된 사람이라 확정할 수 없어요. 「사람 관리」에서 먼저 확인해 주세요.');return;}
-  if((w.noShow||0)>=Number(s.noShowLimit)){toast('결근이 '+w.noShow+'번이라 확정할 수 없어요. 「사람 관리」에서 기록을 지우면 풀려요.');return;}
+  if(blocked(w)){toast('페널티 '+pts(w)+'점이라 확정할 수 없어요. 「사람 관리」에서 막힘을 풀 수 있어요.');return;}
+  if(pts(w)>=Number(s.pointWarn||4)&&!confirm(w.name+' 님은 페널티 '+pts(w)+'점(주의)이에요. 그래도 확정할까요?'))return;
   const jj=find('jobs',m.job)||{};
-  if(jj.status!=='모집 중'){toast('이 공고는 '+jj.status+' 상태예요.');return;}
+  if(jj.status!=='모집 중'&&jj.status!=='단골 모집'){toast('이 공고는 '+jj.status+' 상태예요.');return;}
   if(w.visaEnd && w.visaEnd < endDate(jj)){toast('체류 기간이 일하는 기간 안에 끝나요. 확정할 수 없어요.');return;}
   m.status='확정';syncJob(m.job);save();render();toast('확정했어요. 근로조건 확인서를 뽑고, 근로계약이 맺어지면 「근로계약 확인」을 눌러 주세요.');}
 function contract(id){const m=find('matches',id);if(!makeFees(m))return;
@@ -518,11 +548,18 @@ function contract(id){const m=find('matches',id);if(!makeFees(m))return;
   db.agreements.push({id:uid('a'),match:id,date:today(),keepUntil:d.toISOString().slice(0,10),signed:'서명 대기'});
   save();render();toast('요금과 약정서를 자동으로 만들었어요');}
 function setMatch(id,st){const m=find('matches',id);m.status=st;syncJob(m.job);save();render();}
-function cancelMatch(id){const m=find('matches',id),w=find('workers',m.worker);if(m.status==='확정')w.cancels=(w.cancels||0)+1;
+function cancelMatch(id){const m=find('matches',id),w=find('workers',m.worker),j=find('jobs',m.job)||{};
+  if(m.status==='확정'){
+    if(confirm('일하는 분 사정으로 취소하나요?\n(사장님 사정이나 태풍·폭설 같은 날씨 때문이면 「취소」를 누르세요. 점수가 붙지 않아요.)')){
+      w.cancels=(w.cancels||0)+1; const h=(startTime(j)-Date.now())/36e5;
+      const n = h>=24?4 : h>=12?5 : h>=8?6 : 7; addPoints(w,n,'취소(시작 '+Math.max(0,Math.round(h))+'시간 전)');
+    }
+  }
   m.status='취소';dropFees(id);syncJob(m.job);save();render();toast('취소했어요. 인원이 비면 공고가 다시 「모집 중」이 돼요.');}
 /* 타이미: 결근이면 요금 없음, 결근 쌓이면 신청 막힘 */
 function noShow(id){const m=find('matches',id),w=find('workers',m.worker);
-  m.status='결근';w.noShow=(w.noShow||0)+1;dropFees(id);syncJob(m.job);save();render();toast('결근으로 바꿨어요. 이 연결의 요금은 지우고, 공고는 다시 「모집 중」이 돼요.');}
+  m.status='결근';w.noShow=(w.noShow||0)+1;addPoints(w,Math.max(Number(db.settings.pointLimit||8)-pts(w),0),'무단결근');dropFees(id);syncJob(m.job);save();render();toast('결근으로 바꿨어요. 이 연결의 요금은 지우고, 공고는 다시 「모집 중」이 돼요.');}
+function late(id){const m=find('matches',id),w=find('workers',m.worker);addPoints(w,2,'지각');save();render();toast(w.name+' 님 지각 +2점 (지금 '+pts(w)+'점)');}
 function dropFees(mid){db.fees=db.fees.filter(f=>!(f.match===mid&&f.status!=='결제 완료'));db.agreements.forEach(a=>{if(a.match===mid&&a.signed!=='무효')a.signed='무효';});}
 /* 일찍 그만둠: 장기는 기간별 비율만큼, 단기는 일하지 않은 날만큼 돌려줘요 (이용약관 제7조와 같은 규칙) */
 function earlyQuit(id){
@@ -557,9 +594,12 @@ function review(mid,from){const star=Number(prompt('별점 1~5','5'));if(!(star>
     const e=find('employers',(find('jobs',m.job)||{}).employer);
     if(e&&!(e.favs||[]).includes(w.id)&&confirm('이 사람을 '+e.shop+'의 「다시 부를 사람」에 넣을까요?')){e.favs=e.favs||[];e.favs.push(w.id);}
   }
-  db.reviews.push({id:uid('r'),match:mid,from,star,text,badges});
+  let age='';
+  if(from.startsWith('일한')){ const w=find('workers',m.worker); if(w&&pts(w)>0) addPoints(w,-1,'후기 작성'); age=(prompt('일한 분 나이대 (예: 50대, 비워도 돼요)','')||'').slice(0,6); }
+  db.reviews.push({id:uid('r'),match:mid,from,star,text,badges,age});
+  syncEmpRatings();
   /* 손님 화면 「일해 본 분들의 한 줄」용 (이름 없이) */
-  db.settings.voices = db.reviews.filter(r=>r.from.startsWith('일한')&&r.text).slice(-4).map(r=>{const mm=find('matches',r.match)||{},jj=find('jobs',mm.job)||{};return {star:r.star,text:r.text,kind:jj.kind||'',gu:jj.gu||''};});
+  db.settings.voices = db.reviews.filter(r=>r.from.startsWith('일한')&&r.text).slice(-4).map(r=>{const mm=find('matches',r.match)||{},jj=find('jobs',mm.job)||{};return {star:r.star,text:r.text,kind:jj.kind||'',gu:jj.gu||'',age:r.age||''};});
   save();render();toast('평가를 넣었어요');}
 /* 근로조건 확인서 (타이미: 근로조건통지서 자동 작성) */
 function printTerms(mid){const m=find('matches',mid),j=find('jobs',m.job)||{},w=find('workers',m.worker)||{},e=find('employers',j.employer)||{},s=db.settings;
