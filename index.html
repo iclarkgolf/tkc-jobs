@@ -139,6 +139,8 @@
   .feat .no{color:#FFD700}
   .step{border-radius:25px;padding:24px}
   .gray{background:#EAEAEA!important}
+  button.bubble{border:0;font-family:inherit;color:inherit;cursor:pointer;transition:transform .1s}
+  button.bubble:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
   button.check{border:0;font-family:inherit;color:inherit;cursor:pointer;position:relative;width:100%;transition:transform .1s}
   button.check:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
   button.check i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#9ca3af}
@@ -252,7 +254,7 @@ function render(){
   <div class="hero"><div class="wrap">
     <h1>${T('송파·강동·강남·서초')}<br>${T('오래 다닐 일, 짧게 할 일')}</h1>
     <p>${T('등록된 직업소개소가 직접 확인하고 연결해요.')}</p>
-    <div class="bubbles">${[L(s,'promise1'),L(s,'promise2'),L(s,'promise3')].filter(x=>x&&String(x).trim()).map(x=>`<div class="bubble">${esc(x)}</div>`).join('')}</div>
+    <div class="bubbles">${[L(s,'promise1'),L(s,'promise2'),L(s,'promise3')].filter(x=>x&&String(x).trim()).map(x=>`<button class="bubble" onclick="goFeat()">${esc(x)}</button>`).join('')}</div>
     <div class="checks">
       <button class="check" onclick="goJobs()"><b>${T('4개 구')}</b>${T('동네 가까이')}<i>›</i></button>
       <button class="check" onclick="goJobs()"><b>${T('장기·단기')}</b>${T('골라서 신청')}<i>›</i></button>
@@ -278,7 +280,7 @@ function render(){
     ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
   </div></section>`:''}
 
-  <section class="gray"><div class="wrap">
+  <section class="gray" id="feat"><div class="wrap">
     <h2>${T('우리 소개소의 특징')}</h2><p class="lead">${T('처음이어도 쉽게 시작할 수 있어요.')}</p>
     <div class="feat"><div class="no">01</div><div><h3>${T('장기·단기를 골라서')}</h3><p>${T('오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.')}</p></div></div>
     <div class="feat"><div class="no">02</div><div><h3>${T('급여를 숫자로 공개')}</h3><p>${T('「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.')}</p></div></div>
@@ -350,6 +352,7 @@ function tags(j){ const t=[];
 function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoView(); }
 function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
 function goJobs(){ document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); }
+function goFeat(){ document.getElementById('feat').scrollIntoView({behavior:'smooth'}); }
 function goBoss(){ document.getElementById('boss').scrollIntoView({behavior:'smooth'}); }
 function closeModal(){ document.getElementById('modal').classList.remove('on'); }
 function openJob(id){
