@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oraeil 보기 화면 · - 송파·강동·강남·서초 일자리</title>
+<meta name="description" content="송파·강동·강남·서초 장기·단기 일자리. 급여를 숫자로 공개하고, 등록된 직업소개소가 직접 확인해 연결해요.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2328;--sub:#5b6472;--line:#e7e5e4;--main:#0f766e;--main2:#115e59;--soft:#ccfbf1;--sun:#fde68a;--bg:#fffdf7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans KR",-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-size:20px;font-weight:900;color:var(--main)}
+  .tag{font-size:11px;background:#f59e0b;color:#111;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .lang-btn .lg-s{display:none}
+  .logo,.boss-btn,.lang-btn{white-space:nowrap}
+  .lang-btn{border:2px solid var(--ink);color:var(--ink);background:#fff;border-radius:24px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer}
+  .boss-btn{border:2px solid var(--main);color:var(--main);background:#fff;border-radius:24px;padding:7px 14px;font-weight:800;font-size:14px;cursor:pointer}
+  .hero{background:var(--sun);padding:28px 0 32px}
+  .hero h1{font-size:32px;line-height:1.3;margin:0 0 6px}
+  .hero p{margin:0 0 18px;color:#44403c}
+  .bubbles{display:flex;gap:10px;flex-wrap:wrap}
+  .bubble{background:#fff;border-radius:999px;padding:14px 18px;font-weight:800;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px}
+  .check{background:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:14px}
+  .check b{display:block;font-size:17px;color:var(--main)}
+  section{padding:26px 0}
+  h2{font-size:32px;line-height:1.5;text-align:center;margin:0 0 6px}
+  .lead{text-align:center;color:var(--sub);margin:0 0 16px;font-size:16px}
+  .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+  .tabs button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:15px;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:#fff}
+  .gus{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .gus button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .gus button.on{background:var(--main);color:#fff;border-color:var(--main)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .job{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column}
+  .job .pic{height:96px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff}
+  .job .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .job .t{font-weight:700;font-size:14px}
+  .job .m{font-size:12px;color:var(--sub)}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tags span{font-size:11px;background:#fff6cc;border-radius:6px;padding:2px 6px;color:#5a4a00}
+  .kv .long{white-space:pre-line}
+  .job .pay{margin-top:auto;padding-top:6px}
+  .job .pay span{display:block;font-size:12px;color:var(--sub)}
+  .job .pay b{font-size:20px;letter-spacing:-.5px}
+  .empty{text-align:center;color:var(--sub);padding:20px;background:#fff;border-radius:12px}
+  .bigbtn{display:block;width:100%;max-width:560px;margin:18px auto 0;background:#2563eb;color:#fff;border:0;border-bottom:5px solid #1e3a8a;border-radius:999px;padding:16px;font-size:19px;font-weight:900;cursor:pointer}
+  .bigbtn small{display:block;font-size:12px;font-weight:600;opacity:.9}
+  .yellow{background:var(--sun)}
+  .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
+  .cat{background:#fff;border-radius:14px;overflow:hidden}
+  .cat .pic{height:80px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
+  .cat div.b{padding:10px 12px}
+  .cat b{font-size:16px}
+  .feat{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start}
+  .feat .no{font-size:46px;font-weight:900;color:#facc15;line-height:1}
+  .feat h3{margin:4px 0 6px;font-size:24px}
+  .feat p{margin:0;color:var(--sub)}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:#fff;border-radius:16px;padding:16px;text-align:center}
+  .step .no{font-size:28px;font-weight:900;color:var(--main)}
+  .step h3{margin:4px 0;font-size:18px}
+  .step p{margin:0;font-size:14px;color:var(--sub)}
+  .voice{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+  details{background:#fff;border-radius:14px;margin-bottom:10px;padding:0 16px}
+  summary{font-weight:800;padding:16px 0;cursor:pointer;list-style:none}
+  summary::before{content:"Q";display:inline-block;width:28px;height:28px;border-radius:50%;background:#facc15;text-align:center;line-height:28px;margin-right:10px}
+  details p{margin:0 0 16px 38px;color:var(--sub)}
+  .boss{background:#ecfeff}
+  .boss .box{background:#fff;border-radius:18px;padding:20px;max-width:640px;margin:0 auto}
+  .boss ul{margin:0 0 12px;padding-left:20px;color:var(--sub)}
+  label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+  .primary{width:100%;margin-top:14px;background:var(--main);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
+  footer{background:#1c1917;color:#d6d3d1;font-size:13px;padding:22px 0 90px}
+  footer b{color:#fff}
+  .float{position:fixed;right:12px;bottom:12px;z-index:30;background:var(--sun);border-radius:16px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.18);font-weight:800;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .float small{display:block;font-size:11px;background:#2563eb;color:#fff;border-radius:6px;padding:1px 6px;width:max-content}
+  .float .x{border:0;background:#78716c;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
+  .modal.on{display:flex}
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+  .sheet .close{float:right;border:0;background:#e7e5e4;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:14px;margin:10px 0}
+  .kv div:nth-child(odd){color:var(--sub)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;display:none;z-index:50;max-width:90%;text-align:center}
+  .notice{max-width:560px;margin:40px auto;background:#fff;border-radius:16px;padding:20px;text-align:center}
+  .shops{margin-top:18px}
+  .shops-t{font-weight:700;font-size:16px;margin-bottom:8px}
+  .shops-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+  .shop{flex:0 0 180px;background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+  .shop .ph{height:110px;background-size:cover;background-position:center;background-color:#e7e5e4}
+  .shop b{display:block;padding:8px 10px 0;font-size:15px}
+  .shop span{display:block;padding:0 10px 10px;font-size:13px;color:var(--sub)}
+  /* 타이미와 같은 글자 크기: 컴퓨터 32/24/16, 휴대폰에서는 줄임 */
+  @media (max-width:600px){ .lang-btn .lg-l{display:none} .lang-btn .lg-s{display:inline} .logo{font-size:17px} .boss-btn{padding:6px 10px;font-size:13px} .lang-btn{padding:6px 10px;font-size:13px} .float{left:12px;right:12px;padding:10px 14px;justify-content:space-between} body{padding-bottom:76px} .bubble{padding:11px 15px;font-size:15px} .hero h1{font-size:26px} h2{font-size:24px} .feat h3{font-size:19px} body{font-size:15px} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, doc, getDoc, getDocs, collection, query, where, addDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', authDomain:'tkc-jobs.firebaseapp.com', projectId:'tkc-jobs', storageBucket:'tkc-jobs.firebasestorage.app', messagingSenderId:'1070939014519', appId:'1:1070939014519:web:a3e4fbe6d5db911a560d72' });
+window.FB = { db:getFirestore(app), doc, getDoc, getDocs, collection, query, where, addDoc };
+if(window.start) window.start();
+</script>
+<script>
+let db = null, tab='장기', gu='전체', showFloat=true;
+/* 데이터베이스(Firebase)에서 설정과 모집 중 공고만 읽어요. 쓰는 것은 신청서와 사장님 문의 두 가지뿐이에요. */
+async function loadPublic(){
+  const F=window.FB; const st=await F.getDoc(F.doc(F.db,'config','settings'));
+  const qs=await F.getDocs(F.query(F.collection(F.db,'jobs'), F.where('status','==','모집 중')));
+  const sc=await F.getDocs(F.collection(F.db,'showcase')).catch(()=>({docs:[]}));
+  db={ settings: st.exists()?st.data():{name:'톡코리아커넥트',brand:'oraeil',faq:''}, jobs: qs.docs.map(x=>({...x.data(),id:x.id})), showcase: sc.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))) };
+}
+/* ===== 한국어 / English ===== */
+let LANG = (new URLSearchParams(location.search).get('lang')==='en') ? 'en' : (()=>{ try{ return localStorage.getItem('tkc_lang')||'ko'; }catch(e){ return 'ko'; } })();
+function setLang(l){ LANG=l; try{ localStorage.setItem('tkc_lang',l); }catch(e){} document.documentElement.lang=l; render(); }
+function BR(s){ return LANG==='en' ? (s.brand_en||'oraeil') : (s.brand||'oraeil'); }
+document.title = (LANG==='en'?'oraeil - Jobs in Songpa · Gangdong · Gangnam · Seocho':document.title);
+function L(s,k){ return LANG==='en' && s[k+'_en'] ? s[k+'_en'] : s[k]; }
+function T(k){ return LANG==='en' ? (k in EN ? EN[k] : k) : k; }
+function V(k){ return LANG==='en' ? (VAL[k]||k) : k; }
+function K(k){ return LANG==='en' ? (KIND[k]||k) : k; }
+const VAL={'전체':'All','송파':'Songpa','강동':'Gangdong','강남':'Gangnam','서초':'Seocho','장기':'Long-term','단기':'Short-term','월급':'Monthly','시급':'Hourly','일당':'Daily','식당':'Restaurant','건설':'Construction','그 외':'Other','한국':'Korean','외국':'Foreign national'};
+const KIND={'주방보조':'Kitchen helper','홀서빙':'Hall server','행사 서빙':'Event server','설거지':'Dishwashing','조리':'Cook','청소':'Cleaning','계산대':'Cashier','진열':'Shelf stocking','검품':'Inspection','포장':'Packing','상하차':'Loading/unloading','자재 정리':'Material handling','배달':'Delivery','사무보조':'Office assistant','간병':'Caregiver','가사도우미':'Housekeeper'};
+const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초':'Songpa · Gangdong · Gangnam · Seocho','오래 다닐 일, 짧게 할 일':'Long-term jobs and short-term work','등록된 직업소개소가 직접 확인하고 연결해요.':'A registered job agency checks every match in person.',
+'4개 구':'4 districts','동네 가까이':'Close to home','장기·단기':'Long or short','골라서 신청':'Your choice','건':'','지금 모집 중':'Open now','함께하는 우리 동네 가게':'Local shops working with us',
+'지금 모집 중인 일':'Jobs open now','카드를 누르면 자세히 보고 바로 신청할 수 있어요.':'Tap a card to see details and apply.','장기 일자리':'Long-term jobs','단기 일자리':'Short-term jobs',
+'조건에 맞는 공고가 아직 없어요. 등록해 두시면 맞는 일이 생길 때 전화드려요.':'No matching jobs yet. Register and we will call you when one opens.','가까운 일 찾기':'Find work nearby','휴대폰으로 바로, 앱 설치 없이':'Right on your phone, no app needed',
+'이런 일이 있어요':'Types of work','공고가 올라온 일만 보여요.':'Only work with open postings is shown.','일해 본 분들의 한 줄':'What workers say','실제로 일한 분이 남긴 평가예요.':'Reviews from people who did the work.',
+'우리 소개소의 특징':'Why choose us','처음이어도 쉽게 시작할 수 있어요.':'Easy to start, even the first time.','장기·단기를 골라서':'Pick long or short','오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.':'Find steady jobs and few-day jobs in one place.',
+'급여를 숫자로 공개':'Pay shown in numbers','「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.':'No "we will talk about it at the interview." Every posting shows the pay.',
+'면접·이력서 없이 짧은 등록':'Short sign-up, no résumé','이름, 전화번호, 할 수 있는 일만 적으면 돼요.':'Just your name, phone number, and what you can do.',
+'일한 기록이 이력서가 돼요':'Your work record is your résumé','일한 곳이 인정한 업무가 쌓여서, 다음 일을 더 쉽게 구해요.':'Skills confirmed by past employers help you get the next job.',
+'일하는 분은 소개비 0원':'Free for workers','소개비는 법이 정한 만큼만':'Fees only within the legal limit','소개 요금은 채용된 뒤 사장님만 내요. 급여는 일한 곳에서 직접 받아요.':'Only the employer pays, after hiring. You get your pay directly from the employer.',
+'소개 요금은 법이 정한 상한 안에서 미리 약정한 만큼만 받아요.':'We charge only the agreed amount within the legal limit.',
+'이용 순서':'How it works','신청부터 첫 출근까지 네 단계예요.':'Four steps from applying to your first day.','일 찾기':'Find','장기·단기, 동네를 골라 공고를 봐요.':'Choose long or short and your area.','신청':'Apply',
+'카드를 누르고 짧은 등록서를 보내요.':'Tap a card and send the short form.','확인·확정':'Confirm','소개소가 전화로 신분을 확인하고 확정해요.':'We call to check your ID and confirm.','근로계약·출근':'Contract & start',
+'사장님과 근로계약을 맺고 일을 시작해요.':'Sign a work contract with the employer and start.','※ 확정하려면 신분증 확인이 필요해요. 외국인은 체류자격과 기간도 확인해요.':'※ ID check is needed to confirm. For foreign nationals we also check visa status and expiry.',
+'자주 묻는 질문':'FAQ','눌러서 답을 보세요.':'Tap a question to see the answer.','사람 구하세요?':'Need staff?','등록·상담은 무료예요. 채용되면 그때 요금을 내요.':'Signing up and advice are free. You pay only when you hire.',
+'조건만 적어 주시면 소개소가 맞는 분을 찾아 연락드려요.':'Tell us what you need and we will find the right person.','장기는 법이 정한 상한 안에서 한 번, 단기는 일한 기간 임금 기준으로 받아요.':'Long-term: one fee within the legal limit. Short-term: based on wages for days worked.',
+'급여는 사장님이 일하는 분에게 직접 주세요.':'Employers pay wages directly to the worker.','상호':'Business name','담당자 이름':'Contact name','전화번호':'Phone number','구':'District','장기 / 단기':'Long / short term','필요한 일과 인원':'Work needed and number of people',
+'가게 사진 (3장까지, 공고 카드에 나가요)':'Shop photos (up to 3, shown on job cards)','가게 안, 주방, 작업장 사진이 좋아요. 소개소가 확인한 뒤 공고에 올려요.':'Inside, kitchen, or workplace photos work best. We check them before posting.',
+'사진에 사람 얼굴이 있다면 그 사람에게 동의를 받았어요':'If a face is in a photo, that person agreed','연락을 위해 이름과 전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact','구인 문의 보내기':'Send request',
+'예: 잠실 한식당':'e.g. Jamsil Korean restaurant','예: 주방보조 2명, 평일 10시~19시':'e.g. 2 kitchen helpers, weekdays 10am–7pm','예: 주방보조, 설거지':'e.g. kitchen helper, dishwashing',
+'전화':'Phone','위치':'Location','유료직업소개사업 등록번호':'Job agency reg. no.','직업정보제공사업 신고번호':'Job info service no.','고용관계 당사자는 사업주와 근로자예요.':'The employment relationship is between the employer and the worker.',
+'이용약관':'Terms','소개요금·환불':'Fees & refunds','개인정보처리방침':'Privacy policy','운영 원칙':'Our rules','사업자 정보':'Business info','구인 문의 무료':'Free to ask','사장님은 여기':'Employers, tap here',
+'짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
+'연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
+'신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
+'보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
+document.documentElement.lang=LANG;
+const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*1000);
+const won = n => LANG==='en' ? '₩'+Number(n||0).toLocaleString('en-US') : Number(n||0).toLocaleString('ko-KR') + '원';
+const today = () => new Date(Date.now()+9*3600e3).toISOString().slice(0,10); /* 한국 날짜 */
+const find = (t,id) => db[t].find(x=>x.id===id);
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3200); }
+function periodText(j){ if(LANG==='en'){ if(j.term==='단기') return j.workDays+' day(s) · '+j.dayHours+' h/day'; return Number(j.months)>0 ? j.months+' month(s)' : 'No fixed end'; } if(j.term==='단기') return j.workDays+'일 · 하루 '+j.dayHours+'시간'; return Number(j.months)>0 ? j.months+'개월' : '기간 정함 없음'; }
+function catPhoto(c){ return ((db.settings.catPhotos||{})[c])||''; }
+function jobPhoto(j){ return j.photo||catPhoto(j.cat)||''; }
+function picStyle(src,cat){ return src?`background-image:url('${src}')`:`background:${COLORS[cat]||'#0f766e'}`; }
+const COLORS = {'식당':'#ea580c','건설':'#475569','그 외':'#0f766e'};
+const big = n => { n=Number(n||0); if(LANG==='en') return '₩'+n.toLocaleString('en-US'); if(n>=100000&&n%10000===0) return (n/10000).toLocaleString('ko-KR')+'만원'; return n.toLocaleString('ko-KR')+'원'; };
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const md = d => { const [y,m,dd]=String(d||'').split('-'); if(!(m&&dd)) return T('협의'); return LANG==='en' ? MON[Number(m)-1]+' '+Number(dd) : Number(m)+'월 '+Number(dd)+'일'; };
+
+function render(){
+  const app = document.getElementById('app');
+  if(!db){ app.innerHTML = `<div class="notice">${T('불러오는 중이에요...')}</div>`; return; }
+  const s = db.settings;
+  const open = db.jobs.filter(j=>j.status==='모집 중');
+  const list = open.filter(j=>(j.term||'장기')===tab && (gu==='전체'||j.gu===gu));
+  const kinds = [...new Map(open.map(j=>[j.kind,j])).values()];
+  const voices = s.voices||[];
+  const faqs = String(L(s,'faq')||'').split('\n').map(l=>l.split('|')).filter(x=>x[0]&&x[1]);
+  const freeWorker = Number(s.rateWorker)===0;
+  app.innerHTML = `
+  <header><div class="wrap"><div class="logo">${esc(BR(s))}</div><div style="display:flex;gap:8px"><button class="lang-btn" onclick="setLang('${LANG==='en'?'ko':'en'}')" aria-label="${LANG==='en'?'한국어로 보기':'View in English'}"><span class="lg-l">${LANG==='en'?'한국어':'English'}</span><span class="lg-s">${LANG==='en'?'한':'EN'}</span></button><button class="boss-btn" onclick="goBoss()">${T('사장님은 이쪽')}</button></div></div></header>
+
+  <div class="hero"><div class="wrap">
+    <h1>${T('송파·강동·강남·서초')}<br>${T('오래 다닐 일, 짧게 할 일')}</h1>
+    <p>${T('등록된 직업소개소가 직접 확인하고 연결해요.')}</p>
+    <div class="bubbles">${[L(s,'promise1'),L(s,'promise2'),L(s,'promise3')].filter(x=>x&&String(x).trim()).map(x=>`<div class="bubble">${esc(x)}</div>`).join('')}</div>
+    <div class="checks">
+      <div class="check"><b>${T('4개 구')}</b>${T('동네 가까이')}</div>
+      <div class="check"><b>${T('장기·단기')}</b>${T('골라서 신청')}</div>
+      <div class="check"><b>${open.length}${T('건')}</b>${T('지금 모집 중')}</div>
+    </div>
+    ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map(x=>`<div class="shop"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`:''}
+  </div></div>
+
+  <section id="jobs"><div class="wrap">
+    <h2>${T('지금 모집 중인 일')}</h2><p class="lead">${T('카드를 누르면 자세히 보고 바로 신청할 수 있어요.')}</p>
+    <div class="tabs"><button class="${tab==='장기'?'on':''}" onclick="setTab('장기')">${T('장기 일자리')}</button><button class="${tab==='단기'?'on':''}" onclick="setTab('단기')">${T('단기 일자리')}</button></div>
+    <div class="gus">${['전체','송파','강동','강남','서초'].map(g=>`<button class="${gu===g?'on':''}" onclick="setGu('${g}')">${V(g)}</button>`).join('')}</div>
+    ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty">${T('조건에 맞는 공고가 아직 없어요. 등록해 두시면 맞는 일이 생길 때 전화드려요.')}</div>`}
+    <button class="bigbtn" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">${T('가까운 일 찾기')}<small>${T('휴대폰으로 바로, 앱 설치 없이')}</small></button>
+  </div></section>
+
+  ${kinds.length?`<section class="yellow"><div class="wrap">
+    <h2>${T('이런 일이 있어요')}</h2><p class="lead">${T('공고가 올라온 일만 보여요.')}</p>
+    <div class="cats">${kinds.map(j=>`<div class="cat"><div class="pic" style="${picStyle(jobPhoto(j),j.cat)}">${jobPhoto(j)?'':esc(K(j.kind))}</div><div class="b"><b>${esc(K(j.kind))}</b><div style="font-size:13px;color:#5b6472">${V(j.cat)} · ${esc(j.note||'')}</div></div></div>`).join('')}</div>
+  </div></section>`:''}
+
+  ${voices.length?`<section><div class="wrap"><h2>${T('일해 본 분들의 한 줄')}</h2><p class="lead">${T('실제로 일한 분이 남긴 평가예요.')}</p>
+    ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
+  </div></section>`:''}
+
+  <section style="background:#f5f5f4"><div class="wrap">
+    <h2>${T('우리 소개소의 특징')}</h2><p class="lead">${T('처음이어도 쉽게 시작할 수 있어요.')}</p>
+    <div class="feat"><div class="no">01</div><div><h3>${T('장기·단기를 골라서')}</h3><p>${T('오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.')}</p></div></div>
+    <div class="feat"><div class="no">02</div><div><h3>${T('급여를 숫자로 공개')}</h3><p>${T('「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.')}</p></div></div>
+    <div class="feat"><div class="no">03</div><div><h3>${T('면접·이력서 없이 짧은 등록')}</h3><p>${T('이름, 전화번호, 할 수 있는 일만 적으면 돼요.')}</p></div></div>
+    <div class="feat"><div class="no">04</div><div><h3>${T('일한 기록이 이력서가 돼요')}</h3><p>${T('일한 곳이 인정한 업무가 쌓여서, 다음 일을 더 쉽게 구해요.')}</p></div></div>
+    <div class="feat"><div class="no">05</div><div><h3>${freeWorker?T('일하는 분은 소개비 0원'):T('소개비는 법이 정한 만큼만')}</h3><p>${freeWorker?T('소개 요금은 채용된 뒤 사장님만 내요. 급여는 일한 곳에서 직접 받아요.'):T('소개 요금은 법이 정한 상한 안에서 미리 약정한 만큼만 받아요.')}</p></div></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>${T('이용 순서')}</h2><p class="lead">${T('신청부터 첫 출근까지 네 단계예요.')}</p>
+    <div class="steps">
+      <div class="step"><div class="no">01</div><h3>${T('일 찾기')}</h3><p>${T('장기·단기, 동네를 골라 공고를 봐요.')}</p></div>
+      <div class="step"><div class="no">02</div><h3>${T('신청')}</h3><p>${T('카드를 누르고 짧은 등록서를 보내요.')}</p></div>
+      <div class="step"><div class="no">03</div><h3>${T('확인·확정')}</h3><p>${T('소개소가 전화로 신분을 확인하고 확정해요.')}</p></div>
+      <div class="step"><div class="no">04</div><h3>${T('근로계약·출근')}</h3><p>${T('사장님과 근로계약을 맺고 일을 시작해요.')}</p></div>
+    </div>
+    <p class="lead" style="margin-top:12px">${T('※ 확정하려면 신분증 확인이 필요해요. 외국인은 체류자격과 기간도 확인해요.')}</p>
+  </div></section>
+
+  <section style="background:#f5f5f4"><div class="wrap">
+    <h2>${T('자주 묻는 질문')}</h2><p class="lead">${T('눌러서 답을 보세요.')}</p>
+    ${faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
+  </div></section>
+
+  <section class="boss" id="boss"><div class="wrap"><div class="box">
+    <h2>${T('사람 구하세요?')}</h2><p class="lead">${T('등록·상담은 무료예요. 채용되면 그때 요금을 내요.')}</p>
+    <ul><li>${T('조건만 적어 주시면 소개소가 맞는 분을 찾아 연락드려요.')}</li><li>${T('장기는 법이 정한 상한 안에서 한 번, 단기는 일한 기간 임금 기준으로 받아요.')}</li><li>${T('급여는 사장님이 일하는 분에게 직접 주세요.')}</li></ul>
+    <form onsubmit="sendBoss(event)">
+      <label>${T('상호')}</label><input name="shop" required placeholder="${T('예: 잠실 한식당')}">
+      <label>${T('담당자 이름')}</label><input name="boss" required>
+      <label>${T('전화번호')}</label><input name="phone" type="tel" required placeholder="010-0000-0000">
+      <label>${T('구')}</label><select name="gu">${['송파','강동','강남','서초'].map(g=>`<option value="${g}">${V(g)}</option>`).join('')}</select>
+      <label>${T('장기 / 단기')}</label><select name="term"><option value="장기">${V('장기')}</option><option value="단기">${V('단기')}</option></select>
+      <label>${T('필요한 일과 인원')}</label><textarea name="need" rows="3" required placeholder="${T('예: 주방보조 2명, 평일 10시~19시')}"></textarea>
+      <label>${T('가게 사진 (3장까지, 공고 카드에 나가요)')}</label><input name="photos" type="file" accept="image/*" multiple>
+      <p style="font-size:12px;color:#5b6472;margin:4px 0 0">${T('가게 안, 주방, 작업장 사진이 좋아요. 소개소가 확인한 뒤 공고에 올려요.')}</p>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="faceOk" style="width:auto"> ${T('사진에 사람 얼굴이 있다면 그 사람에게 동의를 받았어요')}</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required style="width:auto"> ${T('연락을 위해 이름과 전화번호를 모으는 것에 동의해요')}</label>
+      <button class="primary">${T('구인 문의 보내기')}</button>
+    </form>
+  </div></div></section>
+
+  <footer><div class="wrap">
+    <b>${esc(BR(s))}</b> · ${T('운영')} ${esc(s.name)}<br>
+    ${T('전화')} ${esc(s.phone)} · ${T('위치')} ${esc(s.place)}<br>
+    ${T('유료직업소개사업 등록번호')} ${esc(s.regNo)} · ${T('직업정보제공사업 신고번호')} ${esc(s.infoNo)}<br>
+    ${T('고용관계 당사자는 사업주와 근로자예요.')} ${LANG==='en'?esc(BR(s))+' only arranges employment contracts as a registered job placement agency.':esc(BR(s))+'은 근로계약 체결을 알선하는 직업소개소예요.'}<br>
+    <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
+  </div></footer>
+
+  ${showFloat?`<div class="float" onclick="goBoss()"><div><small>${T('구인 문의 무료')}</small>${T('사람 구하세요?')}<br>${T('사장님은 여기')}</div><button class="x" onclick="event.stopPropagation();showFloat=false;render()">✕</button></div>`:''}
+  <div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()"><div class="sheet" id="sheet"></div></div>`;
+}
+
+function card(j){
+  return `<div class="job" onclick="openJob('${j.id}')">
+    <div class="pic" style="${picStyle(jobPhoto(j),j.cat)}">${jobPhoto(j)?'':esc(K(j.kind))}</div>
+    <div class="body"><div class="t">${j.note?'【'+esc(j.note)+'】 ':''}${esc(K(j.kind))}</div>
+    <div class="m">${V(j.gu)} · ${j.start?(LANG==='en'?'From '+md(j.start):md(j.start)+'부터'):T('시작일 협의')} · ${esc(periodText(j))}</div>
+    <div class="m">${esc(j.time)}</div>
+    ${tags(j)}
+    <div class="pay"><span>${V(j.payType)}</span><b>${big(j.pay)}</b></div></div></div>`;
+}
+function tags(j){ const t=[];
+  if(j.transport&&!/^(없음|x|no)$/i.test(String(j.transport).trim())) t.push(T('교통비 있음'));
+  if(j.empCount) t.push('★'+j.empStar+' ('+j.empCount+')');
+  if(j.badgeReq) t.push(esc(V(j.badgeReq))+' '+T('우대'));
+  return t.length?`<div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div>`:''; }
+function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoView(); }
+function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
+function goBoss(){ document.getElementById('boss').scrollIntoView({behavior:'smooth'}); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+function openJob(id){
+  const j=find('jobs',id);
+  document.getElementById('sheet').innerHTML = `<button class="close" onclick="closeModal()">✕</button>
+    <h2 style="text-align:left">${esc(K(j.kind))}</h2><div style="color:#5b6472">${V(j.term)} · ${V(j.cat)}${j.note?' · '+esc(j.note):''}</div>
+    <div class="kv"><div>${T('급여')}</div><div><b>${V(j.payType)} ${won(j.pay)}</b></div><div>${T('시작')}</div><div>${md(j.start)}</div><div>${T('기간')}</div><div>${esc(periodText(j))}</div><div>${T('요일·시간')}</div><div>${esc(j.days)} ${esc(j.time)}</div><div>${T('장소')}</div><div>${LANG==='en'?V(j.gu)+'-gu (exact address given once confirmed)':esc(j.gu)+'구 (정확한 주소는 확정 때 알려 드려요)'}</div><div>${T('모집')}</div><div>${j.count?j.count+T('명'):'-'}</div>${j.duties?`<div>${T('하는 일')}</div><div class="long">${esc(j.duties)}</div>`:''}${j.transport?`<div>${T('교통비')}</div><div>${esc(j.transport)}</div>`:''}${j.items?`<div>${T('준비물·복장')}</div><div>${esc(j.items)}</div>`:''}${j.access?`<div>${T('찾아오는 길')}</div><div>${esc(j.access)}</div>`:''}${j.empCount?`<div>${T('사장님 평점')}</div><div>★${j.empStar} · ${j.empCount} ${T('평가')}</div>`:''}</div>
+    ${j.badgeReq?`<p style="font-size:13px;background:#fff6cc;border-radius:8px;padding:8px">${esc(V(j.badgeReq))} · ${T('이 일에서 잘한다고 인정받은 분 먼저 연락드려요')}</p>`:''}
+    <form onsubmit="apply(event,'${j.id}')">
+      <b>${T('짧은 등록서')}</b>
+      <label>${T('이름')}</label><input name="name" required>
+      <label>${T('전화번호')}</label><input name="phone" type="tel" required placeholder="010-0000-0000">
+      <label>${T('할 수 있는 일')}</label><input name="skills" placeholder="${T('예: 주방보조, 설거지')}">
+      <label>${T('국적')}</label><select name="nation" onchange="document.getElementById('visaBox').style.display=this.value==='한국'?'none':'block'"><option value="한국">${V('한국')}</option><option value="외국">${V('외국')}</option></select>
+      <div id="visaBox" style="display:none"><label>${T('체류자격 (예: F-4)')}</label><input name="visa"><label>${T('체류 만료일')}</label><input name="visaEnd" type="date"></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required style="width:auto"> ${T('연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요')}</label>
+      <button class="primary">${T('이 일에 신청하기')}</button>
+      <p style="font-size:12px;color:#5b6472">${T('신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.')}</p>
+    </form>`;
+  document.getElementById('modal').classList.add('on');
+}
+function apply(ev,jobId){
+  ev.preventDefault(); const form=ev.target; const d=Object.fromEntries(new FormData(form));
+  const btn=form.querySelector('.primary'); btn.disabled=true; btn.textContent=T('보내는 중...');
+  const F=window.FB;
+  F.addDoc(F.collection(F.db,'applications'),{jobId, name:String(d.name).slice(0,40), phone:String(d.phone).replace(/\s/g,'').slice(0,20), skills:String(d.skills||'').slice(0,100), nation:d.nation==='한국'?'한국':'외국', visa:String(d.visa||'').slice(0,20), visaEnd:String(d.visaEnd||'').slice(0,10), date:today()})
+   .then(()=>{ closeModal(); toast(T('신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.')); })
+   .catch(()=>{ btn.disabled=false; btn.textContent=T('이 일에 신청하기'); toast(T('보내지 못했어요. 잠시 뒤 다시 해 주세요.')); });
+}
+function shrink(file, cb){ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const w=Math.min(720,im.width), h=Math.round(im.height*w/im.width);
+  const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); cb(c.toDataURL('image/jpeg',0.7)); }; im.src=r.result; }; r.readAsDataURL(file); }
+function sendBoss(ev){
+  ev.preventDefault(); const form=ev.target; const fd=new FormData(form); const d=Object.fromEntries(fd);
+  const files=[...form.querySelector('input[name=photos]').files].slice(0,3);
+  const btn=form.querySelector('.primary'); btn.disabled=true; btn.textContent=T('보내는 중...');
+  const done=(photos)=>{ const F=window.FB;
+    F.addDoc(F.collection(F.db,'inquiries'),{shop:String(d.shop).slice(0,60),boss:String(d.boss).slice(0,40),phone:String(d.phone).slice(0,20),gu:d.gu,term:d.term,need:String(d.need).slice(0,500),date:today(),done:false,photos:photos.map(src=>({src,ok:false})),faceOk:!!d.faceOk})
+     .then(()=>{ form.reset(); toast(LANG==='en'?'Sent'+(photos.length?' with '+photos.length+' photo(s)':'')+'. We will contact you soon.':(photos.length?'문의와 사진 '+photos.length+'장을 보냈어요. 소개소가 연락드려요.':'문의를 보냈어요. 소개소가 연락드려요.')); })
+     .catch(()=>toast(T('보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.')))
+     .finally(()=>{ btn.disabled=false; btn.textContent=T('구인 문의 보내기'); }); };
+  if(!files.length){ done([]); return; }
+  const out=[]; let n=0; files.forEach((f,i)=>shrink(f,src=>{ out[i]=src; if(++n===files.length) done(out); }));
+}
+window.start = ()=>{ render(); loadPublic().then(render).catch(e=>{ console.error(e); document.getElementById('app').innerHTML='<div class="notice">불러오지 못했어요. 새로고침해 주세요.</div>'; }); };
+if(window.FB) window.start();
+</script>
+<script>
+/* ===== 데모 화면: 홍보용. 진짜 공고 위에 PJ가 찍은 세 가게를 보여 줘요. 여기서 보낸 것은 저장되지 않아요. ===== */
+const D_SC=[
+ {id:'d1',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
+ {id:'d2',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
+ {id:'d3',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
+const D_JOBS=[
+ {id:'dj1',term:'단기',kind:'카페 카운터·음료',cat:'그 외',gu:'서초',start:'2027-01-09',workDays:2,dayHours:6,days:'토·일',time:'10:00~16:00',payType:'시급',pay:11500,count:1,status:'모집 중',note:'처음 해 보는 분 환영',
+  duties:'주문 받기와 계산\n음료 만들기 (레시피 알려 드려요)\n컵과 테이블 정리',transport:'없음',items:'검은 바지, 운동화. 모자와 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 3분',badgeReq:'카운터',photo:'demo-mega-2.jpg',empStar:4.8,empCount:6},
+ {id:'dj2',term:'단기',kind:'편의점 진열·계산',cat:'그 외',gu:'서초',start:'2027-01-06',workDays:5,dayHours:5,days:'월~금',time:'18:00~23:00',payType:'시급',pay:12000,count:1,status:'모집 중',note:'저녁 시간',
+  duties:'물건 들어오면 진열대에 채우기\n계산대 보기\n매장 청소',transport:'하루 3,000원',items:'편한 옷과 운동화. 조끼는 가게에서 줘요',access:'잠원역에서 걸어서 5분',badgeReq:'진열',photo:'demo-gs25-3.jpg',empStar:4.6,empCount:3},
+ {id:'dj3',term:'장기',kind:'홀서빙·주방보조',cat:'식당',gu:'서초',start:'2027-01-12',months:0,days:'주 5일 (요일 협의)',time:'09:00~18:00',payType:'월급',pay:2600000,count:2,status:'모집 중',note:'식사 제공',
+  duties:'손님 안내와 주문 받기\n국밥 나르기와 상 치우기\n그릇 정리와 주방 돕기',transport:'없음',items:'편한 신발. 유니폼과 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 5분',badgeReq:'홀',photo:'demo-dusung-3.jpg',empStar:4.7,empCount:9}];
+const _lp=loadPublic;
+loadPublic=async function(){ try{ await _lp(); }catch(e){ db={settings:{name:'톡코리아커넥트',brand:'oraeil',faq:''},jobs:[],showcase:[]}; }
+  db.showcase=[...D_SC,...(db.showcase||[])]; db.jobs=[...D_JOBS,...(db.jobs||[])]; };
+const _st=window.start;
+window.start=function(){ if(window.FB){ window.FB.addDoc=async()=>({id:'demo'}); } _st(); };
+const _rd=render;
+render=function(){ _rd(); const a=document.getElementById('app'); if(a&&!document.getElementById('demoBar')){ const b=document.createElement('div'); b.id='demoBar';
+  b.style.cssText='background:#111;color:#fff;text-align:center;font-size:13px;padding:8px 12px;line-height:1.5';
+  b.textContent=LANG==='en'?'Sample screen. This shows how your shop will look. Nothing you send here is saved.':'보기 화면이에요. 사장님 가게가 이렇게 나와요. 여기서 보낸 신청은 저장되지 않아요.'; a.prepend(b);} };
+</script>
+</body>
+</html>
