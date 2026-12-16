@@ -104,6 +104,51 @@
   .shop span{display:block;padding:0 10px 10px;font-size:13px;color:var(--sub)}
   /* 타이미와 같은 글자 크기: 컴퓨터 32/24/16, 휴대폰에서는 줄임 */
   @media (max-width:600px){ .lang-btn .lg-l{display:none} .lang-btn .lg-s{display:inline} .logo{font-size:17px} .boss-btn{padding:6px 10px;font-size:13px} .lang-btn{padding:6px 10px;font-size:13px} .float{left:12px;right:12px;padding:10px 14px;justify-content:space-between} body{padding-bottom:76px} .bubble{padding:11px 15px;font-size:15px} .hero h1{font-size:26px} h2{font-size:24px} .feat h3{font-size:19px} body{font-size:15px} }
+
+  /* ===== 타이미 실측에 맞춤 (2026-12-16): 노란색 #FFD700, 글자색 #212121, 내용 폭 980, 카드 226x160 사진 ===== */
+  :root{--sun:#FFD700;--ink:#212121;--bg:#fff}
+  .wrap{max-width:1020px;padding:0 20px}
+  header .wrap{height:80px}
+  .logo{font-size:24px}
+  .hero{padding:40px 0 44px}
+  .hero p{color:#212121}
+  section{padding:80px 0 72px}
+  h2{margin-bottom:12px}
+  .lead{color:#212121;margin-bottom:32px}
+  .grid,.cats{gap:40px 26px}
+  .job{background:transparent;border:0;border-radius:0;overflow:visible}
+  .job .pic{height:auto;aspect-ratio:226/160;border-radius:8px}
+  .job .body{padding:12px 0 0;gap:6px}
+  .job .t{font-size:16px;line-height:1.5}
+  .job .m{font-size:15px;color:#212121}
+  .job .pay span{font-size:13px}
+  .job .pay b{font-size:22px}
+  .cat{background:transparent;border-radius:0;overflow:visible}
+  .cat .pic{height:auto;aspect-ratio:225/159;border-radius:8px}
+  .cat div.b{padding:12px 0 0}
+  .cat b{font-size:18px}
+  .cat div.b div{font-size:14px!important;color:#212121!important}
+  .shops{margin-top:36px}
+  .shops-t{font-size:18px;margin-bottom:14px}
+  .shops-row{gap:26px}
+  .shop{flex:0 0 225px;background:transparent;border-radius:0;box-shadow:none}
+  .shop .ph{height:auto;aspect-ratio:225/159;border-radius:8px}
+  .shop b{padding:12px 0 2px;font-size:18px}
+  .shop span{padding:0;font-size:14px;color:#212121}
+  .feat{border-radius:25px;padding:32px;max-width:740px;margin:0 auto 24px}
+  .feat .no{color:#FFD700}
+  .step{border-radius:25px;padding:24px}
+  .gray{background:#EAEAEA!important}
+  @media (max-width:600px){
+    .grid,.cats{gap:28px 14px}
+    section{padding:56px 0 48px}
+    .shop{flex:0 0 160px}
+    .shops-row{gap:14px}
+    .shop b,.cat b{font-size:16px}
+    .job .t{font-size:15px} .job .m{font-size:13px} .job .pay b{font-size:19px}
+    .feat{padding:22px;border-radius:20px}
+    header .wrap{height:60px}
+  }
 </style>
 </head>
 <body>
@@ -229,7 +274,7 @@ function render(){
     ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
   </div></section>`:''}
 
-  <section style="background:#f5f5f4"><div class="wrap">
+  <section class="gray"><div class="wrap">
     <h2>${T('우리 소개소의 특징')}</h2><p class="lead">${T('처음이어도 쉽게 시작할 수 있어요.')}</p>
     <div class="feat"><div class="no">01</div><div><h3>${T('장기·단기를 골라서')}</h3><p>${T('오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.')}</p></div></div>
     <div class="feat"><div class="no">02</div><div><h3>${T('급여를 숫자로 공개')}</h3><p>${T('「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.')}</p></div></div>
@@ -238,7 +283,7 @@ function render(){
     <div class="feat"><div class="no">05</div><div><h3>${freeWorker?T('일하는 분은 소개비 0원'):T('소개비는 법이 정한 만큼만')}</h3><p>${freeWorker?T('소개 요금은 채용된 뒤 사장님만 내요. 급여는 일한 곳에서 직접 받아요.'):T('소개 요금은 법이 정한 상한 안에서 미리 약정한 만큼만 받아요.')}</p></div></div>
   </div></section>
 
-  <section><div class="wrap">
+  <section class="yellow"><div class="wrap">
     <h2>${T('이용 순서')}</h2><p class="lead">${T('신청부터 첫 출근까지 네 단계예요.')}</p>
     <div class="steps">
       <div class="step"><div class="no">01</div><h3>${T('일 찾기')}</h3><p>${T('장기·단기, 동네를 골라 공고를 봐요.')}</p></div>
@@ -249,7 +294,7 @@ function render(){
     <p class="lead" style="margin-top:12px">${T('※ 확정하려면 신분증 확인이 필요해요. 외국인은 체류자격과 기간도 확인해요.')}</p>
   </div></section>
 
-  <section style="background:#f5f5f4"><div class="wrap">
+  <section class="gray"><div class="wrap">
     <h2>${T('자주 묻는 질문')}</h2><p class="lead">${T('눌러서 답을 보세요.')}</p>
     ${faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
   </div></section>
