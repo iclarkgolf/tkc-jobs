@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>톡코리아커넥트 관리자</title>
+<title>oraeil 관리자</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
   :root{--ink:#1f2328;--sub:#6b7280;--line:#e5e7eb;--bg:#f6f7f9;--main:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
@@ -53,7 +53,7 @@
 </head>
 <body>
 <header>
-  <div><b>톡코리아커넥트 관리자</b><span class="tag" id="syncTag">연결 중</span></div>
+  <div><b>oraeil 관리자</b><span class="tag" id="syncTag">연결 중</span></div>
   <div id="topBtns" style="display:none;gap:6px"><a class="homebtn" href="index.html" target="_blank" style="text-decoration:none">손님 화면</a><button class="homebtn" onclick="go('dash')">대시보드로</button><button class="homebtn" onclick="logout()">로그아웃</button></div>
 </header>
 <div id="login" style="display:none;max-width:360px;margin:60px auto;padding:20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px"><b>관리자 로그인</b><form onsubmit="doLogin(event)"><label style="display:block;font-size:13px;color:#6b7280;margin:10px 0 4px">이메일</label><input name="email" type="email" required style="width:100%;padding:9px;border:1px solid #e5e7eb;border-radius:8px"><label style="display:block;font-size:13px;color:#6b7280;margin:10px 0 4px">비밀번호</label><input name="pw" type="password" required style="width:100%;padding:9px;border:1px solid #e5e7eb;border-radius:8px"><button class="btn" style="width:100%;margin-top:14px">로그인</button><p id="loginMsg" style="color:#b91c1c;font-size:13px"></p></form></div>
@@ -77,7 +77,7 @@ if(window.boot) window.FB.onAuth(window.boot);
 const BADGES = ['홀','주방','설거지','조리','청소','계산대','진열','검품','포장','상하차','자재 정리'];
 function sample(){
   return {
-    settings:{ name:'톡코리아커넥트', phone:'(전화번호)', place:'(위치)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
+    settings:{ name:'톡코리아커넥트', brand:'oraeil', brand_en:'oraeil', phone:'(전화번호)', place:'(위치)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
       ceo:'(대표자 이름)', email:'(이메일)', bizNo:'(사업자등록번호)', policyDate:'2027-06-01', refund1:80, refund2:50,
       minWageHour:10320, hoursMonth:209, capEmployer:30, capEmployerConstruction:10, capWorker:1,
       feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10, fixedRestaurant:0, fixedOther:0, rateShort:10,
@@ -199,7 +199,7 @@ function render(){
   document.getElementById('nav').innerHTML = MENU.map(([k,t])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
   document.getElementById('main').innerHTML = (PAGES[cur]||PAGES.dash)();
   const s=db.settings;
-  document.getElementById('foot').innerHTML = `${esc(s.name)} · ${esc(s.phone)} · ${esc(s.place)} · 유료직업소개 등록번호 ${esc(s.regNo)} · 직업정보제공 신고번호 ${esc(s.infoNo)}<br>이 줄은 「설정」에서만 고쳐요. 손님 첫 화면 맨 아래에도 같은 값이 나가요.`;
+  document.getElementById('foot').innerHTML = `${esc(s.brand||'oraeil')} (${esc(s.name)}) · ${esc(s.phone)} · ${esc(s.place)} · 유료직업소개 등록번호 ${esc(s.regNo)} · 직업정보제공 신고번호 ${esc(s.infoNo)}<br>이 줄은 「설정」에서만 고쳐요. 손님 첫 화면 맨 아래에도 같은 값이 나가요.`;
 }
 
 /* ===== 요금 계산 =====
@@ -432,7 +432,7 @@ const PAGES = {
     const f=(k,t,type='text')=>`<label>${t}</label><input name="${k}" type="${type}" value="${esc(s[k])}">`;
     return `<h2>설정</h2><p class="note">여기서만 고쳐요. 관리자 화면과 손님 첫 화면이 모두 이 값을 읽어 가요.</p>
     <form class="box" onsubmit="saveSettings(event)"><b>소개소 정보 (모든 페이지 맨 아래)</b>
-      ${f('name','소개소 이름')}${f('ceo','대표자')}${f('phone','전화번호')}${f('email','이메일')}${f('place','위치')}${f('bizNo','사업자등록번호')}${f('regNo','유료직업소개 등록번호')}${f('infoNo','직업정보제공사업 신고번호')}
+      ${f('brand','사이트 이름 (손님 화면 맨 위)')}${f('brand_en','사이트 이름 - 영어')}${f('name','상호 (사업자등록증 이름)')}${f('ceo','대표자')}${f('phone','전화번호')}${f('email','이메일')}${f('place','위치')}${f('bizNo','사업자등록번호')}${f('regNo','유료직업소개 등록번호')}${f('infoNo','직업정보제공사업 신고번호')}
       <b style="display:block;margin-top:14px">약관·환불 규정 (손님 화면 「이용약관」 페이지에 그대로 나가요)</b>
       ${f('policyDate','약관 시행일 (예: 2027-06-01)')}${f('refund1','장기 - 1개월 안에 그만두면 돌려주는 비율 (%)','number')}${f('refund2','장기 - 1~3개월 사이에 그만두면 돌려주는 비율 (%)','number')}
       <b style="display:block;margin-top:14px">업종 대표 사진 (공고에 사진이 없을 때 대신 나가요)</b>

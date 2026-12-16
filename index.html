@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>톡코리아커넥트 - 송파·강동·강남·서초 일자리</title>
+<title>oraeil - 송파·강동·강남·서초 일자리</title>
 <meta name="description" content="송파·강동·강남·서초 장기·단기 일자리. 급여를 숫자로 공개하고, 등록된 직업소개소가 직접 확인해 연결해요.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,11 +122,13 @@ async function loadPublic(){
   const F=window.FB; const st=await F.getDoc(F.doc(F.db,'config','settings'));
   const qs=await F.getDocs(F.query(F.collection(F.db,'jobs'), F.where('status','==','모집 중')));
   const sc=await F.getDocs(F.collection(F.db,'showcase')).catch(()=>({docs:[]}));
-  db={ settings: st.exists()?st.data():{name:'톡코리아커넥트',faq:''}, jobs: qs.docs.map(x=>({...x.data(),id:x.id})), showcase: sc.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))) };
+  db={ settings: st.exists()?st.data():{name:'톡코리아커넥트',brand:'oraeil',faq:''}, jobs: qs.docs.map(x=>({...x.data(),id:x.id})), showcase: sc.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))) };
 }
 /* ===== 한국어 / English ===== */
 let LANG = (new URLSearchParams(location.search).get('lang')==='en') ? 'en' : (()=>{ try{ return localStorage.getItem('tkc_lang')||'ko'; }catch(e){ return 'ko'; } })();
 function setLang(l){ LANG=l; try{ localStorage.setItem('tkc_lang',l); }catch(e){} document.documentElement.lang=l; render(); }
+function BR(s){ return LANG==='en' ? (s.brand_en||'oraeil') : (s.brand||'oraeil'); }
+document.title = (LANG==='en'?'oraeil - Jobs in Songpa · Gangdong · Gangnam · Seocho':document.title);
 function L(s,k){ return LANG==='en' && s[k+'_en'] ? s[k+'_en'] : s[k]; }
 function T(k){ return LANG==='en' ? (k in EN ? EN[k] : k) : k; }
 function V(k){ return LANG==='en' ? (VAL[k]||k) : k; }
@@ -160,7 +162,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
 '급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
-'보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin'};
+'보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
 const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*1000);
 const won = n => LANG==='en' ? '₩'+Number(n||0).toLocaleString('en-US') : Number(n||0).toLocaleString('ko-KR') + '원';
@@ -188,7 +190,7 @@ function render(){
   const faqs = String(L(s,'faq')||'').split('\n').map(l=>l.split('|')).filter(x=>x[0]&&x[1]);
   const freeWorker = Number(s.rateWorker)===0;
   app.innerHTML = `
-  <header><div class="wrap"><div class="logo">${esc(s.name)}</div><div style="display:flex;gap:8px"><button class="lang-btn" onclick="setLang('${LANG==='en'?'ko':'en'}')" aria-label="${LANG==='en'?'한국어로 보기':'View in English'}"><span class="lg-l">${LANG==='en'?'한국어':'English'}</span><span class="lg-s">${LANG==='en'?'한':'EN'}</span></button><button class="boss-btn" onclick="goBoss()">${T('사장님은 이쪽')}</button></div></div></header>
+  <header><div class="wrap"><div class="logo">${esc(BR(s))}</div><div style="display:flex;gap:8px"><button class="lang-btn" onclick="setLang('${LANG==='en'?'ko':'en'}')" aria-label="${LANG==='en'?'한국어로 보기':'View in English'}"><span class="lg-l">${LANG==='en'?'한국어':'English'}</span><span class="lg-s">${LANG==='en'?'한':'EN'}</span></button><button class="boss-btn" onclick="goBoss()">${T('사장님은 이쪽')}</button></div></div></header>
 
   <div class="hero"><div class="wrap">
     <h1>${T('송파·강동·강남·서초')}<br>${T('오래 다닐 일, 짧게 할 일')}</h1>
@@ -263,10 +265,10 @@ function render(){
   </div></div></section>
 
   <footer><div class="wrap">
-    <b>${esc(s.name)}</b><br>
+    <b>${esc(BR(s))}</b> · ${T('운영')} ${esc(s.name)}<br>
     ${T('전화')} ${esc(s.phone)} · ${T('위치')} ${esc(s.place)}<br>
     ${T('유료직업소개사업 등록번호')} ${esc(s.regNo)} · ${T('직업정보제공사업 신고번호')} ${esc(s.infoNo)}<br>
-    ${T('고용관계 당사자는 사업주와 근로자예요.')} ${LANG==='en'?esc(s.name)+' only arranges employment contracts as a registered job placement agency.':esc(s.name)+'는 근로계약 체결을 알선하는 직업소개소예요.'}<br>
+    ${T('고용관계 당사자는 사업주와 근로자예요.')} ${LANG==='en'?esc(BR(s))+' only arranges employment contracts as a registered job placement agency.':esc(BR(s))+'은 근로계약 체결을 알선하는 직업소개소예요.'}<br>
     <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
   </div></footer>
 

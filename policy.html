@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이용약관 · 개인정보처리방침 - 톡코리아커넥트</title>
+<title>이용약관 · 개인정보처리방침 - oraeil</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', au
 window.FB = { db:getFirestore(app), doc, getDoc };
 if(window.start) window.start();
 </script>
-<header><div class="wrap"><a class="logo" href="index.html" id="logo">톡코리아커넥트</a><div style="display:flex;gap:8px"><button class="home" id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" style="cursor:pointer;border-color:#1c1917;color:#1c1917">English</button><a class="home" href="index.html" id="homeBtn">홈으로 가기</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="index.html" id="logo">oraeil</a><div style="display:flex;gap:8px"><button class="home" id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" style="cursor:pointer;border-color:#1c1917;color:#1c1917">English</button><a class="home" href="index.html" id="homeBtn">홈으로 가기</a></div></div></header>
 <div class="wrap">
   <h1 id="title">이용약관과 정책</h1>
   <div class="sub">이 페이지의 소개소 정보와 요금 숫자는 관리자 화면 「설정」 값을 그대로 읽어 와요.</div>
@@ -57,7 +57,7 @@ if(window.start) window.start();
 <script>
 const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won = n => Number(n||0).toLocaleString('ko-KR') + '원';
-const DEF = { name:'톡코리아커넥트', ceo:'(대표자 이름)', phone:'(전화번호)', email:'(이메일)', place:'(위치)', bizNo:'(사업자등록번호)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
+const DEF = { name:'톡코리아커넥트', brand:'oraeil', brand_en:'oraeil', ceo:'(대표자 이름)', phone:'(전화번호)', email:'(이메일)', place:'(위치)', bizNo:'(사업자등록번호)', regNo:'(등록 뒤 입력)', infoNo:'(신고 뒤 입력)',
   policyDate:'2027-06-01', refund1:80, refund2:50, capEmployer:30, capEmployerConstruction:10, capWorker:1, feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10,
   fixedRestaurant:0, fixedOther:0, rateShort:10, perPersonFee:0, hireFree:'yes', noShowLimit:2, rateWorker:0 };
 let S = {...DEF};
@@ -73,7 +73,7 @@ function render(){
   const tabs=document.querySelectorAll('#tabs a'); const tl = LANG==='en' ? ['Terms','Fees & refunds','Privacy policy','Our rules','Business info'] : ['이용약관','소개요금·환불','개인정보처리방침','운영 원칙','사업자 정보'];
   tabs.forEach((a,i)=>{ a.innerHTML = i===2 ? '<b>'+tl[i]+'</b>' : tl[i]; });
   document.querySelector('.sub').textContent = LANG==='en' ? 'The Korean version is the official text. This English version is for your understanding.' : '이 페이지의 소개소 정보와 요금 숫자는 관리자 화면 「설정」 값을 그대로 읽어 와요.';
-  if(LANG==='en') return renderEn();
+  if(LANG==='en'){ document.getElementById('logo').textContent = S.brand_en||'oraeil'; return renderEn(); }
   const s=S, n=esc(s.name);
   const workerFee = Number(s.rateWorker)>0
     ? `일하는 분은 근로계약을 맺은 뒤, 미리 서면으로 약정한 경우에만 약정 임금의 ${esc(s.rateWorker)}%를 내요. 법 상한은 ${esc(s.capWorker)}%예요.`
@@ -85,7 +85,7 @@ function render(){
   <section id="terms">
     <h2>이용약관</h2><div class="sub">시행일 ${esc(s.policyDate)}</div>
     <h3>제1조 목적</h3>
-    <p>이 약관은 ${n}(이하 「소개소」)가 운영하는 홈페이지와 직업소개 서비스를 이용할 때 지켜야 할 내용을 정해요.</p>
+    <p>이 약관은 ${n}(이하 「소개소」)가 「${esc(s.brand||'oraeil')}」이라는 이름으로 운영하는 홈페이지(oraeil.com)와 직업소개 서비스를 이용할 때 지켜야 할 내용을 정해요.</p>
     <h3>제2조 소개소가 하는 일</h3>
     <ol>
       <li>소개소는 「직업안정법」에 따라 구청에 등록한 국내 유료직업소개사업자예요. 등록번호는 ${esc(s.regNo)}예요.</li>
@@ -229,6 +229,7 @@ function render(){
   <section id="biz">
     <h2>사업자 정보</h2>
     <table>
+      <tr><th>서비스 이름</th><td>${esc(s.brand||'oraeil')} (oraeil.com)</td></tr>
       <tr><th>상호</th><td>${n}</td></tr>
       <tr><th>대표자</th><td>${esc(s.ceo)}</td></tr>
       <tr><th>사업자등록번호</th><td>${esc(s.bizNo)}</td></tr>
@@ -240,7 +241,7 @@ function render(){
     </table>
     ${TOPLINK()}
   </section>`;
-  document.getElementById('logo').textContent = s.name;
+  document.getElementById('logo').textContent = s.brand||'oraeil';
   document.getElementById('foot').innerHTML = `<b>${n}</b><br>대표 ${esc(s.ceo)} · 사업자등록번호 ${esc(s.bizNo)}<br>유료직업소개사업 등록번호 ${esc(s.regNo)} · 직업정보제공사업 신고번호 ${esc(s.infoNo)}`;
   markTab();
   if(location.hash){ const t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }
@@ -251,7 +252,7 @@ function renderEn(){
   const longFee = s.feeMode==='fixed' ? `A fixed fee by industry: restaurants ${w(s.fixedRestaurant)}, others ${w(s.fixedOther)}. If this is above the legal cap, we charge only up to the cap.` : `${esc(s.rateEmployer)}% of base wages. Construction day work is ${esc(s.rateEmployerConstruction)}%.`;
   document.getElementById('app').innerHTML = `
   <section id="terms"><h2>Terms of use</h2><div class="sub">Effective ${esc(s.policyDate)}</div>
-    <h3>1. Purpose</h3><p>These terms explain how to use the website and job placement service run by ${n} (“the Agency”).</p>
+    <h3>1. Purpose</h3><p>These terms explain how to use ${esc(s.brand_en||'oraeil')} (oraeil.com), the website and job placement service run by ${n} (“the Agency”).</p>
     <h3>2. What the Agency does</h3><ol><li>The Agency is a domestic paid job placement business registered with the district office under the Employment Security Act. Registration no. ${esc(s.regNo)}.</li><li>The Agency connects employers and job seekers so they can sign a work contract.</li><li>The employment relationship is between the employer and the worker. The Agency does not pay wages, give work orders, or manage attendance.</li></ol>
     <h3>3. For workers</h3><ol><li>Choose a job and send your name, phone number, and what you can do. No interview or résumé is needed.</li><li>We call you to check and confirm. Then you sign a work contract with the employer.</li><li>Please give true information. For foreign nationals, we check visa status and expiry before matching.</li><li>You must be 18 or older.</li></ol>
     <h3>4. For employers</h3><ol><li>Send a request on the website or by phone. We check your business before posting.</li><li>If your business needs a license, we check it.</li><li>Please give true work conditions. We do not post jobs below the minimum wage.</li><li>If an employer is on the public list for unpaid wages, we tell the worker.</li><li>We check shop photos before using them. If a person’s face is in a photo, that person must agree.</li></ol>
@@ -298,7 +299,7 @@ function renderEn(){
     <li>We are a job agency registered with the district office and follow the law.</li><li>We only arrange work contracts. No dispatch or subcontracting.</li><li>Employers pay wages directly to workers. We never pay wages in advance or collect them.</li><li>Employers give work orders and manage attendance.</li><li>We charge only after a contract, only within the legal limit.</li><li>Pay is shown in numbers. No postings below the minimum wage.</li><li>No postings that discriminate by gender, age, religion, or nationality.</li><li>We never lend our name or registration to others.</li><li>We do not run businesses the law forbids job agencies to run, such as marriage brokering or lodging.</li></ol>
     ${TOPLINK()}</section>
   <section id="biz"><h2>Business information</h2><table>
-    <tr><th>Business name</th><td>${n}</td></tr><tr><th>CEO</th><td>${esc(s.ceo)}</td></tr><tr><th>Business reg. no.</th><td>${esc(s.bizNo)}</td></tr><tr><th>Job agency reg. no.</th><td>${esc(s.regNo)}</td></tr><tr><th>Job info service no.</th><td>${esc(s.infoNo)}</td></tr><tr><th>Address</th><td>${esc(s.place)}</td></tr><tr><th>Phone</th><td>${esc(s.phone)}</td></tr><tr><th>Email</th><td>${esc(s.email)}</td></tr></table>
+    <tr><th>Service name</th><td>${esc(s.brand_en||'oraeil')} (oraeil.com)</td></tr><tr><th>Business name</th><td>${n}</td></tr><tr><th>CEO</th><td>${esc(s.ceo)}</td></tr><tr><th>Business reg. no.</th><td>${esc(s.bizNo)}</td></tr><tr><th>Job agency reg. no.</th><td>${esc(s.regNo)}</td></tr><tr><th>Job info service no.</th><td>${esc(s.infoNo)}</td></tr><tr><th>Address</th><td>${esc(s.place)}</td></tr><tr><th>Phone</th><td>${esc(s.phone)}</td></tr><tr><th>Email</th><td>${esc(s.email)}</td></tr></table>
     ${TOPLINK()}</section>`;
   document.getElementById('foot').innerHTML = `<b>${n}</b><br>CEO ${esc(s.ceo)} · Business reg. no. ${esc(s.bizNo)}<br>Job agency reg. no. ${esc(s.regNo)} · Job info service no. ${esc(s.infoNo)}`;
   markTab();
