@@ -141,6 +141,9 @@
   .gray{background:#EAEAEA!important}
   button.bubble{border:0;font-family:inherit;color:inherit;cursor:pointer;transition:transform .1s}
   button.bubble:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+  .shop,.cat,.feat,.step{cursor:pointer}
+  .shop:hover .ph,.cat:hover .pic{opacity:.88}
+  .feat:hover,.step:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
   button.check{border:0;font-family:inherit;color:inherit;cursor:pointer;position:relative;width:100%;transition:transform .1s}
   button.check:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
   button.check i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#9ca3af}
@@ -219,7 +222,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
 '연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
-'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
 '보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
@@ -260,7 +263,7 @@ function render(){
       <button class="check" onclick="goJobs()"><b>${T('장기·단기')}</b>${T('골라서 신청')}<i>›</i></button>
       <button class="check" onclick="goJobs()"><b>${open.length}${T('건')}</b>${T('지금 모집 중')}<i>›</i></button>
     </div>
-    ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map(x=>`<div class="shop"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`:''}
+    ${(db.showcase||[]).length?`<div class="shops"><div class="shops-t">${T('함께하는 우리 동네 가게')}</div><div class="shops-row">${db.showcase.map((x,i)=>`<div class="shop" onclick="openShop(${i})"><div class="ph" style="background-image:url('${x.photo}')"></div><b>${esc(x.shop)}</b><span>${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</span></div>`).join('')}</div></div>`:''}
   </div></div>
 
   <section id="jobs"><div class="wrap">
@@ -273,7 +276,7 @@ function render(){
 
   ${kinds.length?`<section class="yellow"><div class="wrap">
     <h2>${T('이런 일이 있어요')}</h2><p class="lead">${T('공고가 올라온 일만 보여요.')}</p>
-    <div class="cats">${kinds.map(j=>`<div class="cat"><div class="pic" style="${picStyle(jobPhoto(j),j.cat)}">${jobPhoto(j)?'':esc(K(j.kind))}</div><div class="b"><b>${esc(K(j.kind))}</b><div style="font-size:13px;color:#5b6472">${V(j.cat)} · ${esc(j.note||'')}</div></div></div>`).join('')}</div>
+    <div class="cats">${kinds.map(j=>`<div class="cat" onclick="openJob('${j.id}')"><div class="pic" style="${picStyle(jobPhoto(j),j.cat)}">${jobPhoto(j)?'':esc(K(j.kind))}</div><div class="b"><b>${esc(K(j.kind))}</b><div style="font-size:13px;color:#5b6472">${V(j.cat)} · ${esc(j.note||'')}</div></div></div>`).join('')}</div>
   </div></section>`:''}
 
   ${voices.length?`<section><div class="wrap"><h2>${T('일해 본 분들의 한 줄')}</h2><p class="lead">${T('실제로 일한 분이 남긴 평가예요.')}</p>
@@ -282,25 +285,25 @@ function render(){
 
   <section class="gray" id="feat"><div class="wrap">
     <h2>${T('우리 소개소의 특징')}</h2><p class="lead">${T('처음이어도 쉽게 시작할 수 있어요.')}</p>
-    <div class="feat"><div class="no">01</div><div><h3>${T('장기·단기를 골라서')}</h3><p>${T('오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.')}</p></div></div>
-    <div class="feat"><div class="no">02</div><div><h3>${T('급여를 숫자로 공개')}</h3><p>${T('「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.')}</p></div></div>
-    <div class="feat"><div class="no">03</div><div><h3>${T('면접·이력서 없이 짧은 등록')}</h3><p>${T('이름, 전화번호, 할 수 있는 일만 적으면 돼요.')}</p></div></div>
-    <div class="feat"><div class="no">04</div><div><h3>${T('일한 기록이 이력서가 돼요')}</h3><p>${T('일한 곳이 인정한 업무가 쌓여서, 다음 일을 더 쉽게 구해요.')}</p></div></div>
-    <div class="feat"><div class="no">05</div><div><h3>${freeWorker?T('일하는 분은 소개비 0원'):T('소개비는 법이 정한 만큼만')}</h3><p>${freeWorker?T('소개 요금은 채용된 뒤 사장님만 내요. 급여는 일한 곳에서 직접 받아요.'):T('소개 요금은 법이 정한 상한 안에서 미리 약정한 만큼만 받아요.')}</p></div></div>
+    <div class="feat" onclick="goJobs()"><div class="no">01</div><div><h3>${T('장기·단기를 골라서')}</h3><p>${T('오래 다닐 일도, 며칠만 할 일도 한곳에서 찾아요.')}</p></div></div>
+    <div class="feat" onclick="goJobs()"><div class="no">02</div><div><h3>${T('급여를 숫자로 공개')}</h3><p>${T('「면접 때 이야기」는 없어요. 공고에 급여가 숫자로 적혀 있어요.')}</p></div></div>
+    <div class="feat" onclick="goJobs()"><div class="no">03</div><div><h3>${T('면접·이력서 없이 짧은 등록')}</h3><p>${T('이름, 전화번호, 할 수 있는 일만 적으면 돼요.')}</p></div></div>
+    <div class="feat" onclick="goJobs()"><div class="no">04</div><div><h3>${T('일한 기록이 이력서가 돼요')}</h3><p>${T('일한 곳이 인정한 업무가 쌓여서, 다음 일을 더 쉽게 구해요.')}</p></div></div>
+    <div class="feat" onclick="location.href='policy.html#refund'"><div class="no">05</div><div><h3>${freeWorker?T('일하는 분은 소개비 0원'):T('소개비는 법이 정한 만큼만')}</h3><p>${freeWorker?T('소개 요금은 채용된 뒤 사장님만 내요. 급여는 일한 곳에서 직접 받아요.'):T('소개 요금은 법이 정한 상한 안에서 미리 약정한 만큼만 받아요.')}</p></div></div>
   </div></section>
 
   <section class="yellow"><div class="wrap">
     <h2>${T('이용 순서')}</h2><p class="lead">${T('신청부터 첫 출근까지 네 단계예요.')}</p>
     <div class="steps">
-      <div class="step"><div class="no">01</div><h3>${T('일 찾기')}</h3><p>${T('장기·단기, 동네를 골라 공고를 봐요.')}</p></div>
-      <div class="step"><div class="no">02</div><h3>${T('신청')}</h3><p>${T('카드를 누르고 짧은 등록서를 보내요.')}</p></div>
-      <div class="step"><div class="no">03</div><h3>${T('확인·확정')}</h3><p>${T('소개소가 전화로 신분을 확인하고 확정해요.')}</p></div>
-      <div class="step"><div class="no">04</div><h3>${T('근로계약·출근')}</h3><p>${T('사장님과 근로계약을 맺고 일을 시작해요.')}</p></div>
+      <div class="step" onclick="goJobs()"><div class="no">01</div><h3>${T('일 찾기')}</h3><p>${T('장기·단기, 동네를 골라 공고를 봐요.')}</p></div>
+      <div class="step" onclick="goJobs()"><div class="no">02</div><h3>${T('신청')}</h3><p>${T('카드를 누르고 짧은 등록서를 보내요.')}</p></div>
+      <div class="step" onclick="goFaq()"><div class="no">03</div><h3>${T('확인·확정')}</h3><p>${T('소개소가 전화로 신분을 확인하고 확정해요.')}</p></div>
+      <div class="step" onclick="location.href='policy.html#terms'"><div class="no">04</div><h3>${T('근로계약·출근')}</h3><p>${T('사장님과 근로계약을 맺고 일을 시작해요.')}</p></div>
     </div>
     <p class="lead" style="margin-top:12px">${T('※ 확정하려면 신분증 확인이 필요해요. 외국인은 체류자격과 기간도 확인해요.')}</p>
   </div></section>
 
-  <section class="gray"><div class="wrap">
+  <section class="gray" id="faq"><div class="wrap">
     <h2>${T('자주 묻는 질문')}</h2><p class="lead">${T('눌러서 답을 보세요.')}</p>
     ${faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
   </div></section>
@@ -353,6 +356,18 @@ function setTab(t){ tab=t; render(); document.getElementById('jobs').scrollIntoV
 function setGu(g){ gu=g; render(); document.getElementById('jobs').scrollIntoView(); }
 function goJobs(){ document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); }
 function goFeat(){ document.getElementById('feat').scrollIntoView({behavior:'smooth'}); }
+function goFaq(){ document.getElementById('faq').scrollIntoView({behavior:'smooth'}); }
+/* 가게 카드를 누르면: 가게 사진·소개 + 이 가게의 모집 중 공고 */
+function openShop(i){ const x=(db.showcase||[])[i]; if(!x) return;
+  const eid=String(x.id||'').startsWith('s')?String(x.id).slice(1):'';
+  const list=db.jobs.filter(j=>j.status==='모집 중'&&((eid&&j.employer===eid)||(j.shop&&j.shop===x.shop)));
+  document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeModal()">✕</button>
+    <h2 style="text-align:left">${esc(x.shop)}</h2><div style="color:#5b6472">${V(x.gu)} · ${esc(LANG==='en'&&x.line_en?x.line_en:x.line)}</div>
+    <div style="margin:12px 0;border-radius:12px;aspect-ratio:225/159;background:url('${x.photo}') center/cover"></div>
+    <b>${T('이 가게의 모집 중인 일')}</b>
+    ${list.length?`<div class="grid" style="margin-top:10px">${list.map(card).join('')}</div>`:`<p style="color:#5b6472">${T('지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.')}</p>`}
+    <button class="primary" onclick="closeModal();goJobs()">${T('다른 일자리 보기')}</button>`;
+  document.getElementById('modal').classList.add('on'); }
 function goBoss(){ document.getElementById('boss').scrollIntoView({behavior:'smooth'}); }
 function closeModal(){ document.getElementById('modal').classList.remove('on'); }
 function openJob(id){
@@ -406,11 +421,11 @@ const D_SC=[
  {id:'d2',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
  {id:'d3',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
 const D_JOBS=[
- {id:'dj1',term:'단기',kind:'카페 카운터·음료',cat:'그 외',gu:'서초',start:'2027-01-09',workDays:2,dayHours:6,days:'토·일',time:'10:00~16:00',payType:'시급',pay:11500,count:1,status:'모집 중',note:'처음 해 보는 분 환영',
+ {id:'dj1',shop:'메가커피 남부터미널역점',term:'단기',kind:'카페 카운터·음료',cat:'그 외',gu:'서초',start:'2027-01-09',workDays:2,dayHours:6,days:'토·일',time:'10:00~16:00',payType:'시급',pay:11500,count:1,status:'모집 중',note:'처음 해 보는 분 환영',
   duties:'주문 받기와 계산\n음료 만들기 (레시피 알려 드려요)\n컵과 테이블 정리',transport:'없음',items:'검은 바지, 운동화. 모자와 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 3분',badgeReq:'카운터',photo:'demo-mega-2.jpg',empStar:4.8,empCount:6},
- {id:'dj2',term:'단기',kind:'편의점 진열·계산',cat:'그 외',gu:'서초',start:'2027-01-06',workDays:5,dayHours:5,days:'월~금',time:'18:00~23:00',payType:'시급',pay:12000,count:1,status:'모집 중',note:'저녁 시간',
+ {id:'dj2',shop:'GS25 메이플자이점',term:'단기',kind:'편의점 진열·계산',cat:'그 외',gu:'서초',start:'2027-01-06',workDays:5,dayHours:5,days:'월~금',time:'18:00~23:00',payType:'시급',pay:12000,count:1,status:'모집 중',note:'저녁 시간',
   duties:'물건 들어오면 진열대에 채우기\n계산대 보기\n매장 청소',transport:'하루 3,000원',items:'편한 옷과 운동화. 조끼는 가게에서 줘요',access:'잠원역에서 걸어서 5분',badgeReq:'진열',photo:'demo-gs25-3.jpg',empStar:4.6,empCount:3},
- {id:'dj3',term:'장기',kind:'홀서빙·주방보조',cat:'식당',gu:'서초',start:'2027-01-12',months:0,days:'주 5일 (요일 협의)',time:'09:00~18:00',payType:'월급',pay:2600000,count:2,status:'모집 중',note:'식사 제공',
+ {id:'dj3',shop:'두성 전주콩나물국밥 남부터미널직영점',term:'장기',kind:'홀서빙·주방보조',cat:'식당',gu:'서초',start:'2027-01-12',months:0,days:'주 5일 (요일 협의)',time:'09:00~18:00',payType:'월급',pay:2600000,count:2,status:'모집 중',note:'식사 제공',
   duties:'손님 안내와 주문 받기\n국밥 나르기와 상 치우기\n그릇 정리와 주방 돕기',transport:'없음',items:'편한 신발. 유니폼과 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 5분',badgeReq:'홀',photo:'demo-dusung-3.jpg',empStar:4.7,empCount:9}];
 const _lp=loadPublic;
 loadPublic=async function(){ try{ await _lp(); }catch(e){ db={settings:{name:'톡코리아커넥트',brand:'oraeil',faq:''},jobs:[],showcase:[]}; }
