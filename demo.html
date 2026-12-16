@@ -120,11 +120,17 @@ if(window.start) window.start();
 <script>
 let db = null, tab='장기', gu='전체', showFloat=true;
 /* 데이터베이스(Firebase)에서 설정과 모집 중 공고만 읽어요. 쓰는 것은 신청서와 사장님 문의 두 가지뿐이에요. */
+const BASE_SC=[
+ {id:'b1',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
+ {id:'b2',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
+ {id:'b3',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
+/* PJ가 찍어 온 가게 (관리자에서 같은 가게를 소개하면 그쪽이 나와요) */
 async function loadPublic(){
   const F=window.FB; const st=await F.getDoc(F.doc(F.db,'config','settings'));
   const qs=await F.getDocs(F.query(F.collection(F.db,'jobs'), F.where('status','==','모집 중')));
   const sc=await F.getDocs(F.collection(F.db,'showcase')).catch(()=>({docs:[]}));
   db={ settings: st.exists()?st.data():{name:'톡코리아커넥트',brand:'oraeil',faq:''}, jobs: qs.docs.map(x=>({...x.data(),id:x.id})), showcase: sc.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))) };
+  db.showcase=[...db.showcase, ...BASE_SC.filter(x=>!db.showcase.some(y=>y.shop===x.shop))];
 }
 /* ===== 한국어 / English ===== */
 let LANG = (new URLSearchParams(location.search).get('lang')==='en') ? 'en' : (()=>{ try{ return localStorage.getItem('tkc_lang')||'ko'; }catch(e){ return 'ko'; } })();
@@ -355,7 +361,7 @@ const D_JOBS=[
   duties:'손님 안내와 주문 받기\n국밥 나르기와 상 치우기\n그릇 정리와 주방 돕기',transport:'없음',items:'편한 신발. 유니폼과 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 5분',badgeReq:'홀',photo:'demo-dusung-3.jpg',empStar:4.7,empCount:9}];
 const _lp=loadPublic;
 loadPublic=async function(){ try{ await _lp(); }catch(e){ db={settings:{name:'톡코리아커넥트',brand:'oraeil',faq:''},jobs:[],showcase:[]}; }
-  db.showcase=[...D_SC,...(db.showcase||[])]; db.jobs=[...D_JOBS,...(db.jobs||[])]; };
+  db.showcase=[...(db.showcase||[]), ...D_SC.filter(x=>!(db.showcase||[]).some(y=>y.shop===x.shop))]; db.jobs=[...D_JOBS,...(db.jobs||[])]; };
 const _st=window.start;
 window.start=function(){ if(window.FB){ window.FB.addDoc=async()=>({id:'demo'}); } _st(); };
 const _rd=render;
