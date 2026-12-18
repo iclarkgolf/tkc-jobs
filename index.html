@@ -231,7 +231,7 @@ const EN={'사장님은 이쪽':'For employers','송파·강동·강남·서초'
 '짧은 등록서':'Short form','이름':'Name','할 수 있는 일':'What you can do','국적':'Nationality','체류자격 (예: F-4)':'Visa type (e.g. F-4)','체류 만료일':'Visa expiry date',
 '연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요':'I agree to share my name and phone number for contact and ID check','이 일에 신청하기':'Apply for this job',
 '신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.':'Do not send ID photos here or by chat. We check ID separately before confirming.',
-'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','일 알아보기':'Job guides','처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.':'New to the job? Read what it is like first.','안내 글 모두 보기':'See all guides','펼쳐보기':'See all','접기':'Close','곳':'','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
+'하는 일':'What you do','교통비':'Transport','준비물·복장':'Bring & wear','찾아오는 길':'How to get there','사장님 평점':'Employer rating','우대':'preferred','교통비 있음':'Transport paid','교통비 없음':'No transport pay','평가':'reviews','이 일에서 잘한다고 인정받은 분 먼저 연락드려요':'People with this badge are called first','일해 본 분의 평가':'Reviews from past workers','이 가게의 모집 중인 일':'Open jobs at this shop','지금은 모집 중인 일이 없어요. 새 공고가 올라오면 여기에 보여요.':'No open jobs right now. New ones will show here.','다른 일자리 보기':'See other jobs','일 알아보기':'Job guides','외국인 가능':'Foreigners OK','학생 가능':'Students OK','체류자격 (외국인등록증 앞면)':'Visa type (front of residence card)','시간제취업 허가를 받았나요?':'Do you have a part-time work permit?','네, 허가서가 있어요':'Yes, I have it','신청했어요 (아직 안 나왔어요)':'Applied, not yet approved','아직이에요':'Not yet','허가된 주당 시간':'Allowed hours per week','어떤 자격으로 일할 수 있는지는':'Which visas can work:','외국인 근로 안내':'Foreign workers guide','외국인 근로자·유학생 알바 안내':'Foreign workers and student jobs','체류자격마다 할 수 있는 일이 달라요. 사장님도 일하는 분도 먼저 읽어 보세요. 공식 자료로 정리했어요.':'Each visa allows different work. Employers and workers, please read this first. Based on official sources.','안내 읽기':'Read the guide','처음 해 보는 일도 괜찮아요. 어떤 일인지 먼저 읽어 보세요.':'New to the job? Read what it is like first.','안내 글 모두 보기':'See all guides','펼쳐보기':'See all','접기':'Close','곳':'','급여':'Pay','시작':'Start','기간':'Period','요일·시간':'Days & hours','장소':'Place','모집':'Openings','명':'','시작일 협의':'Start date TBD','협의':'TBD',
 '보내는 중...':'Sending...','신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.':'Applied! We will call you to confirm.','보내지 못했어요. 잠시 뒤 다시 해 주세요.':'Could not send. Please try again soon.',
 '보내지 못했어요. 사진이 크면 수를 줄여 다시 해 주세요.':'Could not send. Try fewer photos.','불러오는 중이에요...':'Loading...','관리자':'Admin','운영':'Run by'};
 document.documentElement.lang=LANG;
@@ -289,6 +289,10 @@ function render(){
   </div></section>`:''}
 
   ${guideCards()}
+  <section><div class="wrap"><div style="background:#fff6cc;border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+    <div style="flex:1;min-width:240px"><h2 style="text-align:left;margin:0 0 6px;font-size:24px">${T('외국인 근로자·유학생 알바 안내')}</h2>
+    <div>${T('체류자격마다 할 수 있는 일이 달라요. 사장님도 일하는 분도 먼저 읽어 보세요. 공식 자료로 정리했어요.')}</div></div>
+    <a href="foreign.html" style="display:inline-block;background:#212121;color:#fff;border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none">${T('안내 읽기')}</a></div></div></section>
   ${voices.length?`<section><div class="wrap"><h2>${T('일해 본 분들의 한 줄')}</h2><p class="lead">${T('실제로 일한 분이 남긴 평가예요.')}</p>
     ${voices.map(r=>`<div class="voice">${'★'.repeat(r.star)} <b>${esc(K(r.kind))}</b> · ${V(r.gu)}${r.age?' · '+esc(r.age):''}<br>${esc(r.text)}</div>`).join('')}
   </div></section>`:''}
@@ -341,7 +345,7 @@ function render(){
     ${T('전화')} ${esc(s.phone)} · ${T('위치')} ${esc(s.place)}<br>
     ${T('유료직업소개사업 등록번호')} ${esc(s.regNo)} · ${T('직업정보제공사업 신고번호')} ${esc(s.infoNo)}<br>
     ${T('고용관계 당사자는 사업주와 근로자예요.')} ${LANG==='en'?esc(BR(s))+' only arranges employment contracts as a registered job placement agency.':esc(BR(s))+'은 근로계약 체결을 알선하는 직업소개소예요.'}<br>
-    <a href="guide.html" style="color:#d6d3d1">${T('일 알아보기')}</a> · <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
+    <a href="guide.html" style="color:#d6d3d1">${T('일 알아보기')}</a> · <a href="foreign.html" style="color:#d6d3d1">${T('외국인 근로 안내')}</a> · <a href="policy.html#terms" style="color:#d6d3d1">${T('이용약관')}</a> · <a href="policy.html#refund" style="color:#d6d3d1">${T('소개요금·환불')}</a> · <a href="policy.html#privacy" style="color:#fff"><b>${T('개인정보처리방침')}</b></a> · <a href="policy.html#rules" style="color:#d6d3d1">${T('운영 원칙')}</a> · <a href="policy.html#biz" style="color:#d6d3d1">${T('사업자 정보')}</a> · <a href="admin.html" style="color:#78716c">${T('관리자')}</a>
   </div></footer>
 
   ${showFloat?`<div class="float" onclick="goBoss()"><div><small>${T('구인 문의 무료')}</small>${T('사람 구하세요?')}<br>${T('사장님은 여기')}</div><button class="x" onclick="event.stopPropagation();showFloat=false;render()">✕</button></div>`:''}
@@ -357,7 +361,10 @@ function card(j){
     ${tags(j)}
     <div class="pay"><span>${V(j.payType)}</span><b>${big(j.pay)}</b></div></div></div>`;
 }
+const VISA_OPTS=[['F-4','F-4 재외동포','F-4 Overseas Korean'],['F-5','F-5 영주','F-5 Permanent resident'],['F-6','F-6 결혼이민','F-6 Marriage migrant'],['F-2','F-2 거주','F-2 Resident'],['H-2','H-2 방문취업','H-2 Working visit'],['D-2','D-2 유학','D-2 Student'],['D-4','D-4 어학연수','D-4 Language student'],['E-9','E-9 고용허가제','E-9 EPS worker'],['기타','그 밖의 자격','Other']];
 function tags(j){ const t=[];
+  if(j.foreignOk) t.push(T('외국인 가능'));
+  if(j.studentOk) t.push(T('학생 가능'));
   if(j.transport&&!/^(없음|x|no)$/i.test(String(j.transport).trim())) t.push(T('교통비 있음'));
   if(j.empCount) t.push('★'+j.empStar+' ('+j.empCount+')');
   if(j.badgeReq) t.push(esc(V(j.badgeReq))+' '+T('우대'));
@@ -406,7 +413,11 @@ function openJob(id){
       <label>${T('전화번호')}</label><input name="phone" type="tel" required placeholder="010-0000-0000">
       <label>${T('할 수 있는 일')}</label><input name="skills" placeholder="${T('예: 주방보조, 설거지')}">
       <label>${T('국적')}</label><select name="nation" onchange="document.getElementById('visaBox').style.display=this.value==='한국'?'none':'block'"><option value="한국">${V('한국')}</option><option value="외국">${V('외국')}</option></select>
-      <div id="visaBox" style="display:none"><label>${T('체류자격 (예: F-4)')}</label><input name="visa"><label>${T('체류 만료일')}</label><input name="visaEnd" type="date"></div>
+      <div id="visaBox" style="display:none"><label>${T('체류자격 (외국인등록증 앞면)')}</label><select name="visa" onchange="document.getElementById('stuBox').style.display=/^D-[24]/.test(this.value)?'block':'none'">${VISA_OPTS.map(v=>`<option value="${v[0]}">${LANG==='en'?v[2]:v[1]}</option>`).join('')}</select>
+      <div id="stuBox" style="display:none"><label>${T('시간제취업 허가를 받았나요?')}</label><select name="permit"><option value="허가있음">${T('네, 허가서가 있어요')}</option><option value="신청중">${T('신청했어요 (아직 안 나왔어요)')}</option><option value="없음">${T('아직이에요')}</option></select>
+      <label>${T('허가된 주당 시간')}</label><input name="permitH" type="number" min="0" max="40" placeholder="20"></div>
+      <label>${T('체류 만료일')}</label><input name="visaEnd" type="date">
+      <p style="font-size:12px;color:#5b6472">${T('어떤 자격으로 일할 수 있는지는')} <a href="foreign.html" target="_blank">${T('외국인 근로 안내')}</a></p></div>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required style="width:auto"> ${T('연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요')}</label>
       <button class="primary">${T('이 일에 신청하기')}</button>
       <p style="font-size:12px;color:#5b6472">${T('신분증 사진은 여기나 채팅으로 보내지 마세요. 확정 전에 소개소가 따로 확인해요.')}</p>
@@ -417,7 +428,7 @@ function apply(ev,jobId){
   ev.preventDefault(); const form=ev.target; const d=Object.fromEntries(new FormData(form));
   const btn=form.querySelector('.primary'); btn.disabled=true; btn.textContent=T('보내는 중...');
   const F=window.FB;
-  F.addDoc(F.collection(F.db,'applications'),{jobId, name:String(d.name).slice(0,40), phone:String(d.phone).replace(/\s/g,'').slice(0,20), skills:String(d.skills||'').slice(0,100), nation:d.nation==='한국'?'한국':'외국', visa:String(d.visa||'').slice(0,20), visaEnd:String(d.visaEnd||'').slice(0,10), date:today()})
+  F.addDoc(F.collection(F.db,'applications'),{jobId, name:String(d.name).slice(0,40), phone:String(d.phone).replace(/\s/g,'').slice(0,20), skills:String(d.skills||'').slice(0,100), nation:d.nation==='한국'?'한국':'외국', visa:(String(d.visa||'')+(/^D-[24]/.test(d.visa||'')?'·'+(d.permit||'없음')+(d.permitH?'·주'+d.permitH:''):'')).slice(0,20), visaEnd:String(d.visaEnd||'').slice(0,10), date:today()})
    .then(()=>{ closeModal(); toast(T('신청했어요. 소개소가 전화로 확인한 뒤 확정해 드려요.')); })
    .catch(()=>{ btn.disabled=false; btn.textContent=T('이 일에 신청하기'); toast(T('보내지 못했어요. 잠시 뒤 다시 해 주세요.')); });
 }

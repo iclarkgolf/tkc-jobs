@@ -85,7 +85,7 @@ function sample(){
       ceo:'(대표자 이름)', email:'(이메일)', bizNo:'(사업자등록번호)', policyDate:'2027-06-01', refund1:80, refund2:50,
       minWageHour:10320, hoursMonth:209, capEmployer:30, capEmployerConstruction:10, capWorker:1,
       feeMode:'rate', rateEmployer:20, rateEmployerConstruction:10, fixedRestaurant:0, fixedOther:0, rateShort:10,
-      perPersonFee:0, hireFree:'yes', noShowLimit:2, pointLimit:8, pointWarn:4, rateWorker:0, memberFeeMonth:86275,
+      perPersonFee:0, hireFree:'yes', studentVisaOk:'no', noShowLimit:2, pointLimit:8, pointWarn:4, rateWorker:0, memberFeeMonth:86275,
       promise1:'면접·이력서 없이 짧은 등록', promise2:'급여는 숫자로 공개', promise3:'일하는 분은 소개비 0원',
       promise1_en:'Short sign-up, no résumé', promise2_en:'Pay shown in numbers', promise3_en:'Free for workers',
       faq_en:'Is there a fee?|Free for workers. Only the employer pays, after hiring.\nWhich areas?|Songpa, Gangdong, Gangnam and Seocho in Seoul.\nHow do I get paid?|The employer pays you directly.\nCan I cancel a confirmed job?|Please tell us early. You get penalty points by how close the start time is (4 points if more than 24 hours before, up to 7 points within 4 hours). At 8 points, you cannot be confirmed for a while. Each review you leave after work takes off 1 point.\nIs there an age limit?|You must be 18 or older.\nCan foreigners apply?|Yes. We check your visa status and expiry before matching.\nIs transport paid?|It depends on the job. The job card and details show it.\nWhat if I work longer than planned?|The employer pays for the extra time. At workplaces with 5 or more workers, you get 50% more for hours over 8 a day or between 10 pm and 6 am.\nWhat if there is a typhoon or heavy snow?|If the shop closes or needs fewer people, we call you right away. These cancels get no points.\nCan I work at two places in one day?|Yes, if the times do not overlap. We also check that you do not work too long.',
@@ -277,6 +277,7 @@ const PAGES = {
     <tr><td>손님 화면</td><td>oraeil.com</td><td>실제 사이트. 맨 아래 작은 「관리자」 글씨로도 여기 들어올 수 있어요</td></tr>
     <tr><td>보기 화면</td><td>oraeil.com/demo.html</td><td>가게 다니며 사장님께 보여 주기. 예시 공고가 있고, 보낸 신청은 저장 안 돼요</td></tr>
     <tr><td>안내 글</td><td>oraeil.com/guide.html</td><td>카페, 편의점, 식당 같은 일마다 쓴 안내 글</td></tr>
+    <tr><td>외국인 안내</td><td>oraeil.com/foreign.html</td><td>체류자격별로 일할 수 있는지, 유학생 허가, F-4 제한, 처벌·신고 (사장님 공부용)</td></tr>
     <tr><td>약관</td><td>oraeil.com/policy.html</td><td>이용약관, 요금·환불, 개인정보, 사업자 정보</td></tr></table></div>
     <p class="muted">휴대폰에서는 크롬으로 관리자 주소를 연 뒤 메뉴(⋮) → 「홈 화면에 추가」를 누르면 앱처럼 바로 들어올 수 있어요.</p></div>
 
@@ -290,7 +291,7 @@ const PAGES = {
     ${row('공고 관리','배지 우대','카드에 「홀 우대」 같은 노란 꼬리표')}
     ${row('사장님 관리','가게 사진 + 「첫 화면에 소개하기」','첫 화면의 「함께하는 우리 동네 가게」')}
     ${row('평가','사장님 별점','카드와 상세 화면의 ★ 평점')}
-    ${row('평가','일한 사람의 한 줄 후기 + 나이대','「일해 본 분들의 한 줄」')}${row('사장님 관리','「첫 화면에 소개하기」한 가게','가게 카드를 누르면 그 가게의 모집 중 공고가 열려요')}${row('안내 글','일 종류마다 무슨 일인지, 하루 흐름, 힘든 점, 좋은 점','「일 알아보기」 카드와 안내 글 페이지')}
+    ${row('평가','일한 사람의 한 줄 후기 + 나이대','「일해 본 분들의 한 줄」')}${row('사장님 관리','「첫 화면에 소개하기」한 가게','가게 카드를 누르면 그 가게의 모집 중 공고가 열려요')}${row('안내 글','일 종류마다 무슨 일인지, 하루 흐름, 힘든 점, 좋은 점','「일 알아보기」 카드와 안내 글 페이지')}${row('공고 관리','외국인 가능, 학생 알바 가능 체크','카드에 「외국인 가능」 「학생 가능」 꼬리표')}
     </table></div></div>
 
     <div class="box"><b>2. 하루 일하는 순서</b>
@@ -328,7 +329,10 @@ const PAGES = {
       <li>영어 버튼이 있어서 외국인 근로자도 볼 수 있어요. 한글 칸 옆 영어 칸(_en)을 채우면 영어 화면에도 나와요.</li>
     </ul></div>
 
-    <div class="box"><b>7. 내용을 바꿨는데 손님 화면이 그대로면</b>
+    <div class="box"><b>7. 외국인을 연결할 때</b>
+    <p>「연결 관리」에서 확정을 누르면 체류자격을 저절로 확인해요. E-9은 막히고, 유학생(D-2·D-4)은 허가가 확인돼야 하고, F-4는 제한 직업이면 한 번 더 물어봐요. 유학생 소개는 처음에는 막혀 있어요. 출입국(1345)에 「직업소개소를 통해 소개받아 가게와 학생이 직접 계약하는 경우 시간제취업 허가가 되나요?」라고 물어본 뒤, 된다고 하면 「설정」에서 yes로 바꾸세요. 자세한 내용은 위 바로가기의 「외국인 안내」에 있어요.</p></div>
+
+    <div class="box"><b>8. 내용을 바꿨는데 손님 화면이 그대로면</b>
     <p>손님 화면에서 F12 → 새로고침 버튼 오른쪽 클릭 → 「캐시 비우기 및 강력 새로고침」.</p></div>`;
   },
   dash(){
@@ -381,6 +385,8 @@ const PAGES = {
       <label>준비물·복장</label><input name="items" placeholder="예: 검은 바지, 운동화. 앞치마는 가게에서 줘요">
       <label>가까운 역·찾아오는 길</label><input name="access" placeholder="예: 잠실역 8번 출구 걸어서 5분">
       <label>배지 우대 (그 일을 잘한다고 인정받은 분 먼저)</label><select name="badgeReq"><option value="">없음</option>${BADGES.map(b=>`<option>${b}</option>`).join('')}</select>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="foreignOk" style="width:auto"> 외국인 가능 (손님 화면에 「외국인 가능」 꼬리표)</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="studentOk" style="width:auto"> 학생 알바 가능 (「학생 가능」 꼬리표)</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="favOnly" style="width:auto"> 단골에게만 (손님 화면에 안 나오고, 이 사장님의 「다시 부를 사람」에게만 PJ가 연락)</label>
       <div class="btns"><button class="btn">공고 올리기</button></div>
     </form>
@@ -571,7 +577,7 @@ const PAGES = {
       <b style="display:block;margin-top:14px">타이미 방식 규칙</b>
       ${f('perPersonFee','한 사람당 기본료 (원, 같은 달 같은 사람은 한 번. 0이면 없음)','number')}
       <label>단기로 만난 사람을 같은 사장님이 장기로 뽑으면</label><select name="hireFree"><option value="yes" ${s.hireFree==='yes'?'selected':''}>무료 (타이미 방식)</option><option value="no" ${s.hireFree!=='yes'?'selected':''}>장기 요금을 받음</option></select>
-      ${f('pointWarn','페널티 몇 점부터 「주의」 (타이미 4점)','number')}${f('pointLimit','페널티 몇 점이면 확정 막기 (타이미 8점)','number')}
+      ${f('studentVisaOk','유학생(D-2·D-4) 소개 열기 (출입국 1345에 물어본 뒤 yes)')}${f('pointWarn','페널티 몇 점부터 「주의」 (타이미 4점)','number')}${f('pointLimit','페널티 몇 점이면 확정 막기 (타이미 8점)','number')}
       <p class="muted">어느 방식이든 법 상한(기준 임금의 ${s.capEmployer}%, 건설 ${s.capEmployerConstruction}%)을 넘으면 상한까지만 받아요. 장기 기준 임금은 월 임금 × 계약 개월 수, 3개월이 넘거나 기간이 없으면 3개월로 봐요.</p>
       ${f('rateWorker','일하는 사람 (%, 0이면 무료)','number')}
       <b style="display:block;margin-top:14px">기준 금액</b>
@@ -585,7 +591,7 @@ const PAGES = {
 function addJob(ev){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
   if(d.term==='장기'&&Number(d.months)>0&&Number(d.months)<3){toast('3개월 미만은 단기 공고로 올려 주세요.');return;}
   const j={id:uid('j'),term:d.term,employer:d.employer,kind:d.kind,cat:d.cat,start:d.start,months:Number(d.months||0),workDays:Number(d.workDays||0),dayHours:Number(d.dayHours||0),days:d.days,time:d.time,gu:d.gu,payType:d.payType,pay:Number(d.pay),count:Number(d.count),status:d.favOnly?'단골 모집':'모집 중',note:d.note||'',
-    duties:d.duties||'',transport:d.transport||'',items:d.items||'',access:d.access||'',badgeReq:d.badgeReq||''};
+    foreignOk:!!d.foreignOk,studentOk:!!d.studentOk,duties:d.duties||'',transport:d.transport||'',items:d.items||'',access:d.access||'',badgeReq:d.badgeReq||''};
   const rs=reviewsOf('employer',j.employer); j.empCount=rs.length; j.empStar=rs.length?Math.round(rs.reduce((x,r)=>x+r.star,0)/rs.length*10)/10:0;
   if(belowMin(j)){toast('최저임금보다 낮아서 저장하지 않았어요.');return;}
   db.jobs.push(j); save();render();toast('공고를 올렸어요');}
@@ -630,6 +636,7 @@ function confirmMatch(id){const m=find('matches',id),w=find('workers',m.worker),
   const jj=find('jobs',m.job)||{};
   if(jj.status!=='모집 중'&&jj.status!=='단골 모집'){toast('이 공고는 '+jj.status+' 상태예요.');return;}
   if(w.visaEnd && w.visaEnd < endDate(jj)){toast('체류 기간이 일하는 기간 안에 끝나요. 확정할 수 없어요.');return;}
+  if(!visaCheck(w,jj)) return;
   m.status='확정';syncJob(m.job);save();render();toast('확정했어요. 근로조건 확인서를 뽑고, 근로계약이 맺어지면 「근로계약 확인」을 눌러 주세요.');}
 function contract(id){const m=find('matches',id);if(!makeFees(m))return;
   m.contractDate=today();const d=new Date();d.setFullYear(d.getFullYear()+2);
@@ -647,6 +654,22 @@ function cancelMatch(id){const m=find('matches',id),w=find('workers',m.worker),j
 /* 타이미: 결근이면 요금 없음, 결근 쌓이면 신청 막힘 */
 function noShow(id){const m=find('matches',id),w=find('workers',m.worker);
   m.status='결근';w.noShow=(w.noShow||0)+1;addPoints(w,Math.max(Number(db.settings.pointLimit||8)-pts(w),0),'무단결근');dropFees(id);syncJob(m.job);save();render();toast('결근으로 바꿨어요. 이 연결의 요금은 지우고, 공고는 다시 「모집 중」이 돼요.');}
+/* 외국인 체류자격 확인 (근거: 손님 화면 「외국인 근로 안내」 foreign.html) */
+const F4_LIMIT=['배달','택배','퀵','이삿짐','집배','청소','미화','수거','경비','건물관리','전단','벽보','검침','감시','주차','세탁','다림질','검표','심부름','사환','목욕','피부','발관리','혼례','예식','노래방','PC방','피시방','오락','캐디','소믈리에','주류','노점'];
+function visaCheck(w,j){ if((w.nation||'한국')==='한국') return true;
+  const v=String(w.visa||'').toUpperCase(), job=(j.kind||'')+' '+(j.duties||'');
+  if(!v){ toast('외국인인데 체류자격이 비어 있어요. 「사람 관리」에서 외국인등록증을 보고 넣어 주세요.'); return false; }
+  if(v.startsWith('E-9')){ toast('E-9(고용허가제) 근로자는 우리가 소개할 수 없어요. 고용센터 절차로만 가능해요.'); return false; }
+  if(/^(C-|B-)/.test(v)){ toast(v+'는 일할 수 없는 체류자격이에요.'); return false; }
+  if(/^D-[24]/.test(v)){
+    if(db.settings.studentVisaOk!=='yes'){ toast('유학생(D-2·D-4) 소개는 아직 막혀 있어요. 출입국(1345)에 소개 방식이 괜찮은지 물어본 뒤 「설정」에서 켜 주세요.'); return false; }
+    if(!/허가있음/.test(v)){ toast('시간제취업 허가가 확인되지 않았어요. 허가가 난 뒤에만 일할 수 있어요.'); return false; }
+    if(/건설|공사|제조|공장|배달|라이더|택배/.test(job)){ toast('유학생은 건설·제조·배달 일을 할 수 없어요.'); return false; }
+    return confirm('유학생 확인\n1) 허가서의 근무처가 이 가게인가요?\n2) 일하는 시간이 허가된 주당 시간 안인가요?\n3) 사장님과 학생이 직접 근로계약을 맺나요?\n모두 맞으면 확인을 누르세요.'); }
+  if(v.startsWith('F-4')){ const hit=F4_LIMIT.find(k=>job.includes(k)); if(hit) return confirm('F-4(재외동포)는 「'+hit+'」 관련 단순노무가 제한될 수 있어요 (법무부고시 제2026-65호).\n하는 일이 제한 직업이 아닌지 확인했나요?'); return true; }
+  if(v.startsWith('H-2')) return confirm('H-2(방문취업)는 새로 주지 않고 F-4로 바뀌는 중이에요. 이분이 이 일을 할 수 있는지 1345에 확인했나요?');
+  if(/^F-[2569]/.test(v)) return true;
+  return confirm(v+' 자격으로 이 일을 할 수 있는지 하이코리아나 1345에서 확인했나요?'); }
 function late(id){const m=find('matches',id),w=find('workers',m.worker);addPoints(w,2,'지각');save();render();toast(w.name+' 님 지각 +2점 (지금 '+pts(w)+'점)');}
 function dropFees(mid){db.fees=db.fees.filter(f=>!(f.match===mid&&f.status!=='결제 완료'));db.agreements.forEach(a=>{if(a.match===mid&&a.signed!=='무효')a.signed='무효';});}
 /* 일찍 그만둠: 장기는 기간별 비율만큼, 단기는 일하지 않은 날만큼 돌려줘요 (이용약관 제7조와 같은 규칙) */
