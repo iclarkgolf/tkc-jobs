@@ -185,7 +185,8 @@ let db = null, tab='장기', gu='전체', showFloat=true;
 const BASE_SC=[
  {id:'b1',type:'카페',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
  {id:'b2',type:'편의점',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
- {id:'b3',type:'식당',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
+ {id:'b3',type:'식당',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'},
+ {id:'b4',type:'식당',shop:'송가네 감자탕',gu:'송파',photo:'demo-songga-1.jpg',line:'30년 전통, 국내산 한돈 감자탕',line_en:'Pork bone soup, 30 years of tradition',date:'6'}];
 /* PJ가 찍어 온 가게 (관리자에서 같은 가게를 소개하면 그쪽이 나와요) */
 async function loadPublic(){
   const F=window.FB; const st=await F.getDoc(F.doc(F.db,'config','settings'));
@@ -442,7 +443,8 @@ if(window.FB) window.start();
 const D_SC=[
  {id:'d1',type:'카페',shop:'메가커피 남부터미널역점',gu:'서초',photo:'demo-mega-1.jpg',line:'음료 만들기와 계산을 함께할 분을 찾아요',line_en:'Looking for help with drinks and the counter',date:'9'},
  {id:'d2',type:'편의점',shop:'GS25 메이플자이점',gu:'서초',photo:'demo-gs25-1.jpg',line:'새로 문을 연 편의점이에요',line_en:'A newly opened convenience store',date:'8'},
- {id:'d3',type:'식당',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'}];
+ {id:'d3',type:'식당',shop:'두성 전주콩나물국밥 남부터미널직영점',gu:'서초',photo:'demo-dusung-1.jpg',line:'24시간 여는 국밥집이에요',line_en:'A 24-hour gukbap restaurant',date:'7'},
+ {id:'d4',type:'식당',shop:'송가네 감자탕',gu:'송파',photo:'demo-songga-1.jpg',line:'30년 전통, 국내산 한돈 감자탕',line_en:'Pork bone soup, 30 years of tradition',date:'6'}];
 const D_JOBS=[
  {id:'dj1',shop:'메가커피 남부터미널역점',term:'단기',kind:'카페 카운터·음료',cat:'그 외',gu:'서초',start:'2027-01-09',workDays:2,dayHours:6,days:'토·일',time:'10:00~16:00',payType:'시급',pay:11500,count:1,status:'모집 중',note:'처음 해 보는 분 환영',
   duties:'주문 받기와 계산\n음료 만들기 (레시피 알려 드려요)\n컵과 테이블 정리',transport:'없음',items:'검은 바지, 운동화. 모자와 앞치마는 가게에서 줘요',access:'남부터미널역에서 걸어서 3분',badgeReq:'카운터',photo:'demo-mega-2.jpg',empStar:4.8,empCount:6},
