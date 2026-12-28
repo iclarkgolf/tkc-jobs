@@ -6,6 +6,7 @@
 <title>모집 중인 일자리 · oraeil</title>
 <meta name="description" content="서울 송파·강동·강남·서초에서 지금 모집 중인 일자리 목록. 급여와 근무 조건을 그대로 보여 드려요.">
 <link rel="canonical" href="https://oraeil.com/jobs.html">
+<link rel="alternate" type="application/json" href="jobs.json" title="모집 중인 공고 (JSON)">
 <style>
 :root{--ink:#1f2328;--sub:#5b6472;--line:#e7e5e4;--main:#0f766e;--main2:#115e59;--soft:#ccfbf1;--bg:#fffdf7}
 *{box-sizing:border-box}
@@ -38,7 +39,7 @@ button.primary:disabled{opacity:.5}
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="index.html">oraeil</a><a href="index.html" style="font-size:14px;color:#5b6472">처음 화면</a></div></header>
-<div class="wrap" id="app"><p class="sub">불러오는 중...</p></div>
+<div class="wrap" id="app"><p class="sub">불러오는 중...</p><noscript><p class="sub">이 화면은 자바스크립트가 필요해요. 공고 목록은 <a href="jobs.json">jobs.json</a>에서 글로 볼 수 있어요.</p></noscript></div>
 <script src="ai-tools.js"></script>
 <script>
 (function(){

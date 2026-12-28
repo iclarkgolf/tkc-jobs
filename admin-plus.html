@@ -76,10 +76,10 @@ function tenureRows(){
   const fee = {}; D.fees.forEach(f => { if(f.quitDate) fee[f.match] = f.quitDate; });
   return D.matches.filter(m => jobs[m.job] && jobs[m.job].term === '장기' && m.contractDate && (m.status === '근무 중' || m.status === '퇴사')).map(m => {
     const j = jobs[m.job], start = m.contractDate;
-    const end = m.status === '퇴사' ? (m.endDate || fee[m.id] || '') : todayStr();
+    const end = m.status === '퇴사' ? (m.endDate || '') : todayStr();
     const needEnd = m.status === '퇴사' && !end;
     const mon = needEnd ? null : monthsBetween(start, end);
-    return {m, j, emp:j.employer, start, end, needEnd, mon, quit:m.status === '퇴사'};
+    return {m, j, emp:j.employer, start, end, needEnd, mon, quit:m.status === '퇴사', guess:fee[m.id] || ''};
   });
 }
 function compute(){
@@ -101,10 +101,10 @@ function compute(){
 
 function render(){
   const C = compute(), ai = D.settings.ai || {};
-  let h = '<h2>1. 오래 다닌 기록</h2><p class="sub">장기 일자리에서 계약한 사람만 세요. 그만둔 사람은 그만둔 날을 넣어야 계산에 들어가요. 손님 화면에는 ' + MINN + '명 이상일 때만 보여요.</p>';
+  let h = '<h2>1. 오래 다닌 기록</h2><p class="sub">장기 일자리에서 계약한 사람만 세요. 그만둔 사람은 그만둔 날을 직접 확인해서 넣어야 계산에 들어가요. (환불 계산 때 적은 날짜가 있으면 미리 채워져요.) 손님 화면에는 ' + MINN + '명 이상일 때만 보여요.</p>';
   const need = Object.values(C).flatMap(c => c.rows.filter(r => r.needEnd));
   if(need.length){
-    h += '<div class="box"><b class="warn">그만둔 날을 넣어 주세요</b><table>' + need.map(r => '<tr><td>' + esc(C[r.emp].shop) + ' · ' + esc(r.j.kind) + '</td><td>계약 ' + esc(r.start) + '</td><td><input type="date" data-end="' + r.m.id + '"></td><td><button class="g" data-saveend="' + r.m.id + '">저장</button></td></tr>').join('') + '</table></div>';
+    h += '<div class="box"><b class="warn">그만둔 날을 넣어 주세요</b><table>' + need.map(r => '<tr><td>' + esc(C[r.emp].shop) + ' · ' + esc(r.j.kind) + '</td><td>계약 ' + esc(r.start) + '</td><td><input type="date" data-end="' + r.m.id + '" value="' + esc(r.guess) + '"></td><td><button class="g" data-saveend="' + r.m.id + '">저장</button></td></tr>').join('') + '</table></div>';
   }
   const anyRows = Object.values(C).some(c => c.rows.length);
   if(!anyRows) h += '<div class="box sub">아직 계약한 장기 일자리가 없어요. 첫 계약이 생기면 여기에 나와요.</div>';
