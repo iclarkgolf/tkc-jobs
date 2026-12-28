@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-plus.html
+
+Sitemap: https://oraeil.com/sitemap.xml

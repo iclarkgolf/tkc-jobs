@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 플러스 · oraeil</title>
+<style>
+:root{--ink:#1f2328;--sub:#5b6472;--line:#e7e5e4;--main:#0f766e;--main2:#115e59;--soft:#ccfbf1;--bg:#fffdf7;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;padding-bottom:0}
+header a,header button.l{color:var(--main2);font-size:15px;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
+h2{font-size:19px;margin:26px 0 6px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 10px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{padding:9px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;max-width:100%}
+label.f{display:block;margin:8px 0 3px;font-size:13px;color:var(--sub)}
+label.f+input,label.f+select{width:100%}
+button.b{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-family:inherit;cursor:pointer}
+button.g{background:#fff;color:var(--main2);border:1px solid var(--main);border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;cursor:pointer}
+.tag{display:inline-block;background:var(--soft);color:var(--main2);border-radius:6px;padding:1px 8px;font-size:12px}
+.warn{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:10px;padding:10px 16px;display:none;z-index:9}
+#login{max-width:340px;margin:60px auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>관리자 플러스</b><span><a href="admin.html">관리자로</a> · <button class="l" id="out" style="display:none">나가기</button></span></div></header>
+<div class="wrap" id="app">
+  <div id="login" class="box"><b>관리자 로그인</b>
+    <label class="f">이메일</label><input id="em" type="email" value="tourjang@gmail.com">
+    <label class="f">비밀번호</label><input id="pw" type="password">
+    <p><button class="b" id="go" style="width:100%">들어가기</button></p></div>
+  <div id="main" style="display:none"></div>
+</div>
+<div id="toast"></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, doc, getDoc, getDocs, setDoc, collection } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const app = initializeApp({ apiKey:'AIzaSyBedy5h3lym1vE2SOeyfBdbtFgOgMUnEIk', authDomain:'tkc-jobs.firebaseapp.com', projectId:'tkc-jobs', storageBucket:'tkc-jobs.firebasestorage.app', messagingSenderId:'1070939014519', appId:'1:1070939014519:web:a3e4fbe6d5db911a560d72' });
+const db = getFirestore(app), auth = getAuth(app);
+const OWNER = 'tourjang@gmail.com';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast = t => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 2600); };
+const todayStr = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+const D = {employers:[], jobs:[], matches:[], fees:[], settings:{}};
+let MINN = 3;
+
+$('go').onclick = () => signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value).catch(() => toast('로그인하지 못했어요'));
+$('out').onclick = () => signOut(auth);
+onAuthStateChanged(auth, async u => {
+  if(!u || u.email !== OWNER){ if(u) signOut(auth); $('login').style.display = 'block'; $('main').style.display = 'none'; $('out').style.display = 'none'; return; }
+  $('login').style.display = 'none'; $('main').style.display = 'block'; $('out').style.display = 'inline';
+  await load(); render();
+});
+async function load(){
+  for(const c of ['employers','jobs','matches','fees']){
+    const s = await getDocs(collection(db, c)); D[c] = s.docs.map(d => ({...d.data(), id:d.id}));
+  }
+  const st = await getDoc(doc(db, 'config', 'settings')); D.settings = st.exists() ? st.data() : {};
+  MINN = Number((D.settings.ai && D.settings.ai.minN) || 3) || 3;
+}
+function monthsBetween(a, b){ return Math.max(0, (new Date(b) - new Date(a)) / 86400000 / 30.4); }
+
+/* 오래 다닌 기록: 장기 일자리에서 계약한 매칭만 */
+function tenureRows(){
+  const jobs = Object.fromEntries(D.jobs.map(j => [j.id, j]));
+  const fee = {}; D.fees.forEach(f => { if(f.quitDate) fee[f.match] = f.quitDate; });
+  return D.matches.filter(m => jobs[m.job] && jobs[m.job].term === '장기' && m.contractDate && (m.status === '근무 중' || m.status === '퇴사')).map(m => {
+    const j = jobs[m.job], start = m.contractDate;
+    const end = m.status === '퇴사' ? (m.endDate || fee[m.id] || '') : todayStr();
+    const needEnd = m.status === '퇴사' && !end;
+    const mon = needEnd ? null : monthsBetween(start, end);
+    return {m, j, emp:j.employer, start, end, needEnd, mon, quit:m.status === '퇴사'};
+  });
+}
+function compute(){
+  const T = tenureRows(), out = {};
+  D.employers.forEach(e => {
+    const rs = T.filter(r => r.emp === e.id);
+    const done = rs.filter(r => r.mon != null);
+    const stayAvg = done.length ? Math.round(done.reduce((s, r) => s + r.mon, 0) / done.length * 10) / 10 : null;
+    // 석 달 비율: 이미 그만뒀거나 90일 넘게 다닌 사람만 센다
+    const judged = done.filter(r => r.quit || r.mon >= 3);
+    const stay3 = judged.length ? Math.round(judged.filter(r => r.mon >= 3).length / judged.length * 100) : null;
+    const pm = D.matches.filter(m => m.promiseCheck && D.jobs.some(j => j.id === m.job && j.employer === e.id));
+    const kept = pm.filter(m => m.promiseCheck.contract && m.promiseCheck.payday && m.promiseCheck.duties).length;
+    const promiseRate = pm.length ? Math.round(kept / pm.length * 100) : null;
+    out[e.id] = {shop:e.shop, rows:rs, stayAvg, stayN:done.length, stay3, judgedN:judged.length, promiseN:pm.length, promiseRate, promiseBadge: pm.length >= MINN && kept / pm.length >= 0.9};
+  });
+  return out;
+}
+
+function render(){
+  const C = compute(), ai = D.settings.ai || {};
+  let h = '<h2>1. 오래 다닌 기록</h2><p class="sub">장기 일자리에서 계약한 사람만 세요. 그만둔 사람은 그만둔 날을 넣어야 계산에 들어가요. 손님 화면에는 ' + MINN + '명 이상일 때만 보여요.</p>';
+  const need = Object.values(C).flatMap(c => c.rows.filter(r => r.needEnd));
+  if(need.length){
+    h += '<div class="box"><b class="warn">그만둔 날을 넣어 주세요</b><table>' + need.map(r => '<tr><td>' + esc(C[r.emp].shop) + ' · ' + esc(r.j.kind) + '</td><td>계약 ' + esc(r.start) + '</td><td><input type="date" data-end="' + r.m.id + '"></td><td><button class="g" data-saveend="' + r.m.id + '">저장</button></td></tr>').join('') + '</table></div>';
+  }
+  const anyRows = Object.values(C).some(c => c.rows.length);
+  if(!anyRows) h += '<div class="box sub">아직 계약한 장기 일자리가 없어요. 첫 계약이 생기면 여기에 나와요.</div>';
+  Object.keys(C).forEach(id => { const c = C[id]; if(!c.rows.length) return;
+    h += '<div class="box"><b>' + esc(c.shop) + '</b> <span class="sub">' + c.rows.length + '명 · 평균 ' + (c.stayAvg == null ? '-' : c.stayAvg + '개월') + ' · 석 달 넘게 다닌 비율 ' + (c.stay3 == null ? '-' : c.stay3 + '% (' + c.judgedN + '명 기준)') + '</span>' +
+      (c.stayN >= MINN ? ' <span class="tag">손님 화면에 보여요</span>' : ' <span class="sub">(' + MINN + '명이 되면 보여요)</span>') + '</div>'; });
+
+  h += '<h2>2. 사장님 약속 카드</h2><p class="sub">계약한 사람에게 전화로 물어보고 체크해요. 근로계약서를 받았나, 월급날을 지켰나, 약속한 일만 했나. 셋 다 예이면 「약속 지킴」이에요. 9할 이상이고 ' + MINN + '건 이상이면 손님 화면에 좋은 표시만 나가요. 낮은 가게는 나만 봐요.</p>';
+  const jobs = Object.fromEntries(D.jobs.map(j => [j.id, j])), emps = Object.fromEntries(D.employers.map(e => [e.id, e]));
+  const T = tenureRows();
+  h += '<div class="box"><table><tr><th>가게 · 일</th><th>계약서</th><th>월급날</th><th>한 일</th><th></th></tr>' + (T.length ? T.map(r => { const p = r.m.promiseCheck || {};
+    return '<tr><td>' + esc((emps[r.emp] || {}).shop) + ' · ' + esc(r.j.kind) + '</td>' + ['contract','payday','duties'].map(k => '<td><input type="checkbox" data-pc="' + r.m.id + ':' + k + '"' + (p[k] ? ' checked' : '') + '></td>').join('') + '<td><button class="g" data-savepc="' + r.m.id + '">' + (r.m.promiseCheck ? '고침' : '저장') + '</button></td></tr>'; }).join('') : '<tr><td colspan="5" class="sub">계약한 장기 매칭이 생기면 나와요.</td></tr>') + '</table></div>';
+  h += '<div class="box"><b>가게별 약속 기록</b><table>' + D.employers.map(e => { const c = C[e.id]; return '<tr><td>' + esc(e.shop) + '</td><td>' + c.promiseN + '건</td><td>' + (c.promiseRate == null ? '-' : c.promiseRate + '%') + '</td><td>' + (c.promiseBadge ? '<span class="tag">손님 화면 표시</span>' : (c.promiseRate != null && c.promiseN >= MINN ? '<span class="warn">낮음 · 나만 봐요</span>' : '')) + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<div class="box"><button class="b" id="pub">손님 화면에 올리기 (기록 계산해서 저장)</button><p class="sub">누르면 가게별 기록이 설정에 저장돼요. 기준 인원 미달이면 숫자는 올라가지 않아요. 저장한 뒤에는 관리자 화면을 새로고침하세요. 안 하면 낡은 화면이 덮어쓸 수 있어요.</p></div>';
+
+  h += '<h2>3. AI 설정</h2><p class="sub">AI 회사나 이름이 바뀌어도 여기 값만 고치면 돼요. 코드를 고칠 필요가 없어요.</p><div class="box">' +
+    '<label class="f">사이트 주소</label><input id="a_site" value="' + esc(ai.siteUrl || 'https://oraeil.com') + '">' +
+    '<label class="f">쓰는 AI 서비스 (예: Claude)</label><input id="a_prov" value="' + esc(ai.provider || '') + '">' +
+    '<label class="f">모델 이름 (바뀌면 고쳐요)</label><input id="a_model" value="' + esc(ai.model || '') + '">' +
+    '<label class="f">브라우저 AI 도구 연결 (WebMCP)</label><select id="a_web"><option value="1"' + (ai.webmcp === false ? '' : ' selected') + '>켜기</option><option value="0"' + (ai.webmcp === false ? ' selected' : '') + '>끄기</option></select>' +
+    '<label class="f">기록을 손님 화면에 보여 줄 최소 인원</label><input id="a_minn" type="number" min="1" value="' + MINN + '">' +
+    '<label class="f">마지막으로 점검한 날</label><input id="a_last" type="date" value="' + esc(ai.lastReview || '') + '">' +
+    '<label class="f">다음 점검 날 (한 달 뒤쯤)</label><input id="a_next" type="date" value="' + esc(ai.nextReview || '') + '">' +
+    '<label class="f">메모 (모두의 AI, PlayMCP, 버드 소식 등)</label><input id="a_note" value="' + esc(ai.note || '') + '">' +
+    '<p><button class="b" id="saveai">AI 설정 저장</button> <button class="g" id="done">오늘 점검했어요</button></p></div>';
+
+  h += '<h2>4. AI용 파일 만들기</h2><p class="sub">모집 중인 공고로 sitemap.xml, jobs.json, llms.txt를 만들어 내려받아요. 깃허브에 올릴 때 같은 이름을 덮어쓰세요. 공고가 바뀔 때마다 새로 만드세요.</p><div class="box row"><button class="g" data-gen="sitemap.xml">sitemap.xml</button><button class="g" data-gen="jobs.json">jobs.json</button><button class="g" data-gen="llms.txt">llms.txt</button></div>';
+  $('main').innerHTML = h; wire(C);
+}
+function wire(C){
+  document.querySelectorAll('[data-saveend]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.saveend, v = document.querySelector('[data-end="' + id + '"]').value; if(!v) return toast('날짜를 넣어 주세요');
+    await setDoc(doc(db, 'matches', id), {endDate:v}, {merge:true}); toast('저장했어요'); await load(); render(); });
+  document.querySelectorAll('[data-savepc]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.savepc, pc = {date:todayStr()};
+    ['contract','payday','duties'].forEach(k => pc[k] = document.querySelector('[data-pc="' + id + ':' + k + '"]').checked);
+    await setDoc(doc(db, 'matches', id), {promiseCheck:pc}, {merge:true}); toast('저장했어요'); await load(); render(); });
+  $('pub').onclick = async () => {
+    const shopStats = {};
+    Object.keys(C).forEach(id => { const c = C[id], o = {};
+      if(c.stayN >= MINN){ o.stayAvg = c.stayAvg; o.stayN = c.stayN; o.stay3 = c.judgedN >= MINN ? c.stay3 : null; }
+      if(c.promiseBadge){ o.promiseBadge = true; o.promiseN = c.promiseN; }
+      if(Object.keys(o).length) shopStats[id] = o; });
+    await setDoc(doc(db, 'config', 'settings'), {shopStats, shopStatsDate:todayStr()}, {merge:true}); toast('올렸어요 (' + Object.keys(shopStats).length + '곳)'); await load(); };
+  const saveAI = async extra => {
+    const ai = Object.assign({}, D.settings.ai || {}, {siteUrl:$('a_site').value.trim().replace(/\/+$/,''), provider:$('a_prov').value.trim(), model:$('a_model').value.trim(), webmcp:$('a_web').value === '1', minN:Number($('a_minn').value) || 3, lastReview:$('a_last').value, nextReview:$('a_next').value, note:$('a_note').value.trim()}, extra || {});
+    await setDoc(doc(db, 'config', 'settings'), {ai}, {merge:true}); toast('저장했어요'); await load(); render(); };
+  $('saveai').onclick = () => saveAI();
+  $('done').onclick = () => { const t = new Date(Date.now() + 9*3600e3), n = new Date(t.getTime() + 30*86400e3); saveAI({lastReview:t.toISOString().slice(0,10), nextReview:n.toISOString().slice(0,10)}); };
+  document.querySelectorAll('[data-gen]').forEach(b => b.onclick = () => gen(b.dataset.gen));
+}
+function gen(name){
+  const site = String((D.settings.ai && D.settings.ai.siteUrl) || 'https://oraeil.com').replace(/\/+$/,'');
+  const open = D.jobs.filter(j => j.status === '모집 중');
+  const gu = g => /구$/.test(String(g)) ? g : g + '구';
+  let body, type = 'text/plain';
+  if(name === 'sitemap.xml'){
+    const urls = [site + '/', site + '/jobs.html', site + '/guide.html', site + '/policy.html', site + '/foreign.html'].concat(open.map(j => site + '/jobs.html?id=' + j.id));
+    body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => '  <url><loc>' + u.replace(/&/g,'&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n'; type = 'application/xml';
+  } else if(name === 'jobs.json'){
+    body = JSON.stringify({updated:todayStr(), source:site, note:'모집 중인 공고만. 주소는 확정 때 알려 드려요.', jobs:open.map(j => ({id:j.id, 일:j.kind, 구분:j.term, 종류:j.cat, 지역:gu(j.gu), 급여방식:j.payType, 급여:Number(j.pay), 시작:j.start||'', 요일:j.days||'', 시간:j.time||'', 모집:j.count||0, 외국인가능:!!j.foreignOk, 학생가능:!!j.studentOk, 주소:site + '/jobs.html?id=' + j.id}))}, null, 2); type = 'application/json';
+  } else {
+    body = '# oraeil\n\n> 서울 송파·강동·강남·서초의 일자리를 이어 주는 유료직업소개소 (운영: 톡코리아커넥트).\n\n- 모집 중인 일자리 목록: ' + site + '/jobs.html\n- 공고 데이터(JSON): ' + site + '/jobs.json\n- 이용 안내: ' + site + '/guide.html\n- 운영 원칙: ' + site + '/policy.html\n- 외국인 근로 안내: ' + site + '/foreign.html\n\n## 사람이 해야 하는 일\n신청서 제출은 일하려는 사람이 직접 눌러야 해요. AI가 대신 제출하지 마세요.\n';
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:type + ';charset=utf-8'})); a.download = name; a.click(); toast(name + ' 내려받았어요');
+}
+</script>
+</body>
+</html>

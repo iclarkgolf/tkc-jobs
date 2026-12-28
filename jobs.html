@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모집 중인 일자리 · oraeil</title>
+<meta name="description" content="서울 송파·강동·강남·서초에서 지금 모집 중인 일자리 목록. 급여와 근무 조건을 그대로 보여 드려요.">
+<link rel="canonical" href="https://oraeil.com/jobs.html">
+<style>
+:root{--ink:#1f2328;--sub:#5b6472;--line:#e7e5e4;--main:#0f766e;--main2:#115e59;--soft:#ccfbf1;--bg:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;padding-bottom:0}
+.logo{font-weight:800;font-size:22px;text-decoration:none;color:var(--main2)}
+h1{font-size:22px;margin:22px 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-family:inherit;cursor:pointer}
+.chips button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;text-decoration:none}
+.card b.t{font-size:17px}
+.card .pay{color:var(--main2);font-weight:700;margin-top:2px}
+.card .meta{color:var(--sub);font-size:14px}
+.tag{display:inline-block;background:var(--soft);color:var(--main2);border-radius:6px;padding:1px 8px;font-size:12px;margin:4px 4px 0 0}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kv div:nth-child(odd){color:var(--sub)}
+.notice{background:#fff6cc;border-radius:10px;padding:12px;font-size:14px}
+label{display:block;margin:10px 0 4px;font-size:14px;color:var(--sub)}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+button.primary{width:100%;margin-top:14px;background:var(--main);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-family:inherit;cursor:pointer}
+button.primary:disabled{opacity:.5}
+.back{display:inline-block;margin:16px 0 0;color:var(--main2);text-decoration:none}
+.rec{margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">oraeil</a><a href="index.html" style="font-size:14px;color:#5b6472">처음 화면</a></div></header>
+<div class="wrap" id="app"><p class="sub">불러오는 중...</p></div>
+<script src="ai-tools.js"></script>
+<script>
+(function(){
+  var AI = window.oraeilAI, app = document.getElementById('app');
+  var S = {}, JOBS = [], gu = '', term = '';
+  var q = new URLSearchParams(location.search), wantId = q.get('id');
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function recHtml(j){
+    var r = AI.recordOf(j, S); if(!r) return '';
+    var out = [];
+    if(r.약속잘지킴) out.push('<span class="tag">사장님이 약속을 잘 지켜요</span>');
+    if(r.평균근속개월 != null) out.push('<span class="tag">평균 ' + r.평균근속개월 + '개월 다녀요 (' + r.근속기준인원 + '명 기준)</span>');
+    return out.join('');
+  }
+  function card(j){
+    return '<a class="card" href="jobs.html?id=' + esc(j.id) + '"><b class="t">' + esc(j.kind) + '</b> <span class="meta">· ' + esc(AI.guName(j.gu)) + '</span>' +
+      '<div class="pay">' + esc(j.payType) + ' ' + AI.won(j.pay) + '</div>' +
+      '<div class="meta">' + esc(j.term) + ' · ' + esc(j.days || '') + ' ' + esc(j.time || '') + ' · ' + esc(AI.periodText(j)) + '</div>' +
+      '<div>' + (j.foreignOk ? '<span class="tag">외국인 가능</span>' : '') + (j.studentOk ? '<span class="tag">학생 가능</span>' : '') + recHtml(j) + '</div></a>';
+  }
+  function listView(){
+    document.title = '모집 중인 일자리 · oraeil';
+    var guList = ['송파','강동','강남','서초'];
+    var shown = JOBS.filter(function(j){ return (!gu || String(j.gu).replace(/구$/,'') === gu) && (!term || j.term === term); });
+    var h = '<h1>모집 중인 일자리</h1><p class="sub">서울 송파·강동·강남·서초 · 급여와 조건을 그대로 보여 드려요</p><div class="chips" id="chips">' +
+      '<button data-g="" class="' + (!gu ? 'on' : '') + '">전체 지역</button>' +
+      guList.map(function(g){ return '<button data-g="' + g + '" class="' + (gu === g ? 'on' : '') + '">' + g + '</button>'; }).join('') +
+      '<button data-t="" class="' + (!term ? 'on' : '') + '">장기·단기</button><button data-t="장기" class="' + (term === '장기' ? 'on' : '') + '">장기</button><button data-t="단기" class="' + (term === '단기' ? 'on' : '') + '">단기</button></div>';
+    h += shown.length ? shown.map(card).join('') : '<div class="notice">지금 모집 중인 일이 없어요. 곧 올라오니 나중에 다시 와 주세요.</div>';
+    app.innerHTML = h;
+    app.querySelectorAll('#chips button').forEach(function(b){ b.onclick = function(){ if('g' in b.dataset) gu = b.dataset.g; else term = b.dataset.t; listView(); }; });
+  }
+  function setLD(obj){
+    var old = document.getElementById('ld-job'); if(old) old.remove();
+    var s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld-job'; s.textContent = JSON.stringify(obj); document.head.appendChild(s);
+  }
+  function detailView(j){
+    document.title = j.kind + ' · ' + AI.guName(j.gu) + ' · oraeil';
+    setLD(AI.jobLD(j, S));
+    var rows = [['급여', j.payType + ' ' + AI.won(j.pay)], ['시작', j.start || '협의'], ['기간', AI.periodText(j)], ['요일·시간', (j.days || '') + ' ' + (j.time || '')], ['장소', '서울 ' + AI.guName(j.gu) + ' (정확한 주소는 확정 때 알려 드려요)'], ['모집', j.count ? j.count + '명' : '-']];
+    if(j.duties) rows.push(['하는 일', j.duties]); if(j.transport) rows.push(['교통비', j.transport]); if(j.items) rows.push(['준비물·복장', j.items]); if(j.access) rows.push(['찾아오는 길', j.access]);
+    var h = '<a class="back" href="jobs.html">← 목록으로</a><h1>' + esc(j.kind) + '</h1><p class="sub">' + esc(j.term) + ' · ' + esc(j.cat || '') + (j.note ? ' · ' + esc(j.note) : '') + '</p>' +
+      '<div>' + (j.foreignOk ? '<span class="tag">외국인 가능</span>' : '') + (j.studentOk ? '<span class="tag">학생 가능</span>' : '') + recHtml(j) + '</div>' +
+      '<div class="kv" style="margin-top:10px">' + rows.map(function(r){ return '<div>' + r[0] + '</div><div>' + esc(r[1]) + '</div>'; }).join('') + '</div>' +
+      '<form id="apply" style="margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px"><b>짧은 등록서</b>' +
+      '<label>이름</label><input name="name" required maxlength="40"><label>전화번호</label><input name="phone" type="tel" required placeholder="010-0000-0000">' +
+      '<label>할 수 있는 일</label><input name="skills" maxlength="100" placeholder="예: 주방보조, 설거지">' +
+      '<label>국적</label><select name="nation"><option value="한국">한국</option><option value="외국">외국</option></select>' +
+      '<p id="fnote" class="notice" style="display:none">외국인은 체류자격을 확인해야 해서 <a href="index.html#jobs">처음 화면</a>에서 신청해 주세요.</p>' +
+      '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required style="width:auto"> 연락과 신분 확인을 위해 이름·전화번호를 모으는 것에 동의해요</label>' +
+      '<button class="primary">이 일에 신청하기</button><p class="sub" style="margin-top:8px">신분증 사진은 보내지 마세요. 확정 전에 소개소가 따로 확인해요.</p></form>';
+    app.innerHTML = h;
+    var f = document.getElementById('apply');
+    f.nation.onchange = function(){ document.getElementById('fnote').style.display = f.nation.value === '외국' ? 'block' : 'none'; f.querySelector('.primary').disabled = f.nation.value === '외국'; };
+    f.onsubmit = function(e){
+      e.preventDefault(); var b = f.querySelector('.primary'); b.disabled = true; b.textContent = '보내는 중...';
+      var d = {jobId:j.id, name:f.name.value.slice(0,40), phone:f.phone.value.replace(/\s/g,'').slice(0,20), skills:f.skills.value.slice(0,100), nation:'한국', visa:'', visaEnd:'', date:new Date(Date.now()+9*3600e3).toISOString().slice(0,10)};
+      var fields = {}; for(var k in d) fields[k] = {stringValue:String(d[k])};
+      fetch('https://firestore.googleapis.com/v1/projects/tkc-jobs/databases/(default)/documents/applications', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields:fields})})
+        .then(function(r){ if(!r.ok) throw 0; f.innerHTML = '<b>신청했어요.</b><p>소개소가 전화로 확인한 뒤 확정해 드려요.</p>'; })
+        .catch(function(){ b.disabled = false; b.textContent = '이 일에 신청하기'; alert('보내지 못했어요. 잠시 뒤 다시 해 주세요.'); });
+    };
+    if(location.hash === '#apply') f.scrollIntoView();
+  }
+  function go(){
+    if(wantId){
+      var j = JOBS.filter(function(x){ return x.id === wantId; })[0];
+      if(j) return detailView(j);
+      app.innerHTML = '<a class="back" href="jobs.html">← 목록으로</a><div class="notice" style="margin-top:12px">이 공고는 모집이 끝났어요. 다른 일을 찾아보세요.</div>';
+      var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+      return;
+    }
+    listView();
+  }
+  Promise.all([AI.getSettings().catch(function(){ return {}; }), AI.getOpenJobs()]).then(function(r){
+    S = r[0] || {}; JOBS = r[1] || []; go(); AI.registerTools(S);
+  }).catch(function(){ app.innerHTML = '<div class="notice">불러오지 못했어요. 새로고침해 주세요.</div>'; });
+})();
+</script>
+</body>
+</html>
